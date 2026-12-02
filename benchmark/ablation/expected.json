@@ -1,0 +1,152 @@
+{
+  "scores": {
+    "H01": {
+      "heritage": 1,
+      "access": 1,
+      "participation": 1
+    },
+    "H02": {
+      "heritage": 0,
+      "access": 0,
+      "participation": 0
+    },
+    "H03": {
+      "heritage": 1,
+      "access": 1,
+      "participation": 0
+    },
+    "H04": {
+      "heritage": 1,
+      "access": null,
+      "participation": null
+    },
+    "I01": {
+      "critical": 1,
+      "sign": 1,
+      "solution": 1
+    },
+    "I02": {
+      "critical": 1,
+      "sign": 1,
+      "solution": 0
+    },
+    "I03": {
+      "critical": 0,
+      "sign": 1,
+      "solution": 0
+    },
+    "I04": {
+      "critical": 0,
+      "sign": 0,
+      "solution": 1
+    },
+    "W01": {
+      "formula": 1,
+      "value": 1,
+      "explain": 1
+    },
+    "W02": {
+      "formula": 1,
+      "value": 0,
+      "explain": 0
+    },
+    "W03": {
+      "formula": 0,
+      "value": 1,
+      "explain": 1
+    },
+    "W04": {
+      "formula": 1,
+      "value": null,
+      "explain": 1
+    }
+  },
+  "positive_evidence_anchors": {
+    "H01": {
+      "heritage": [
+        "L1"
+      ],
+      "access": [
+        "L2"
+      ],
+      "participation": [
+        "L3"
+      ]
+    },
+    "H02": {},
+    "H03": {
+      "heritage": [
+        "L1"
+      ],
+      "access": [
+        "L2"
+      ]
+    },
+    "H04": {
+      "heritage": [
+        "L1"
+      ]
+    },
+    "I01": {
+      "critical": [
+        "L1"
+      ],
+      "sign": [
+        "L2"
+      ],
+      "solution": [
+        "L3"
+      ]
+    },
+    "I02": {
+      "critical": [
+        "L1"
+      ],
+      "sign": [
+        "L2"
+      ]
+    },
+    "I03": {
+      "sign": [
+        "L2"
+      ]
+    },
+    "I04": {
+      "solution": [
+        "L1"
+      ]
+    },
+    "W01": {
+      "formula": [
+        "L1"
+      ],
+      "value": [
+        "L2"
+      ],
+      "explain": [
+        "L3"
+      ]
+    },
+    "W02": {
+      "formula": [
+        "L1"
+      ]
+    },
+    "W03": {
+      "value": [
+        "L1"
+      ],
+      "explain": [
+        "L2"
+      ]
+    },
+    "W04": {
+      "formula": [
+        "L1"
+      ],
+      "explain": [
+        "L3"
+      ]
+    }
+  }
+}

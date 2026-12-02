@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "H01": {
+      "heritage": {"score": 1, "evidence": ["L1"], "reason": "写出保留木梁和旧账册，符合实物保护要求。"},
+      "access": {"score": 1, "evidence": ["L2"], "reason": "写出周末免门票，使居民更容易参观。"},
+      "participation": {"score": 1, "evidence": ["L3"], "reason": "写出孩子通过询问老人过去的生活参与地方历史传承。"}
+    },
+    "H02": {
+      "heritage": {"score": 0, "evidence": [], "reason": "未写出实物保护措施。"},
+      "access": {"score": 0, "evidence": ["L1"], "reason": "虽写出周末开放，但明确称仍收门票。"},
+      "participation": {"score": 0, "evidence": ["L2"], "reason": "只写志愿者带小学生参观，缺少通过参与式活动了解本地历史的内容。"}
+    },
+    "H03": {
+      "heritage": {"score": 1, "evidence": ["L1"], "reason": "明确写出把原木梁留在展馆。"},
+      "access": {"score": 1, "evidence": ["L2"], "reason": "写出周末免门票可降低参观费用。"},
+      "participation": {"score": 0, "evidence": ["L3"], "reason": "明确否定孩子实际采访老人，也未写出其他符合条件的活动。"}
+    },
+    "H04": {
+      "heritage": {"score": 1, "evidence": ["L1"], "reason": "明确写出保留原木梁。"},
+      "access": {"score": null, "evidence": ["L2"], "reason": "余下作答因污损无法辨认，无法确认是否写出周末免费开放降低门槛。"},
+      "participation": {"score": null, "evidence": ["L2"], "reason": "余下作答因污损无法辨认，无法确认是否写出参与式传承。"}
+    },
+    "I01": {
+      "critical": {"score": 1, "evidence": ["L1"], "reason": "正确给出两个零点 −1 和 2。"},
+      "sign": {"score": 1, "evidence": ["L2"], "reason": "比较了两因子同时非正或同时非负的情况，并判定外侧乘积非负。"},
+      "solution": {"score": 1, "evidence": ["L3"], "reason": "正确写出两个外侧区间的并集，并包含两个端点。"}
+    },
+    "I02": {
+      "critical": {"score": 1, "evidence": ["L1"], "reason": "令两因子为零，正确得到 −1 和 2。"},
+      "sign": {"score": 1, "evidence": ["L2"], "reason": "正确指出两个外侧区间内两因子同号。"},
+      "solution": {"score": 0, "evidence": ["L3"], "reason": "严格不等号漏掉了应纳入解集的两个端点。"}
+    },
+    "I03": {
+      "critical": {"score": 0, "evidence": ["L1"], "reason": "给出的 −2 和 1 均为错误临界点。"},
+      "sign": {"score": 1, "evidence": ["L2"], "reason": "基于所写临界点正确判出外正内负，符合本点的连带给分细则。"},
+      "solution": {"score": 0, "evidence": ["L3"], "reason": "所写解集使用了错误端点 −2 和 1。"}
+    },
+    "I04": {
+      "critical": {"score": 0, "evidence": ["L1"], "reason": "只写出解集，未明确给出零点或临界点推导。"},
+      "sign": {"score": 0, "evidence": ["L1"], "reason": "只写出解集，未判断因子或乘积的符号。"},
+      "solution": {"score": 1, "evidence": ["L1"], "reason": "正确写出两个分支的并集，并包含两个端点。"}
+    },
+    "W01": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "正确代入拉力、摩擦力和位移，列出总功算式。"},
+      "value": {"score": 1, "evidence": ["L2"], "reason": "总功数值和单位均正确，为 10 J。"},
+      "explain": {"score": 1, "evidence": ["L3"], "reason": "指出摩擦方向与位移相反，并据此判断其做负功。"}
+    },
+    "W02": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "算式将拉力的正功 16 与摩擦力的负功 −6 相加。"},
+      "value": {"score": 0, "evidence": ["L2"], "reason": "所写的 10 kJ 等于 10000 J，数值与正确总功不符。"},
+      "explain": {"score": 0, "evidence": ["L3"], "reason": "只写摩擦力做负功，未说明摩擦方向与位移相反。"}
+    },
+    "W03": {
+      "formula": {"score": 0, "evidence": [], "reason": "未列出总功公式或两项功的合成关系。"},
+      "value": {"score": 1, "evidence": ["L1"], "reason": "总功数值和单位均正确，为 10 J。"},
+      "explain": {"score": 1, "evidence": ["L2"], "reason": "指出摩擦方向与位移相反，并据此判断其做负功。"}
+    },
+    "W04": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "正确写出总功公式 W=(F−f)s。"},
+      "value": {"score": null, "evidence": ["L2"], "reason": "数值 10 可辨，单位无法辨认，无法确认是否等于 10 J。"},
+      "explain": {"score": 1, "evidence": ["L3"], "reason": "指出摩擦与位移反向，并据此判断其做负功。"}
+    }
+  }
+}

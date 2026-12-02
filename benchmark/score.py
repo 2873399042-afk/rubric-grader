@@ -11,9 +11,9 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def evaluate(result):
-    expected = read(HERE / "expected.json")
-    answers = read(HERE / "inputs.json")["answers"]
+def evaluate(result, dataset_dir=HERE):
+    expected = read(dataset_dir / "expected.json")
+    answers = read(dataset_dir / "inputs.json")["answers"]
     predicted = result["cases"]
     metrics = dict(points=0, matched=0, false_awards=0, missed_awards=0,
                    missed_reviews=0, missing_points=0, awarded=0,
@@ -57,5 +57,6 @@ def evaluate(result):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
+    parser.add_argument("--dataset-dir", type=Path, default=HERE)
     args = parser.parse_args()
-    print(json.dumps(evaluate(read(args.predictions)), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(read(args.predictions), args.dataset_dir), ensure_ascii=False, indent=2))

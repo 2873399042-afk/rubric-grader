@@ -20,3 +20,7 @@
 3. 用 `python3 benchmark/score.py benchmark/results/v02-codex.json` 对照标注。每个匹配和缺失均按得分点计算。
 
 原始运行记录在 [results](results)。Codex CLI 使用独立临时会话，每个版本一次处理全部 12 份作答。Qwen 在本地 llama.cpp 每份作答独立请求，温度 0、种子 42。同一判分端的两版设置相同。两端的请求组织方式不同，此次报告限于这批自拟文本，整题终分状态和真实图像 OCR 另行验证。
+
+## 有无 Skill 的同模型对照
+
+[第二批盲测](ablation/README.md)加入只提供评分细则的基线。在同一个 Codex CLI 默认模型上，两种条件均为 36/36。样例、标注、输出和复现命令见该目录。
