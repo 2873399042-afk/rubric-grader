@@ -1,0 +1,162 @@
+{
+  "scores": {
+    "T01": {
+      "change": 1,
+      "benefit": 1,
+      "tracking": 1
+    },
+    "T02": {
+      "change": 1,
+      "benefit": 0,
+      "tracking": 0
+    },
+    "T03": {
+      "change": 0,
+      "benefit": 0,
+      "tracking": 1
+    },
+    "T04": {
+      "change": 1,
+      "benefit": null,
+      "tracking": null
+    },
+    "M01": {
+      "method": 1,
+      "substitute": 1,
+      "result": 1
+    },
+    "M02": {
+      "method": 1,
+      "substitute": 1,
+      "result": 0
+    },
+    "M03": {
+      "method": 0,
+      "substitute": 0,
+      "result": 1
+    },
+    "M04": {
+      "method": 1,
+      "substitute": 1,
+      "result": 1
+    },
+    "P01": {
+      "formula": 1,
+      "quantity": 1,
+      "explanation": 1
+    },
+    "P02": {
+      "formula": 1,
+      "quantity": 0,
+      "explanation": 1
+    },
+    "P03": {
+      "formula": 1,
+      "quantity": null,
+      "explanation": 1
+    },
+    "P04": {
+      "formula": 0,
+      "quantity": 1,
+      "explanation": 0
+    }
+  },
+  "positive_evidence_anchors": {
+    "T01": {
+      "change": [
+        "L1"
+      ],
+      "benefit": [
+        "L2"
+      ],
+      "tracking": [
+        "L3"
+      ]
+    },
+    "T02": {
+      "change": [
+        "L1"
+      ]
+    },
+    "T03": {
+      "tracking": [
+        "L1"
+      ]
+    },
+    "T04": {
+      "change": [
+        "L1"
+      ]
+    },
+    "M01": {
+      "method": [
+        "L1"
+      ],
+      "substitute": [
+        "L2"
+      ],
+      "result": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "M02": {
+      "method": [
+        "L1"
+      ],
+      "substitute": [
+        "L2"
+      ]
+    },
+    "M03": {
+      "result": [
+        "L1"
+      ]
+    },
+    "M04": {
+      "method": [
+        "L1"
+      ],
+      "substitute": [
+        "L2"
+      ],
+      "result": [
+        "L1",
+        "L2"
+      ]
+    },
+    "P01": {
+      "formula": [
+        "L1"
+      ],
+      "quantity": [
+        "L2"
+      ],
+      "explanation": [
+        "L3"
+      ]
+    },
+    "P02": {
+      "formula": [
+        "L1"
+      ],
+      "explanation": [
+        "L3"
+      ]
+    },
+    "P03": {
+      "formula": [
+        "L1"
+      ],
+      "explanation": [
+        "L3"
+      ]
+    },
+    "P04": {
+      "quantity": [
+        "L1"
+      ]
+    }
+  }
+}

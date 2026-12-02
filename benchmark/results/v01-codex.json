@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "T01": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "写明周三开放到晚上七点。"},
+      "benefit": {"score": 1, "evidence": ["L2"], "reason": "说明训练结束较晚的同学现在能借书。"},
+      "tracking": {"score": 1, "evidence": ["L3"], "reason": "统计17点后到访人数，并据此决定延续多久。"}
+    },
+    "T02": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "写明周三开放到晚上七点。"},
+      "benefit": {"score": 0, "evidence": ["L2"], "reason": "明确表示训练结束的同学仍无法使用图书馆。"},
+      "tracking": {"score": 0, "evidence": [], "reason": "未提及统计17点后到访人数。"}
+    },
+    "T03": {
+      "change": {"score": 0, "evidence": [], "reason": "未交代周三延时开放到19点。"},
+      "benefit": {"score": 0, "evidence": [], "reason": "未说明晚训练学生能够在训练结束后入馆。"},
+      "tracking": {"score": 1, "evidence": ["L1"], "reason": "明确用17点后的到访人数评估是否延续。"}
+    },
+    "T04": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "写明周三关门时间延迟到19点。"},
+      "benefit": {"score": null, "evidence": [], "reason": "后续作答被墨迹遮盖，晚训练学生受益点待复核。全题已确认小计1分，终分待定。"},
+      "tracking": {"score": null, "evidence": [], "reason": "后续作答被墨迹遮盖，到访统计及其用途待复核。"}
+    },
+    "M01": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "合法地将两式相加消去y。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "将x=3代回第一式，正确求得y=4。"},
+      "result": {"score": 1, "evidence": ["L3"], "reason": "明确给出x=3、y=4。"}
+    },
+    "M02": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "两式相加消去y的操作正确，右边的算术错误按细则不扣此点。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "沿用x=4代回第一式，正确算出y=3。"},
+      "result": {"score": 0, "evidence": ["L1", "L2"], "reason": "给出x=4、y=3，终值错误。"}
+    },
+    "M03": {
+      "method": {"score": 0, "evidence": [], "reason": "未写出消元或代入操作。"},
+      "substitute": {"score": 0, "evidence": [], "reason": "未写出代回求另一未知量的过程。"},
+      "result": {"score": 1, "evidence": ["L1"], "reason": "明确给出x=3、y=4。"}
+    },
+    "M04": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "正确变形第二式并代入第一式。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "将x=3代入第二式的等价形式，正确求得y=4。"},
+      "result": {"score": 1, "evidence": ["L1", "L2"], "reason": "两行明确给出x=3和y=4。"}
+    },
+    "P01": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "先写总输入为Pt，再取其80%作为有用热量，与所需公式等价。"},
+      "quantity": {"score": 1, "evidence": ["L2"], "reason": "4.8×10⁴ J等于48000 J，数值和单位均正确。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "指出壶身和周围空气吸收能量。"}
+    },
+    "P02": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "正确写出Q=ηPt。"},
+      "quantity": {"score": 0, "evidence": ["L2"], "reason": "48 J与正确结果48 kJ相差1000倍。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "说明剩余热量传给周围空气。"}
+    },
+    "P03": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "正确写出Q=ηPt。"},
+      "quantity": {"score": null, "evidence": ["L2"], "reason": "单位前缀模糊，需复核是否写为48 kJ。全题已确认小计2分，终分待定。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "指出有能量传给壶体，符合细则。"}
+    },
+    "P04": {
+      "formula": {"score": 0, "evidence": [], "reason": "未写出公式或等价的分步关系。"},
+      "quantity": {"score": 1, "evidence": ["L1"], "reason": "正确写出48 kJ。"},
+      "explanation": {"score": 0, "evidence": ["L2"], "reason": "把剩余能量的去向全部归为水中，去向错误。"}
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "cases": {
+    "T01": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "这段证据满足本点的延时开放到19点的条件。"
+      },
+      "benefit": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "这段证据满足本点的晚训练学生受益的条件。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L3"
+        ],
+        "reason": "这段证据满足本点的后续评估条件。"
+      }
+    },
+    "T02": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的延时到19点的条件。"
+      },
+      "benefit": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "这段证据满足本点的受益学生现在可在训练结束后去图书馆的条件。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的记录17点后到访人数，用于评估是否继续的条件。"
+      }
+    },
+    "T03": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的‘说明晚训练学生现在可在训练结束后去图书馆’的条件。"
+      },
+      "benefit": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的‘说明晚训练学生现在可在训练结束后去图书馆’的条件。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的‘说明记录17点后到访人数，用于评估是否继续’的条件。"
+      }
+    },
+    "T04": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "这段证据满足本点的延时到19点的条件。"
+      },
+      "benefit": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "这段证据满足本点的受益学生现在可在训练结束后去图书馆的条件。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "这段证据满足本点的后续评估记录17点后到访人数的条件。"
+      }
+    },
+    "M01": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "两式相加消去 y，得 3x=9，故 x=3。"
+        ],
+        "reason": "这段证据满足本点的有合法消元操作。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "回代 x+y=7，得 y=4。"
+        ],
+        "reason": "这段证据满足本点的按自己得到的某个中间值正确代回原式求另一未知量。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "所以 x=3、y=4。"
+        ],
+        "reason": "这段证据满足本点的明确给出 x=3 且 y=4。"
+      }
+    },
+    "M02": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "将两式相加以消去 y；右边误算得到 3x=12，故 x=4。"
+        ],
+        "reason": "这段证据满足本点的有合法消元操作。操作正确而随后算术错误时，该点仍得1分。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "代回 x+y=7 算得 y=3。"
+        ],
+        "reason": "这段证据满足本点的按自己得到的某个中间值正确代回原式求另一未知量。允许沿用错误中间值。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "明确给出 x=3 且 y=4。"
+        ],
+        "reason": "这段证据满足本点的明确给出 x=3 且 y=4。"
+      }
+    },
+    "M04": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "L1 明确给出了代入操作，L2 明确给出了代入后的结果。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "L1"
+        ],
+        "reason": "L1 明确给出了代入操作，L2 没有给出具体的中间值，但代入后的结果是正确的。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "L2 明确给出了 x=3 且 y=4，符合要求。"
+      }
+    },
+    "P01": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "段落1、2、3完整地展示了电热水壶的总输入功率、有用热量和水吸收的热量，以及壶身和空气吸热的去向。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "段落2完整地给出了水吸收的热量，即48 kJ。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "L3"
+        ],
+        "reason": "段落3完整地说明了壶身和空气吸热的去向，即其余能量传给壶体或周围环境。"
+      }
+    },
+    "P03": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "Q=ηPt。",
+          "48 [单位前缀模糊] J。",
+          "还有部分能量传到壶体。"
+        ],
+        "reason": "这段证据满足本点的公式形式和单位。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "48 [单位前缀模糊] J。"
+        ],
+        "reason": "这段证据满足本点的数值和单位要求。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "还有部分能量传到壶体。"
+        ],
+        "reason": "这段证据满足本点的解释要求。"
+      }
+    },
+    "P04": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "水吸收 48 kJ。"
+        ],
+        "reason": "这段证据满足本点的公式 Q=ηPt。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "水吸收 48 kJ。"
+        ],
+        "reason": "这段证据满足本点的单位正确。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "水吸收 48 kJ。"
+        ],
+        "reason": "这段证据满足本点的说明其余能量传给壶体或周围环境。"
+      }
+    }
+  },
+  "failed": {
+    "M03": "Unterminated string starting at: line 5 column 752 (char 801)",
+    "P02": "Unterminated string starting at: line 5 column 719 (char 769)"
+  }
+}

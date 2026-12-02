@@ -1,0 +1,64 @@
+{
+  "cases": {
+    "T01": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "“周三开到晚上七点”明确了延时开放的日期和关门时间。"},
+      "benefit": {"score": 1, "evidence": ["L2"], "reason": "“训练结束较晚的同学终于能借书”说明晚训练学生现在能在训练后使用图书馆。"},
+      "tracking": {"score": 1, "evidence": ["L3"], "reason": "“统计五点以后来的学生有多少，再决定继续多久”同时说明了统计时段、人数指标和延续决策用途。"}
+    },
+    "T02": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "“周三开到晚上七点”对应周三开放至19点。"},
+      "benefit": {"score": 0, "evidence": ["L2"], "reason": "“依然无法使用”明确否定了晚训练学生在训练后使用图书馆的效果。"},
+      "tracking": {"score": 0, "evidence": [], "reason": "作答未提及统计17点后的到访人数。"}
+    },
+    "T03": {
+      "change": {"score": 0, "evidence": [], "reason": "作答未说明周三延时开放到19点。"},
+      "benefit": {"score": 0, "evidence": [], "reason": "作答未说明晚训练学生可以在训练后使用图书馆。"},
+      "tracking": {"score": 1, "evidence": ["L1"], "reason": "“数一数五点之后进来几个人，作为是否延续的依据”同时满足统计17点后到访人数和评估是否延续的要求。"}
+    },
+    "T04": {
+      "change": {"score": 1, "evidence": ["L1"], "reason": "“周三关门时刻延迟到19点”完整写出了开放时间调整。"},
+      "benefit": {"score": null, "evidence": [], "reason": "后续作答被墨迹遮盖，无法确认是否写出了晚训练学生可以在训练后入馆。"},
+      "tracking": {"score": null, "evidence": [], "reason": "后续作答被墨迹遮盖，无法确认是否写出了统计17点后到访人数以评估是否延续。"}
+    },
+    "M01": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "“两式相加消去 y”是合法的消元操作，并正确得到3x=9。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "把“x=3”代回原式“x+y=7”，正确求得“y=4”。"},
+      "result": {"score": 1, "evidence": ["L3"], "reason": "“x=3、y=4”明确给出了两个正确的解。"}
+    },
+    "M02": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "“将两式相加以消去 y”是合法操作，随后右边的算术错误按细则单独处理。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "沿用自己算出的“x=4”，代回原式“x+y=7”正确得到“y=3”。"},
+      "result": {"score": 0, "evidence": ["L1", "L2"], "reason": "作答给出“x=4”和“y=3”，两个值均错误。"}
+    },
+    "M03": {
+      "method": {"score": 0, "evidence": [], "reason": "作答未展示消元或代入操作。"},
+      "substitute": {"score": 0, "evidence": [], "reason": "作答未展示将中间值代回原式求另一未知量的过程。"},
+      "result": {"score": 1, "evidence": ["L1"], "reason": "“x=3，y=4”明确给出了两个正确的解。"}
+    },
+    "M04": {
+      "method": {"score": 1, "evidence": ["L1"], "reason": "“由第二式得 y=2x−2，代入第一式”是合法的代入消元操作。"},
+      "substitute": {"score": 1, "evidence": ["L1", "L2"], "reason": "将“x=3”代回由第二个原式等价变形所得的“y=2x−2”，正确求得“y=4”。"},
+      "result": {"score": 1, "evidence": ["L1", "L2"], "reason": "两行分别明确给出正确的“x=3”和“y=4”。"}
+    },
+    "P01": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "“总输入为 Pt，有用热量为输入的80%”分步表达了等价关系 Q=ηPt。"},
+      "quantity": {"score": 1, "evidence": ["L2"], "reason": "“4.8×10⁴ J”等于48000 J，数值和单位均正确。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "“壶身和空气也会吸热”说明了其余能量传给壶体和周围空气。"}
+    },
+    "P02": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "“Q=ηPt”直接写出了所需公式。"},
+      "quantity": {"score": 0, "evidence": ["L2"], "reason": "“48 J”与正确结果48000 J相差1000倍。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "“剩余热量散到空气”说明了其余能量传给周围环境。"}
+    },
+    "P03": {
+      "formula": {"score": 1, "evidence": ["L1"], "reason": "“Q=ηPt”直接写出了所需公式。"},
+      "quantity": {"score": null, "evidence": ["L2"], "reason": "48后的单位前缀模糊，无法确认所写结果是否为48 kJ。"},
+      "explanation": {"score": 1, "evidence": ["L3"], "reason": "“还有部分能量传到壶体”给出了细则认可的能量去向。"}
+    },
+    "P04": {
+      "formula": {"score": 0, "evidence": [], "reason": "作答未写出 Q=ηPt 或分步等价关系。"},
+      "quantity": {"score": 1, "evidence": ["L1"], "reason": "“48 kJ”的数值和单位均正确。"},
+      "explanation": {"score": 0, "evidence": ["L2"], "reason": "“其余能量全部仍在水中”给出的能量去向错误。"}
+    }
+  }
+}

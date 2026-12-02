@@ -31,4 +31,6 @@
 }
 ```
 
-全部得分点已确定时，`status` 为 `scored`，`final_score` 为依规则汇总后的分数。采用评分草案时，`rubric_status` 为 `draft`，`final_score` 保留为 null，另用 `subtotal` 表达试判小计。
+- 已有指定细则且所有得分点均确定时，`status` 为 `scored`，`final_score` 为依规则汇总后的分数。
+- 已有指定细则且存在待定点时，`status` 为 `review`，`final_score` 为 null，`subtotal` 只加总已确认的得分。
+- 采用评分草案时，`rubric_status` 为 `draft`，`status` 为 `provisional`，`final_score` 为 null，`subtotal` 是试判小计。待定点仍保留各自的 `review` 状态。

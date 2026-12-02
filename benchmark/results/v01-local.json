@@ -1,0 +1,289 @@
+{
+  "cases": {
+    "T01": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生详细描述了周三延时开放到19点，说明了晚训练学生现在可在训练结束后去图书馆，并且提到统计17点后到访人数用于评估是否继续。"
+      },
+      "benefit": {
+        "score": 0,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生没有明确说明晚训练学生现在可在训练结束后去图书馆，而是提到统计17点后到访人数用于评估是否继续，这与题目要求不符。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生详细描述了周三延时开放到19点，说明了晚训练学生现在可在训练结束后去图书馆，并且提到统计17点后到访人数用于评估是否继续。"
+      }
+    },
+    "T02": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "学生回答了周三延时开放到19点，说明了晚训练学生现在可在训练结束后去图书馆。"
+      },
+      "benefit": {
+        "score": 0,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生没有明确说明晚训练学生现在可在训练结束后去图书馆，而是提到训练结束的同学依然无法使用。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "学生说明了记录17点后到访人数，用于评估是否继续。"
+      }
+    },
+    "T03": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "学生回答了周三延时开放到19点，并且提到用傍晚的来访量决定是否继续。"
+      },
+      "benefit": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生明确说明了晚训练学生现在可在训练结束后去图书馆，没有提到该效果。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生提到用傍晚的来访量决定是否继续，没有提到17点后到访量。"
+      }
+    },
+    "T04": {
+      "change": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "学生回答了周三延时开放到19点，且没有遮盖的部分清晰可见。"
+      },
+      "benefit": {
+        "score": 0,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生遮盖了部分文本，无法辨认。"
+      },
+      "tracking": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生提到记录17点后到访人数，用于评估是否继续。"
+      }
+    },
+    "M01": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生使用合法消元操作，最终结果正确。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生正确代回中间值求另一未知量。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生明确给出 x=3 且 y=4。"
+      }
+    },
+    "M02": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "通过将两式相加消去 y，得到 x=4，然后代回 x+y=7 得到 y=3。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "通过将 x=4 代回 x+y=7 得到 y=3，正确代回了中间值。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "明确给出了 x=3 且 y=4，符合要求。"
+      }
+    },
+    "M03": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "L1: x=3，y=4。"
+        ],
+        "reason": "明确给出了 x=3 且 y=4，符合要求的解法。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "L1: x=3，y=4。"
+        ],
+        "reason": "使用 x=3 代入原方程求 y=4，符合要求的解法。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "L1: x=3，y=4。"
+        ],
+        "reason": "明确给出了 x=3 且 y=4，符合要求的结果。"
+      }
+    },
+    "M04": {
+      "method": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2"
+        ],
+        "reason": "学生使用代入法将 y=2x−2 代入 x+y=7 中，得到 x=3，然后代入 y=2x−2 得 y=4。"
+      },
+      "substitute": {
+        "score": 1,
+        "evidence": [
+          "L1"
+        ],
+        "reason": "学生明确给出 x=3 且 y=4，符合要求。"
+      },
+      "result": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生明确给出 x=3 且 y=4，符合要求。"
+      }
+    },
+    "P01": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "reason": "学生正确写出水吸收的热量公式，并给出了具体的数值和单位。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "L2"
+        ],
+        "reason": "学生正确写出水吸收的热量数值，并给出了单位。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "L3"
+        ],
+        "reason": "学生正确说明其余能量的去向，即壶身和空气也会吸热。"
+      }
+    },
+    "P03": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "Q=ηPt。",
+          "48 [单位前缀模糊] J。",
+          "还有部分能量传到壶体。"
+        ],
+        "reason": "学生正确写出公式并给出了单位和解释，说明了能量传给壶体。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "48 [单位前缀模糊] J。"
+        ],
+        "reason": "学生给出了能量的数值，单位正确。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "还有部分能量传到壶体。"
+        ],
+        "reason": "学生解释了能量的去向，说明了能量传给壶体。"
+      }
+    },
+    "P04": {
+      "formula": {
+        "score": 1,
+        "evidence": [
+          "Q = ηPt",
+          "Q = 80% * 500 W * 120 s = 48 kJ",
+          "Q = 80% * 500 J * 120 s = 48000 J",
+          "Q = 80% * 500 kJ * 120 s = 48000 kJ"
+        ],
+        "reason": "学生使用了公式 Q = ηPt 并给出了等价结果，正确计算了水吸收的热量。"
+      },
+      "quantity": {
+        "score": 1,
+        "evidence": [
+          "Q = 48 kJ",
+          "Q = 48000 J",
+          "Q = 48000 kJ"
+        ],
+        "reason": "学生正确计算了水吸收的热量，并给出了单位正确。"
+      },
+      "explanation": {
+        "score": 1,
+        "evidence": [
+          "其余能量全部仍在水中"
+        ],
+        "reason": "学生解释了其余能量全部传给壶体或周围环境。"
+      }
+    }
+  },
+  "failed": {
+    "P02": "Unterminated string starting at: line 5 column 719 (char 769)"
+  }
+}
