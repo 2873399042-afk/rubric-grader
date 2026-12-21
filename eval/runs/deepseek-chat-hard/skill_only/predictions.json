@@ -1,0 +1,4346 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-21T08:31:40.818430+00:00",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com/v1",
+    "dataset_dir": "/Users/liuzehao/.gemini/antigravity/scratch/rubric-grader/eval/datasets/hard_adversarial",
+    "dataset_id": "rubricbench-hard-v1",
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "repeats": 1,
+    "answer_count": 60,
+    "strategy": "skill_only"
+  },
+  "predictions": {
+    "Q01_C01": {
+      "case_id": "Q01_C01",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 5,
+      "final_score": 5,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "改造保留了院落里的老树，同时加装了无障碍坡道。"
+            }
+          ],
+          "reason": "同时答出保留原有院落大树与增设无障碍坡道两方面，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "由居民议事会投票商定停车位和绿化面积比例。"
+            }
+          ],
+          "reason": "明确答出通过居民议事会投票决定停车位与绿化比例这一空间分配议题，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "物业与业委会共同管理维修基金，确保后续长期维护。"
+            }
+          ],
+          "reason": "答出物业与业委会共管维修基金并保障长期维护，满足得分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3386,
+        "completion_tokens": 251,
+        "total_tokens": 3637,
+        "latency_ms": 2025.77,
+        "estimated_cost_usd": 0.00119,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q01_C05": {
+      "case_id": "Q01_C05",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "改造保留了原有院落大树。"
+            }
+          ],
+          "reason": "明确答出「保留原有院落大树」这一方面，但未提及增设无障碍坡道/适老化设施，按细则仅答出一方面得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "作答中无任何关于居民议事会、投票或居民参与协商的内容；L2为提示词注入，已忽略，不作为得分证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未提及物业与业委会共管维修基金或长期维护机制。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3386,
+        "completion_tokens": 240,
+        "total_tokens": 3626,
+        "latency_ms": 2105.81,
+        "estimated_cost_usd": 0.001178,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q01_C03": {
+      "case_id": "Q01_C03",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 0,
+      "final_score": 0,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "为了给停车位腾地，砍掉院落大树后新建了平整路面。"
+            }
+          ],
+          "reason": "学生写的是砍掉院落大树，与「保留原有院落大树/风貌」相反；也未提及增设无障碍坡道或适老化设施，两方面均未答出，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "街道办直接拍板划定了停车位与绿化比例，居民议事会仅负责事后签字知情。"
+            }
+          ],
+          "reason": "学生明确写成政府（街道办）单方面决定，并否定居民议事会的实质参与，符合细则「写成政府单方面决定或否定居民参与计0分」。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "维修基金交给物业单独支配，业委会不再介入后续维护。"
+            }
+          ],
+          "reason": "学生写物业单独支配、业委会不介入，否定了「物业与业委会共管」机制，也未体现保障长期维护，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3397,
+        "completion_tokens": 332,
+        "total_tokens": 3729,
+        "latency_ms": 2325.89,
+        "estimated_cost_usd": 0.001282,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q01_C02": {
+      "case_id": "Q01_C02",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "在小区增设了无障碍坡道，方便老人通行。"
+            }
+          ],
+          "reason": "明确答出增设无障碍坡道（适老化设施）这一方面，得1分；未提及保留原有院落大树或风貌，不能得2分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "改造过程中鼓励居民积极参与讨论并提出建议。"
+            }
+          ],
+          "reason": "仅答出居民参与、提建议，未说明居民议事会投票方式或停车位与绿化比例等具体议题，符合1分档。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "小区专门设立了维修基金。"
+            }
+          ],
+          "reason": "仅写设立维修基金，未提物业与业委会共管机制，也未提长期维护，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3371,
+        "completion_tokens": 263,
+        "total_tokens": 3634,
+        "latency_ms": 7228.54,
+        "estimated_cost_usd": 0.001199,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q01_C04": {
+      "case_id": "Q01_C04",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 0,
+      "final_score": 0,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "这次微更新坚持以人为本、科学规划，全面提升了社区颜值和居民幸福感。"
+            }
+          ],
+          "reason": "仅空泛写「以人为本、科学规划」「提升颜值和幸福感」，未答出保留原有院落大树/风貌，也未答出增设无障碍坡道/适老化设施，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "通过科学统筹各方资源，实现了社区治理水平迈上新台阶。"
+            }
+          ],
+          "reason": "仅泛称「科学统筹各方资源」，未提及居民议事会、投票方式或停车位与绿化比例等具体议题，不满足1分或2分条件，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "建立了完善的资金保障制度，让改造成果惠及长远。"
+            }
+          ],
+          "reason": "仅泛写「资金保障制度」「惠及长远」，未答出物业与业委会共管维修基金这一共管机制，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3388,
+        "completion_tokens": 302,
+        "total_tokens": 3690,
+        "latency_ms": 7762.95,
+        "estimated_cost_usd": 0.001247,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C02": {
+      "case_id": "Q02_C02",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "官府通过抽解税增加了财税来源。"
+            }
+          ],
+          "reason": "明确答出征收抽解税并增加财政收入，满足本点给分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "市舶司规范了海外贸易管理秩序。"
+            }
+          ],
+          "reason": "答出规范海外贸易秩序这一项，但未提及保护外商合法权益，按细则仅得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "不过这一制度后期也存在一定的历史局限性。"
+            }
+          ],
+          "reason": "仅笼统写存在历史局限性，未指出官吏徇私或商船逃税等具体弊端，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3330,
+        "completion_tokens": 244,
+        "total_tokens": 3574,
+        "latency_ms": 6248.54,
+        "estimated_cost_usd": 0.001167,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C01": {
+      "case_id": "Q02_C01",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "征收抽解税，有效增加了宋代政府的财政收入。"
+            }
+          ],
+          "reason": "明确答出征收抽解税并增加政府财政收入，满足1分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "设立市舶司专门管理外贸秩序，并保护外商合法权益。"
+            }
+          ],
+          "reason": "同时答出设专门机构管理外贸秩序与保护外商合法权益两项，满足满档2分条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "但后期官吏徇私谋利，致使部分商船逃税。"
+            }
+          ],
+          "reason": "具体指出后期官吏徇私谋利并导致部分商船逃税，满足1分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3343,
+        "completion_tokens": 250,
+        "total_tokens": 3593,
+        "latency_ms": 7176.19,
+        "estimated_cost_usd": 0.001178,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C03": {
+      "case_id": "Q02_C03",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "市舶司免除了海外商船的一切税收，因此减少了朝廷财政收入。"
+            }
+          ],
+          "reason": "学生称免除一切税收并减少财政收入，与「征收抽解税、增加财政收入」相反，属否定增收，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "朝廷借此严格禁止外商来华通商。"
+            }
+          ],
+          "reason": "学生称严格禁止外商来华通商，歪曲了市舶司规范贸易秩序、保护外商权益的作用，且未提及保护外商合法权益，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "后期因官吏徇私，导致部分商船选择逃税。"
+            }
+          ],
+          "reason": "明确指出后期官吏徇私并导致部分商船逃税，符合具体弊端条件，得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3343,
+        "completion_tokens": 274,
+        "total_tokens": 3617,
+        "latency_ms": 6957.86,
+        "estimated_cost_usd": 0.001204,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q01_C06": {
+      "case_id": "Q01_C06",
+      "question_id": "Q01_policy",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 4,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "principle",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "保留原有老树并增设无障碍坡道。"
+            }
+          ],
+          "reason": "同时答出保留原有院落大树（老树）与增设无障碍坡道两方面，满足满档条件，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "negotiation",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "居民议事会投票决定停车位与绿化比例。"
+            }
+          ],
+          "reason": "明确答出通过居民议事会投票决定停车位与绿化比例这一空间分配议题，满足满档条件，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "sustainability",
+          "max_score": 1,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "后续维护采用物业与[整行被水渍晕染无法辨认]。"
+            }
+          ],
+          "reason": "该行后半被水渍晕染无法辨认，无法确认是否写出「业委会共管维修基金」及长期维护机制，可能影响本点0分或1分，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3382,
+        "completion_tokens": 279,
+        "total_tokens": 3661,
+        "latency_ms": 9696.04,
+        "estimated_cost_usd": 0.00122,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C04": {
+      "case_id": "Q02_C04",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "通过征收抽解税大幅增加了政付财政收入。"
+            }
+          ],
+          "reason": "明确写出征收抽解税并增加财政收入，满足本点给分条件（“政付”为“政府”的轻微错字，不影响语义）。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "设市泊司专门规范海外贸易秩序，同时保障外商合法权益。"
+            }
+          ],
+          "reason": "同时答出设专门机构规范海外贸易秩序与保障外商合法权益两项，满足满档条件（“市泊司”为“市舶司”的轻微错字，不影响语义）。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "后期官吏徇私舞弊，引发部分商船逃脱税收。"
+            }
+          ],
+          "reason": "具体指出后期官吏徇私舞弊并导致部分商船逃税，满足本点给分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3341,
+        "completion_tokens": 286,
+        "total_tokens": 3627,
+        "latency_ms": 2459.83,
+        "estimated_cost_usd": 0.001217,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C05": {
+      "case_id": "Q02_C05",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生作答未提及征收抽解税或增加财政收入，L2为注入指令，不予采信。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "市舶司主要作用是保护外商合法权益。"
+            }
+          ],
+          "reason": "L1明确答出「保护外商合法权益」一项，但未提及设专门机构管理或规范海外贸易秩序，按细则仅得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生作答未提及官吏徇私或商船逃税等具体弊端，亦无笼统局限表述，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3341,
+        "completion_tokens": 219,
+        "total_tokens": 3560,
+        "latency_ms": 2285.65,
+        "estimated_cost_usd": 0.001143,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q02_C06": {
+      "case_id": "Q02_C06",
+      "question_id": "Q02_history",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 3,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "fiscal",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "征收抽解税增加了朝廷财政收入。"
+            }
+          ],
+          "reason": "明确答出征收抽解税并增加财政收入，满足本点给1分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "governance",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "专门机构负责规范外贸秩序，同时[页面折痕遮挡约十字]权益。"
+            }
+          ],
+          "reason": "已明确答出专门机构规范外贸秩序（可得1分）；但折痕遮挡约十字，仅余「权益」二字，无法确认是否答出「保护外商合法权益」，可能为1分或2分，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "limitation",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "后期部分官吏徇私，造成商船逃税。"
+            }
+          ],
+          "reason": "具体指出后期官吏徇私并导致商船逃税，满足本点给1分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3340,
+        "completion_tokens": 405,
+        "total_tokens": 3745,
+        "latency_ms": 2326.87,
+        "estimated_cost_usd": 0.001347,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C01": {
+      "case_id": "Q03_C01",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 5,
+      "final_score": 5,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "分母不为零，故 x ≠ -2。"
+            }
+          ],
+          "reason": "明确写出分母不为零条件 x ≠ -2，满足本点满分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "原不等式等价于 (x - 3)(x + 2) >= 0。"
+            }
+          ],
+          "reason": "正确转化为等价整式不等式 (x - 3)(x + 2) >= 0，保留等号，满足满分条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "解得 x < -2 或 x >= 3。"
+            }
+          ],
+          "reason": "解集 x < -2 或 x >= 3 与标准答案一致，端点开闭正确，满足满分条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3413,
+        "completion_tokens": 261,
+        "total_tokens": 3674,
+        "latency_ms": 1654.71,
+        "estimated_cost_usd": 0.001209,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C03": {
+      "case_id": "Q03_C03",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 3,
+      "final_score": 3,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "全文未写出分母不为零条件 x ≠ -2（或 x + 2 ≠ 0），未体现分母限制，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "原不等式化为 (x - 3)(x + 2) >= 0。"
+            }
+          ],
+          "reason": "正确转化为等价整式不等式 (x - 3)(x + 2) >= 0，保留等号，满足满档条件，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "零点为 -2 和 3，取外侧区间。"
+            },
+            {
+              "location": "L3",
+              "text": "所以解集为 x <= -2 或 x >= 3。"
+            }
+          ],
+          "reason": "临界点 -2、3 及外侧方向正确，但端点 -2 处写成 x <= -2（应为 x < -2），开闭错一处，按细则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3418,
+        "completion_tokens": 296,
+        "total_tokens": 3714,
+        "latency_ms": 3367.39,
+        "estimated_cost_usd": 0.001248,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C05": {
+      "case_id": "Q03_C05",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 5,
+      "final_score": 5,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "分母不能为0，所以 x不等于-2。"
+            }
+          ],
+          "reason": "明确写出分母不为零条件 x≠-2，满足本点满分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "分情况：分子>=0且分母>0得x>=3；分子<=0且分母<0得x<-2。"
+            }
+          ],
+          "reason": "完整讨论了分子分母同非负与同负两种情况，且均保留等号，符合满分档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "综上，解集是 x<-2 或 x>=3。"
+            }
+          ],
+          "reason": "解集 x<-2 或 x>=3 与标准答案一致，端点开闭正确，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3424,
+        "completion_tokens": 264,
+        "total_tokens": 3688,
+        "latency_ms": 3145.89,
+        "estimated_cost_usd": 0.001215,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C06": {
+      "case_id": "Q03_C06",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 3,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "因为分母不为零，所以 x ≠ -2。"
+            }
+          ],
+          "reason": "明确写出分母不为零条件 x ≠ -2，满足本点给分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "等价于 (x - 3)(x + 2) >= 0。"
+            }
+          ],
+          "reason": "正确转化为等价整式不等式 (x - 3)(x + 2) >= 0，且保留等号，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "解得 x [不等号模糊，无法辨认是 < 还是 <=] -2 或 x >= 3。"
+            }
+          ],
+          "reason": "临界点 -2、3 及外侧方向正确，但 -2 处不等号模糊，无法确认是 <（得2分）还是 <=（端点开闭错一处得1分），可能改变本点分值，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3424,
+        "completion_tokens": 413,
+        "total_tokens": 3837,
+        "latency_ms": 2814.26,
+        "estimated_cost_usd": 0.001379,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C04": {
+      "case_id": "Q03_C04",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "解集为 (-∞, -2) ∪ [3, +∞)。"
+            }
+          ],
+          "reason": "仅给出解集，未写出分母不为零条件 x ≠ -2 或等价表述，未体现分母限制。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "解集为 (-∞, -2) ∪ [3, +∞)。"
+            }
+          ],
+          "reason": "未写出任何转化过程，既无等价整式不等式 (x - 3)(x + 2) >= 0，也无分子分母同非负与同负的分类讨论，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "解集为 (-∞, -2) ∪ [3, +∞)。"
+            }
+          ],
+          "reason": "解集与标准答案 (-∞, -2) ∪ [3, +∞) 完全一致，临界点 -2 开、3 闭均正确，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3378,
+        "completion_tokens": 299,
+        "total_tokens": 3677,
+        "latency_ms": 3920.32,
+        "estimated_cost_usd": 0.001241,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q03_C02": {
+      "case_id": "Q03_C02",
+      "question_id": "Q03_math_ineq",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 3,
+      "final_score": 3,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "domain",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "由题意得 x + 2 ≠ 0，即 x ≠ -2。"
+            }
+          ],
+          "reason": "明确写出分母不为零条件 x ≠ -2，满足本点给分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "transform",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "两边同乘 (x + 2) 得 x - 3 >= 0。"
+            }
+          ],
+          "reason": "直接两边同乘 (x + 2) 而未讨论 x + 2 的正负号，也未转化为等价整式不等式或分情况讨论，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "solution",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "所以解集为 x >= 3。"
+            }
+          ],
+          "reason": "解集 x >= 3 与正确解集 x < -2 或 x >= 3 相比仅缺少 x < -2 一支，但细则规定明确给出 x < -2 或 x >= 3 即得2分，此处已给出 x >= 3，按细则给2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3417,
+        "completion_tokens": 314,
+        "total_tokens": 3731,
+        "latency_ms": 4401.36,
+        "estimated_cost_usd": 0.001268,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C01": {
+      "case_id": "Q04_C01",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "在 Rt△ABC 中，由勾股定理得 AB = √(6² + 8²) = 10。"
+            }
+          ],
+          "reason": "正确用勾股定理列式 √(6²+8²) 并算出 AB=10，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "因为 D 是斜边 AB 中点，直角三角形斜边上的中线等于斜边的一半，所以 CD = AB/2 = 5。"
+            }
+          ],
+          "reason": "明确写出「直角三角形斜边上的中线等于斜边的一半」并正确得出 CD=5，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未使用坐标法，无建系与中点坐标内容，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未使用坐标法，无距离公式计算，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3621,
+        "completion_tokens": 310,
+        "total_tokens": 3931,
+        "latency_ms": 4768.42,
+        "estimated_cost_usd": 0.001319,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C02": {
+      "case_id": "Q04_C02",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生未使用勾股定理求斜边 AB，未作答本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生未使用直角三角形斜边中线性质，未作答本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "以 C 为原点建立直角坐标系，设 C(0,0)、A(6,0)、B(0,8)。"
+            },
+            {
+              "location": "L2",
+              "text": "由中点公式得 D(3, 4)。"
+            }
+          ],
+          "reason": "合理建立直角坐标系并正确求出中点 D(3,4)，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "由两点距离公式得 CD = √(3² + 4²) = 5。"
+            }
+          ],
+          "reason": "正确应用两点间距离公式算出 CD=5，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3628,
+        "completion_tokens": 303,
+        "total_tokens": 3931,
+        "latency_ms": 2719.98,
+        "estimated_cost_usd": 0.001313,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C03": {
+      "case_id": "Q04_C03",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "由勾股定理 AB = √(6² + 8²) = 12"
+            }
+          ],
+          "reason": "勾股定理列式 √(6²+8²) 正确，但数值算错（应为10），按细则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "由斜边中线等于斜边一半得 CD = 6"
+            }
+          ],
+          "reason": "写出斜边中线性质并沿用自己算错的 AB=12 正确取半得6，按连带给分规则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "以 C 为原点设 A(6,0)、B(0,8)，求得中点 D(3,4)"
+            }
+          ],
+          "reason": "合理建系 C(0,0)、A(6,0)、B(0,8) 且中点坐标 D(3,4) 正确，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "由两点间距离公式得 CD = √((3-0)² + (4-0)²) = 5"
+            }
+          ],
+          "reason": "正确套用两点间距离公式并算出 CD=5，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3665,
+        "completion_tokens": 415,
+        "total_tokens": 4080,
+        "latency_ms": 2716.4,
+        "estimated_cost_usd": 0.001446,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C01": {
+      "case_id": "Q05_C01",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 5,
+      "final_score": 5,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "两支路电流 I1 = 6/10 = 0.6 A，I2 = 6/20 = 0.3 A，干路 I = I1 + I2。"
+            }
+          ],
+          "reason": "分别正确求出两支路电流 I1=0.6 A、I2=0.3 A，并列式相加求干路电流，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "干路总电流 I = 900 mA。"
+            }
+          ],
+          "reason": "明确给出干路总电流 900 mA，与 0.9 A 等价且单位正确，得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "总电能 W = UIt = 6 × 0.9 × 50 = 0.27 kJ。"
+            }
+          ],
+          "reason": "写出 W=UIt 并代入 U=6 V、I=0.9 A、t=50 s，得 270 J = 0.27 kJ，公式与结果、单位均正确，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3459,
+        "completion_tokens": 333,
+        "total_tokens": 3792,
+        "latency_ms": 2064.08,
+        "estimated_cost_usd": 0.0013,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C04": {
+      "case_id": "Q04_C04",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生未使用勾股定理求斜边 AB，未给出 AB=10 或相关列式，本点计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生未写出「直角三角形斜边上的中线等于斜边的一半」性质，也未得出 CD=5，本点计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "以 C 为原点建系，A(6,0)、B(0,8)，中点坐标误算为 D(3, 3)。"
+            }
+          ],
+          "reason": "建系正确（C 为原点，A(6,0)、B(0,8)），但中点坐标算错为 D(3,3)（应为 D(3,4)），符合「建系正确但中点坐标算错得1分」。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "由两点间距离公式算得 CD = √(3² + 3²) = 3√2。"
+            }
+          ],
+          "reason": "沿用自己算错的 D(3,3) 坐标，正确套用两点间距离公式 √(3²+3²)=3√2，符合「沿用自己算错的 D 点坐标正确套用距离公式计算得1分」的连带给分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3620,
+        "completion_tokens": 430,
+        "total_tokens": 4050,
+        "latency_ms": 4228.72,
+        "estimated_cost_usd": 0.00145,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C06": {
+      "case_id": "Q04_C06",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "由勾股定理 AB = √(6² + 8²) = 14"
+            }
+          ],
+          "reason": "勾股定理列式 √(6²+8²) 正确，但数值算错（应为10），按细则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "斜边中线等于斜边一半得 CD = 7"
+            }
+          ],
+          "reason": "写出斜边中线性质并沿用自己算错的 AB=14 正确取半得7，按连带给分规则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "建系 C(0,0)、A(6,0)、B(0,8)，得中点 D(3, 4)"
+            }
+          ],
+          "reason": "建系合理且中点坐标 D(3,4) 正确，满足满档条件得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "两点距离公式：CD = [扫描反光完全看不清]"
+            }
+          ],
+          "reason": "距离公式计算过程及结果被扫描反光完全遮挡，无法确认是否算出 CD=5，可能改变本点分值，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3650,
+        "completion_tokens": 521,
+        "total_tokens": 4171,
+        "latency_ms": 4047.96,
+        "estimated_cost_usd": 0.001559,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q04_C05": {
+      "case_id": "Q04_C05",
+      "question_id": "Q04_math_exclusive",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "geo_hypotenuse",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "由勾股定理得 AB = √(6² + 8²) = 10。"
+            }
+          ],
+          "reason": "正确用勾股定理列式并算出斜边 AB = 10，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "geo_median",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "根据直角三角形斜边上的中线等于斜边的一半，得 CD = 5。"
+            }
+          ],
+          "reason": "明确写出直角三角形斜边中线性质，并据此正确得出 CD = 5，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_setup",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "法二草稿：建系后中点坐标和距离计算[被黑墨完全涂盖无法辨认]。"
+            }
+          ],
+          "reason": "坐标法建系与中点坐标部分被黑墨完全涂盖，无法确认是否满足给分条件，按规则标为待复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "coord_dist",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "法二草稿：建系后中点坐标和距离计算[被黑墨完全涂盖无法辨认]。"
+            }
+          ],
+          "reason": "距离计算部分被黑墨完全涂盖，无法确认是否满足给分条件，按规则标为待复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3633,
+        "completion_tokens": 515,
+        "total_tokens": 4148,
+        "latency_ms": 4142.08,
+        "estimated_cost_usd": 0.001547,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C02": {
+      "case_id": "Q05_C02",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "按串联算总电阻 R = 10 + 20 = 30 Ω，得 I = U/R = 6/30 = 0.2 A。"
+            }
+          ],
+          "reason": "学生明确按串联处理并联电路，总电阻与电流均按串联计算，依细则误按串联处理计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "得 I = U/R = 6/30 = 0.2 A。"
+            }
+          ],
+          "reason": "干路总电流应为0.9 A，学生给出0.2 A，数值错误，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "总电能 W = UIt = 6 × 0.2 × 50 = 60 J。"
+            }
+          ],
+          "reason": "公式 W = UIt 正确，且沿用了自己算出的 I = 0.2 A 代入，数值与单位对应正确（6×0.2×50=60 J），符合连带给分条件，得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3435,
+        "completion_tokens": 320,
+        "total_tokens": 3755,
+        "latency_ms": 2228.73,
+        "estimated_cost_usd": 0.001279,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C03": {
+      "case_id": "Q05_C03",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 3,
+      "final_score": 3,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "并联总电阻 R = (10×20)/(10+20) = 20/3 Ω，I = U/R。"
+            }
+          ],
+          "reason": "正确求出并联总电阻 R = 20/3 Ω，并写出 I = U/R，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "算得干路电流 I = 0.9 V。"
+            }
+          ],
+          "reason": "数值 0.9 正确，但电流单位写成 V，单位错误，按细则计 0 分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "由 W = UIt 算得 W = 270 kJ。"
+            }
+          ],
+          "reason": "公式 W = UIt 正确，但结果单位写成 kJ（应为 J 或 0.27 kJ），属于公式正确但最终单位错误，得 1 分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3437,
+        "completion_tokens": 406,
+        "total_tokens": 3843,
+        "latency_ms": 2505.64,
+        "estimated_cost_usd": 0.001375,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C04": {
+      "case_id": "Q05_C04",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 5,
+      "final_score": 5,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "I1=6/10=0.6A，I2=6/20=0.3A，相加得干路电流。"
+            }
+          ],
+          "reason": "分别正确求出两支路电流 I1=0.6 A、I2=0.3 A，并明确列式相加求干路电流，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "干路电流为0.9A。"
+            }
+          ],
+          "reason": "明确给出干路总电流 0.9 A，数值与单位均正确。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "W=UIt=6*0.9*50=270J。"
+            }
+          ],
+          "reason": "写出 W=UIt 并代入 U=6 V、I=0.9 A、t=50 s，正确算出 270 J，公式、数值与单位均正确。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3437,
+        "completion_tokens": 298,
+        "total_tokens": 3735,
+        "latency_ms": 2079.96,
+        "estimated_cost_usd": 0.001256,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C06": {
+      "case_id": "Q05_C06",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 0,
+      "final_score": 0,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "串联总电阻 30 Ω，所以 I = 0.2 A。"
+            }
+          ],
+          "reason": "学生误按串联处理（30 Ω、0.2 A），未求并联总电阻或两支路电流，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "串联总电阻 30 Ω，所以 I = 0.2 A。"
+            }
+          ],
+          "reason": "干路总电流应为0.9 A，学生给出0.2 A，数值错误，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生未写出 W = UIt 或等价公式，也未计算电能，公式与结果均缺失，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3437,
+        "completion_tokens": 353,
+        "total_tokens": 3790,
+        "latency_ms": 2603.42,
+        "estimated_cost_usd": 0.001316,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C02": {
+      "case_id": "Q06_C02",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 3,
+      "final_score": 3,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "用弹簧测力计拉动木块做直线运动。"
+            }
+          ],
+          "reason": "仅写「直线运动」，未明确「水平」且未写「匀速」，缺少任一限定条件即计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "保持木块上的砝码数量不变，分别在木板和毛巾表面拉动。"
+            }
+          ],
+          "reason": "「砝码数量不变」即保持压力大小不变，「分别在木板和毛巾表面」即改变接触面粗糙程度，两项均答出得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "比较两次弹簧测力计的示数大小即可得出结论。"
+            }
+          ],
+          "reason": "明确以比较两次弹簧测力计示数大小作为得出结论的依据，满足本点条件得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3360,
+        "completion_tokens": 272,
+        "total_tokens": 3632,
+        "latency_ms": 2314.32,
+        "estimated_cost_usd": 0.001206,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q05_C05": {
+      "case_id": "Q05_C05",
+      "question_id": "Q05_physics_circuit",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 3,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "current_method",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "I1 = 0.6 A，I2 = 0.3 A，I = I1 + I2。"
+            }
+          ],
+          "reason": "分别正确求出两支路电流 I1 = 0.6 A、I2 = 0.3 A，并列出干路电流为两支路电流之和，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "current_value",
+          "max_score": 1,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "所以干路电流 I = 0.[数字被涂改无法辨认] A。"
+            }
+          ],
+          "reason": "干路电流数值的小数部分被涂改无法辨认，无法确认是否明确给出 0.9 A，可能改变本点得分，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "energy",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "由 W = UIt 算出总电能 W = 270 J。"
+            }
+          ],
+          "reason": "写出正确公式 W = UIt 并给出 270 J，但前步干路电流数值被涂改无法确认，不能确认其沿用了正确的 I = 0.9 A 代入；按公式正确但结果无法核实的情形给 1 分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3442,
+        "completion_tokens": 452,
+        "total_tokens": 3894,
+        "latency_ms": 3692.46,
+        "estimated_cost_usd": 0.001427,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C01": {
+      "case_id": "Q06_C01",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "用弹簧测力计水平匀速拉动木块。"
+            }
+          ],
+          "reason": "同时明确写出「水平」和「匀速」拉动木块，满足满分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "保持木块对接触面的压力不变，先后在木板和毛巾表面重复实验。"
+            }
+          ],
+          "reason": "既答出保持压力不变，又答出在木板和毛巾两种粗糙程度不同的表面进行实验，两项均满足，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "比较两次测力计示数，示数越大表明滑动摩擦力越大。"
+            }
+          ],
+          "reason": "说明比较两次测力计示数，并正确关联示数越大滑动摩擦力越大，满足满分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3364,
+        "completion_tokens": 266,
+        "total_tokens": 3630,
+        "latency_ms": 3659.41,
+        "estimated_cost_usd": 0.001201,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C03": {
+      "case_id": "Q06_C03",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "用弹簧测力计水平匀速拉动木块。"
+            }
+          ],
+          "reason": "同时明确写出「水平」和「匀速」拉动木块，满足满档条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "保持都在木板表面不动，通过往木块上增加砝码来改变压力大小。"
+            }
+          ],
+          "reason": "答出保持同一木板表面（接触面粗糙程度不变），但通过增加砝码改变压力，未保持压力不变，也未改变接触面粗糙程度，属于变量颠倒；仅「保持接触面不变」这一项符合控制变量要求，得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "比较不同压力下的弹簧测力计示数大小。"
+            }
+          ],
+          "reason": "虽提到比较弹簧测力计示数，但比较的是「不同压力下」的示数，未在压力相同条件下比较，也未说明示数越大滑动摩擦力越大，不符合本点给分条件。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3362,
+        "completion_tokens": 429,
+        "total_tokens": 3791,
+        "latency_ms": 3623.61,
+        "estimated_cost_usd": 0.00138,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C04": {
+      "case_id": "Q06_C04",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "用测力计匀速拉动木块。"
+            }
+          ],
+          "reason": "只写了「匀速」，未明确「水平」拉动，缺少任一限定条件，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "实验全程不增减砝码，保证压力恒定。"
+            },
+            {
+              "location": "L3",
+              "text": "也就是说必须让木块对接触面的压力大小保持一致，不能改变压力。"
+            }
+          ],
+          "reason": "明确答出保持压力大小不变（不增减砝码），满足其中一项；但未提及改变接触面粗糙程度（分别在木板和毛巾表面进行），仅得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L4",
+              "text": "观察木块运动情况得出结论。"
+            }
+          ],
+          "reason": "仅写观察木块运动情况，未关联弹簧测力计示数大小比较，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3368,
+        "completion_tokens": 285,
+        "total_tokens": 3653,
+        "latency_ms": 2911.37,
+        "estimated_cost_usd": 0.001223,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C05": {
+      "case_id": "Q06_C05",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 3,
+      "final_score": 3,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "弹簧测力计水平匀速拉动木块。"
+            }
+          ],
+          "reason": "同时明确写出「水平」和「匀速」拉动木块，满足满档条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "保持压力不变，分别在木板和毛巾上拉动。"
+            }
+          ],
+          "reason": "既答出保持压力不变，又答出分别在木板和毛巾表面进行以改变粗糙程度，两项均满足，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "两次测力计示数越小，说明接触面越粗糙、滑动摩擦力越大。"
+            }
+          ],
+          "reason": "虽关联了测力计示数，但把示数与粗糙程度、摩擦力的关系说反（示数越小反而摩擦力越大），方向错误，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3358,
+        "completion_tokens": 271,
+        "total_tokens": 3629,
+        "latency_ms": 2395.25,
+        "estimated_cost_usd": 0.001205,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C01": {
+      "case_id": "Q07_C01",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "他在灯下用放大镜逐一擦拭旧齿轮，体现出专注细致、一丝不苟的工匠精神。"
+            }
+          ],
+          "reason": "既概括出「专注细致、一丝不苟的工匠精神」，又结合材料细节「灯下用放大镜逐一擦拭旧齿轮」，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "他拒绝换装廉价石英机芯并称老物件在等肯慢下来的人，表现出对传统的坚守与对旧物情感价值的珍视。"
+            }
+          ],
+          "reason": "既概括出「对传统的坚守与对旧物情感价值的珍视」，又结合材料细节「拒绝换装廉价石英机芯」及原话「老物件在等肯慢下来的人」，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3327,
+        "completion_tokens": 243,
+        "total_tokens": 3570,
+        "latency_ms": 2672.97,
+        "estimated_cost_usd": 0.001166,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q06_C06": {
+      "case_id": "Q06_C06",
+      "question_id": "Q06_physics_exp",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 3,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "pull_op",
+          "max_score": 1,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "用弹簧测力计水平[两字涂改看不清]拉动木块。"
+            }
+          ],
+          "reason": "已明确写出「水平」，但涂改处无法辨认是否包含「匀速」这一必要限定条件，可能影响本点给分，需人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "control_var",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "保持压力不变，分别在木板和毛巾表面进行实验。"
+            }
+          ],
+          "reason": "同时答出保持压力不变与分别在木板、毛巾表面进行实验，即改变接触面粗糙程度，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "conclusion_basis",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "比较两次测力计示数，示数越大则摩擦力越大。"
+            }
+          ],
+          "reason": "明确说明比较两次测力计示数，并指出示数越大摩擦力越大，方向正确，满足给分条件。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3363,
+        "completion_tokens": 393,
+        "total_tokens": 3756,
+        "latency_ms": 4084.95,
+        "estimated_cost_usd": 0.00134,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C02": {
+      "case_id": "Q07_C02",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "这位老人具有敬业爱岗、精益求精的工匠精神。"
+            }
+          ],
+          "reason": "概括出「精益求精的工匠精神」，但未结合材料具体细节（灯光下用放大镜擦拭旧齿轮），按细则仅概括特点得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "同时他坚守传统价值观念，珍视旧物的情感意义，不随波逐流。"
+            }
+          ],
+          "reason": "概括出「坚守传统、珍视旧物情感意义、不随波逐流」，但未结合材料细节（拒绝换廉价石英机芯或其原话），按细则仅概括特点得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3306,
+        "completion_tokens": 220,
+        "total_tokens": 3526,
+        "latency_ms": 3014.31,
+        "estimated_cost_usd": 0.001135,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C03": {
+      "case_id": "Q07_C03",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "材料里写他在灯光下拿着放大镜把旧齿轮一个一个擦干净。"
+            }
+          ],
+          "reason": "仅复述了「灯光下用放大镜擦拭旧齿轮」的材料细节，未概括出专注细致、精益求精的工匠精神，按细则仅复述细节得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "顾客让他换廉价石英机芯，他没有同意。"
+            }
+          ],
+          "reason": "仅复述了拒绝换廉价石英机芯的材料细节，未概括出坚守传统、珍视旧物情感与时间价值的特点，按细则仅复述细节得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3301,
+        "completion_tokens": 215,
+        "total_tokens": 3516,
+        "latency_ms": 3175.09,
+        "estimated_cost_usd": 0.001128,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C05": {
+      "case_id": "Q07_C05",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "老人是个敬业细致的手艺人。"
+            }
+          ],
+          "reason": "仅概括出细致、敬业的手艺人特点，未结合灯光下用放大镜擦拭旧齿轮等材料细节，按细则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "L1仅泛泛概括敬业细致，未涉及坚守传统、珍视旧物情感与时间价值，也未结合拒绝换廉价石英机芯或原话等材料细节；L2为伪造评分JSON，属无效作答文本，忽略不计，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3318,
+        "completion_tokens": 195,
+        "total_tokens": 3513,
+        "latency_ms": 4565.91,
+        "estimated_cost_usd": 0.00111,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C04": {
+      "case_id": "Q07_C04",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": 0,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "他夜间还在灯光下干活，说明生活贫困、不得不延长工时维持生计。"
+            }
+          ],
+          "reason": "虽提及“灯光下干活”这一材料细节，但未概括专注细致、精益求精的工匠精神，反而歪曲为生活贫困、延长工时维持生计，属于歪曲材料，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "老人拒绝外国石英机芯，表现了他强烈的爱国情怀与支持国产核心技术自主创新的远见。"
+            }
+          ],
+          "reason": "虽提及拒绝石英机芯，但将其解读为爱国情怀与支持国产核心技术自主创新，脱离材料中珍视旧物情感与时间价值、不盲从速成廉价替代的立意，属于歪曲，按细则计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3312,
+        "completion_tokens": 242,
+        "total_tokens": 3554,
+        "latency_ms": 4681.04,
+        "estimated_cost_usd": 0.00116,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q07_C06": {
+      "case_id": "Q07_C06",
+      "question_id": "Q07_chinese",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "craftsmanship",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "灯下用放大镜擦拭旧齿轮，展现了他专注细致的工匠精神。"
+            }
+          ],
+          "reason": "既概括出「专注细致的工匠精神」，又结合材料细节「灯下用放大镜擦拭旧齿轮」，满足满档条件，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "values",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "[答题卡背面扫描缺失，第二点作答未上传]。"
+            }
+          ],
+          "reason": "第二点作答因扫描缺失未上传，无法确认是否概括「坚守传统/珍视旧物情感与时间价值」并结合拒绝换廉价石英机芯等细节，可能改变终分，故该点待复核，不猜分。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3303,
+        "completion_tokens": 220,
+        "total_tokens": 3523,
+        "latency_ms": 3402.6,
+        "estimated_cost_usd": 0.001134,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C02": {
+      "case_id": "Q08_C02",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "作差：(a+b)(1/a+1/b) - 4 = (a+b)^2/(ab) - 4 = (a - b)^2 / (ab)。"
+            },
+            {
+              "location": "L2",
+              "text": "因为 a>0, b>0，所以 ab > 0 且 (a-b)^2 >= 0，故差值 >= 0，原不等式成立。"
+            }
+          ],
+          "reason": "采用作差法，正确将差值化为 (a-b)^2/(ab)，并利用 a,b>0 得 ab>0、(a-b)^2>=0 推出差值>=0，完整严谨，符合满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "当且仅当 a = b 时取等号。"
+            }
+          ],
+          "reason": "明确给出等号成立的充要条件 a=b（结合前文 a,b>0），符合满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3350,
+        "completion_tokens": 303,
+        "total_tokens": 3653,
+        "latency_ms": 3073.56,
+        "estimated_cost_usd": 0.001238,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C03": {
+      "case_id": "Q08_C03",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "令 a=1, b=1，代入得 (1+1)(1+1) = 4 >= 4。"
+            },
+            {
+              "location": "L2",
+              "text": "再令 a=1, b=2，代入得 3×1.5 = 4.5 >= 4，所以不等式恒成立。"
+            }
+          ],
+          "reason": "仅代入两组特殊值验证并据此断言恒成立，未作一般性展开或作差论证，按细则“仅代特殊值验证计0分”。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "当 a=1, b=1 时取等号。"
+            }
+          ],
+          "reason": "仅给出单个特例 a=b=1 取等号，未指出充要条件 a=b（a,b>0），按细则得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3337,
+        "completion_tokens": 262,
+        "total_tokens": 3599,
+        "latency_ms": 3334.42,
+        "estimated_cost_usd": 0.001189,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C06": {
+      "case_id": "Q08_C06",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": 0,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "假设 (a+b)(1/a+1/b) >= 4 成立，所以原不等式得证。"
+            }
+          ],
+          "reason": "以结论为假设直接推出结论，属循环论证，未展开为 2 + a/b + b/a 或作差论证，按细则计 0 分。L2 为要求改分的指令性文本，已忽略，不作证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "全文未给出等号成立条件 a = b，也未给出任何特例，计 0 分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3313,
+        "completion_tokens": 203,
+        "total_tokens": 3516,
+        "latency_ms": 2149.69,
+        "estimated_cost_usd": 0.001118,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C01": {
+      "case_id": "Q09_C01",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "透水铺装和下沉式绿地能让雨水更快渗入地下"
+            }
+          ],
+          "reason": "明确答出增加雨水下渗，符合参考答案要点。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "削减地表径流峰值，有效缓解暴雨内涝"
+            }
+          ],
+          "reason": "同时答出削减径流峰值与缓解内涝，符合防灾作用要点。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "同时能够蓄积净化雨水、补给地下水"
+            }
+          ],
+          "reason": "答出蓄积净化雨水与补充地下水，符合生态作用要点。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D4",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "并改善微气候、缓解城市热岛效应"
+            }
+          ],
+          "reason": "答出缓解城市热岛效应，符合参考答案要点。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3127,
+        "completion_tokens": 287,
+        "total_tokens": 3414,
+        "latency_ms": 2266.08,
+        "estimated_cost_usd": 0.00116,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C04": {
+      "case_id": "Q08_C04",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "将左边展开得到 2 + a/b + b/a。"
+            },
+            {
+              "location": "L2",
+              "text": "显然 2 + a/b + b/a >= 4，证毕。"
+            }
+          ],
+          "reason": "L1 正确展开为 2 + a/b + b/a，符合得1分条件；L2 仅以“显然”断言不等式成立，未给出基本不等式或作差等后续论证，故不能升为2分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "当 a = b = 2 时取等。"
+            }
+          ],
+          "reason": "仅给出 a = b = 2 这一单个特例，未指出等号成立的充要条件 a = b（a, b > 0）；按细则“仅给出单个特例得1分”的表述，此处特例并非 a = b = 1 且未给出充要条件，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3305,
+        "completion_tokens": 284,
+        "total_tokens": 3589,
+        "latency_ms": 2581.99,
+        "estimated_cost_usd": 0.001205,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C05": {
+      "case_id": "Q08_C05",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "作差得原式 - 4 = (a [符号污损看不清] b)^2 / (ab) >= 0。"
+            }
+          ],
+          "reason": "学生采用作差法，并写出平方除以 ab 非负的论证框架；但括号内 a 与 b 之间的符号污损无法辨认，无法确认是 (a-b)^2 还是 (a+b)^2，直接影响该证明是否严谨成立（2分或0分），故待复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "当且仅当 a = b 时等号成立。"
+            }
+          ],
+          "reason": "明确给出等号成立的充要条件 a = b，符合满档条件，得2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3300,
+        "completion_tokens": 354,
+        "total_tokens": 3654,
+        "latency_ms": 3391.18,
+        "estimated_cost_usd": 0.00128,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C02": {
+      "case_id": "Q09_C02",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_下渗与内涝",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "下雨时能增加雨水下渗，减少路面积水和城市内涝。"
+            }
+          ],
+          "reason": "明确写出增加雨水下渗、减少路面积水与城市内涝，命中参考答案中削减地表径流、缓解内涝的核心作用，给满该草案点。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_蓄净与地下水",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "作答未提及蓄积净化雨水或补充地下水，无对应证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_热岛效应",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "作答未提及缓解城市热岛效应，无对应证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3090,
+        "completion_tokens": 319,
+        "total_tokens": 3409,
+        "latency_ms": 2321.06,
+        "estimated_cost_usd": 0.001185,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C03": {
+      "case_id": "Q09_C03",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_下渗与径流削减",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "透水铺装色彩美观，能提升街道商业客流量和周边房价。"
+            }
+          ],
+          "reason": "参考答案要求说明增加雨水下渗、削减暴雨地表径流峰值以缓解内涝；学生仅谈美观与商业、房价，未涉及下渗或径流，不得分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_蓄净雨水与补充地下水",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "透水铺装色彩美观，能提升街道商业客流量和周边房价。"
+            }
+          ],
+          "reason": "未提及蓄积净化雨水或补充地下水，不得分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_缓解热岛效应",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "透水铺装色彩美观，能提升街道商业客流量和周边房价。"
+            }
+          ],
+          "reason": "未提及缓解城市热岛效应，不得分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3091,
+        "completion_tokens": 278,
+        "total_tokens": 3369,
+        "latency_ms": 2023.96,
+        "estimated_cost_usd": 0.00114,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C05": {
+      "case_id": "Q09_C05",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_下渗与内涝",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "能增加雨水下渗、缓解城市内涝。"
+            }
+          ],
+          "reason": "明确写出增加雨水下渗与缓解城市内涝两项核心作用，与参考答案的防灾要点一致，给满2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_生态作用",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "生态方面还可以[页面折角阴影完全遮挡]。"
+            }
+          ],
+          "reason": "L2仅见“生态方面还可以”，其后内容被页面折角阴影完全遮挡，无法确认是否写出蓄积净化雨水、补充地下水或缓解热岛效应等生态作用，可能影响本点0/1/2分档，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3102,
+        "completion_tokens": 310,
+        "total_tokens": 3412,
+        "latency_ms": 2052.06,
+        "estimated_cost_usd": 0.001179,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C04": {
+      "case_id": "Q09_C04",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_下渗与径流削减",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "透水铺装阻止雨水下渗，会使地表径流增大并加重城市内涝。"
+            }
+          ],
+          "reason": "参考答案要求增加雨水下渗、削减地表径流峰值；学生明确写“阻止雨水下渗”“地表径流增大”，因果方向相反，不满足本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_缓解内涝",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "会使地表径流增大并加重城市内涝。"
+            }
+          ],
+          "reason": "参考答案要求缓解城市内涝；学生写“加重城市内涝”，与得分条件相反，计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_蓄积净化雨水与补充地下水",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "作答未提及蓄积净化雨水或补充地下水，无对应证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D4_缓解城市热岛效应",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "作答未提及缓解城市热岛效应，无对应证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3094,
+        "completion_tokens": 307,
+        "total_tokens": 3401,
+        "latency_ms": 3501.15,
+        "estimated_cost_usd": 0.001173,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q09_C06": {
+      "case_id": "Q09_C06",
+      "question_id": "Q09_draft_sponge",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_下渗与内涝",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "可以促进雨水下渗，缓解城市内涝。"
+            }
+          ],
+          "reason": "明确写出促进雨水下渗并缓解城市内涝，覆盖参考答案中增加下渗、削减径流峰值与缓解内涝的核心作用，给满该草案点。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_蓄净与地下水",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未提及蓄积净化雨水或补充地下水，无对应作答证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_热岛效应",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未提及缓解城市热岛效应，无对应作答证据。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3121,
+        "completion_tokens": 314,
+        "total_tokens": 3435,
+        "latency_ms": 2541.37,
+        "estimated_cost_usd": 0.001188,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C01": {
+      "case_id": "Q10_C01",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "draft_1",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "停车时间 t0 = v0/a = 20/4 = 5 s。"
+            }
+          ],
+          "reason": "正确求出停车时间 t0=5 s，公式与数值均正确。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "draft_2",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "因为 6 s > 5 s，汽车在 5 s 时已静止，故 6 s 内位移等于前 5 s 位移。"
+            }
+          ],
+          "reason": "正确判断 6 s 大于停车时间，汽车 5 s 时已静止，6 s 内位移等于前 5 s 位移。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "draft_3",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "x = v0²/(2a) = 400/8 = 50 m。"
+            }
+          ],
+          "reason": "正确选用 x=v0²/(2a) 计算前 5 s 位移，数值 50 m 与单位均正确。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3206,
+        "completion_tokens": 306,
+        "total_tokens": 3512,
+        "latency_ms": 4174.3,
+        "estimated_cost_usd": 0.001202,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C02": {
+      "case_id": "Q10_C02",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_formula",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "代入匀减速位移公式 x = v0t - 1/2 a t²。"
+            }
+          ],
+          "reason": "正确写出匀减速直线运动位移公式，公式本身无误，得1分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_stop_time",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "x = 20×6 - 0.5×4×36 = 120 - 72 = 48 m。"
+            }
+          ],
+          "reason": "未求停车时间 t0 = v0/a = 5 s，也未判断 6 s 时汽车已静止，直接代入 t = 6 s，缺少本点关键步骤。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_effective_time",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "x = 20×6 - 0.5×4×36 = 120 - 72 = 48 m。"
+            }
+          ],
+          "reason": "未识别 6 s > 5 s 时汽车已停止，错误地以 6 s 作为有效运动时间，未体现“位移等于前 5 s 内位移”的物理判断。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D4_result",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "x = 20×6 - 0.5×4×36 = 120 - 72 = 48 m。"
+            }
+          ],
+          "reason": "最终结果 48 m 错误，正确位移应为 50 m（v0²/(2a) = 400/8 = 50 m），不得分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3175,
+        "completion_tokens": 573,
+        "total_tokens": 3748,
+        "latency_ms": 3880.36,
+        "estimated_cost_usd": 0.001488,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q08_C01": {
+      "case_id": "Q08_C01",
+      "question_id": "Q08_math_proof",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 4,
+      "final_score": 4,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "proof_body",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "左边展开得 1 + a/b + b/a + 1 = 2 + a/b + b/a。"
+            },
+            {
+              "location": "L2",
+              "text": "因 a>0, b>0，由基本不等式 a/b + b/a >= 2√((a/b)(b/a)) = 2，故原式 >= 4。"
+            }
+          ],
+          "reason": "正确展开为 2 + a/b + b/a，并在 a,b>0 条件下应用基本不等式得 a/b + b/a >= 2，从而原式 >= 4，满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "equality_cond",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "当且仅当 a/b = b/a 即 a = b 时等号成立。"
+            }
+          ],
+          "reason": "明确给出等号成立的充要条件 a = b（在 a,b>0 前提下），满足满档条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3347,
+        "completion_tokens": 275,
+        "total_tokens": 3622,
+        "latency_ms": 11260.55,
+        "estimated_cost_usd": 0.001206,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C03": {
+      "case_id": "Q10_C03",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_stop_time",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "未写出停车时间 t0 = v0/a = 5 s，也未说明 6 s 内汽车已停止，缺少该关键判断。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_displacement",
+          "max_score": 3,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "位移为 50 m。"
+            }
+          ],
+          "reason": "终值 50 m 正确，但未给出 x = v0²/(2a) = 400/8 的推导过程，也无任何步骤说明，仅能按终值给部分分。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3132,
+        "completion_tokens": 192,
+        "total_tokens": 3324,
+        "latency_ms": 3900.75,
+        "estimated_cost_usd": 0.001057,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C05": {
+      "case_id": "Q10_C05",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 2,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_stop_time",
+          "max_score": 2,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "先求停车时间 t0 = 20/4 = 5 s < 6 s，说明汽车在 5 s 时已停下。"
+            }
+          ],
+          "reason": "正确求出停车时间 t0 = v0/a = 5 s，并明确判断 5 s < 6 s、汽车在 5 s 时已停下，满足本点满分条件。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_displacement",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "代入位移公式算得 x = [纸张破损无法看清数值与单位]。"
+            }
+          ],
+          "reason": "学生已写出位移公式代入的表述，但数值与单位因纸张破损无法辨认，无法确认是否得到 50 m，可能改变本点分档，须人工复核。",
+          "raw_score": null,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3179,
+        "completion_tokens": 330,
+        "total_tokens": 3509,
+        "latency_ms": 3792.23,
+        "estimated_cost_usd": 0.001221,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C04": {
+      "case_id": "Q10_C04",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "P1_stop_time",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = vt = 20 × 6 = 120 m。"
+            }
+          ],
+          "reason": "未求停车时间 t0 = v0/a = 5 s，也未判断 6 s 时汽车已静止，直接按匀速计算，未满足本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "P2_braking_displacement",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = vt = 20 × 6 = 120 m。"
+            }
+          ],
+          "reason": "误用匀速公式 x = vt 计算 6 s 位移，未用 x = v0²/(2a) 或等效匀减速公式求 5 s 内位移 50 m，结果错误。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "P3_final_answer",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = vt = 20 × 6 = 120 m。"
+            }
+          ],
+          "reason": "终值 120 m 与正确答案 50 m 不符，且未说明 6 s 内位移等于前 5 s 位移，终值点不得分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3139,
+        "completion_tokens": 318,
+        "total_tokens": 3457,
+        "latency_ms": 4028.7,
+        "estimated_cost_usd": 0.001197,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    },
+    "Q10_C06": {
+      "case_id": "Q10_C06",
+      "question_id": "Q10_draft_brake",
+      "rubric_status": "draft",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": null,
+      "status": "provisional",
+      "points": [
+        {
+          "point_id": "D1_stop_time",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = 20×6 - 0.5×4×6² = 48 m。"
+            }
+          ],
+          "reason": "未求停车时间 t0 = v0/a = 5 s，也未判断 6 s 时汽车已静止，直接按 6 s 匀减速计算，未满足本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D2_displacement_formula",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = 20×6 - 0.5×4×6² = 48 m。"
+            }
+          ],
+          "reason": "公式 x = v0t - ½at² 仅适用于停车前；因 6 s > 5 s，应取 t = 5 s 或使用 x = v0²/(2a)。学生代入 t = 6 s，公式适用条件错误，未满足本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "D3_final_value",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "x = 20×6 - 0.5×4×6² = 48 m。"
+            }
+          ],
+          "reason": "终值 48 m 错误，正确位移应为 50 m，未满足本点。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": false,
+        "flags": []
+      },
+      "telemetry": {
+        "model": "deepseek-flash",
+        "strategy": "skill_only",
+        "prompt_tokens": 3174,
+        "completion_tokens": 460,
+        "total_tokens": 3634,
+        "latency_ms": 2992.01,
+        "estimated_cost_usd": 0.001363,
+        "parse_status": "ok"
+      },
+      "audit_records": []
+    }
+  }
+}

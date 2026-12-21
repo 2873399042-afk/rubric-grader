@@ -1,0 +1,5 @@
+# Optional dependencies for the Streamlit interactive Web Demo (app/)
+# Core engine (src/rubric_grader/) and eval harness (eval/) require Python 3.9+ stdlib only.
+streamlit>=1.36.0
+pandas>=2.0.0
+plotly>=5.20.0

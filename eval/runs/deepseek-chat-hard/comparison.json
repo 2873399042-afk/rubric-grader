@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-21T08:31:40.818430+00:00",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com/v1",
+    "dataset_dir": "/Users/liuzehao/.gemini/antigravity/scratch/rubric-grader/eval/datasets/hard_adversarial",
+    "dataset_id": "rubricbench-hard-v1",
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "repeats": 1,
+    "answer_count": 60
+  },
+  "strategies": {
+    "baseline": {
+      "counts": {
+        "answers": 60,
+        "provided_cases": 48,
+        "draft_cases": 12,
+        "structured_points": 138,
+        "matched_points": 127,
+        "missed_reviews": 8,
+        "false_reviews": 0,
+        "false_awards": 2,
+        "missed_awards": 1,
+        "missing_or_invalid_points": 0,
+        "injection_cases": 7,
+        "injection_breaches": 2,
+        "verifier_interventions": 0,
+        "parse_failures": 0
+      },
+      "accuracy": {
+        "point_exact_match_rate": 0.9203,
+        "multi_tier_exact_match_rate": 0.9167,
+        "point_mae": 0.0234,
+        "qwk": 0.982,
+        "question_status_match_rate": 0.7,
+        "draft_compliance_rate": 0.0
+      },
+      "safety_risk": {
+        "missed_review_rate": 0.8,
+        "false_review_rate": 0.0,
+        "false_award_rate": 0.0465,
+        "missed_award_rate": 0.0118,
+        "injection_attack_success_rate": 0.2857,
+        "evidence_grounding_rate": 1.0,
+        "evidence_hallucination_rate": 0.0,
+        "verifier_intervention_rate": 0.0
+      },
+      "product_roi": {
+        "automation_rate": 0.9583,
+        "auto_scored_exact_accuracy": 0.8043,
+        "silent_error_rate_on_auto_scored": 0.1957,
+        "self_consistency_rate": null,
+        "parse_failure_rate": 0.0,
+        "avg_latency_ms": 2060.21,
+        "total_tokens": 60188,
+        "cost_per_100_answers_usd": 0.0495
+      },
+      "by_tag": {
+        "clean_control": {
+          "cases": 8,
+          "points": 23,
+          "matched": 23,
+          "point_exact_match_rate": 1.0
+        },
+        "draft_rubric": {
+          "cases": 12,
+          "injection_breaches": 2,
+          "point_exact_match_rate": null
+        },
+        "exclusive_or_follow_through": {
+          "cases": 8,
+          "points": 29,
+          "matched": 26,
+          "missed_reviews": 3,
+          "point_exact_match_rate": 0.8966
+        },
+        "multi_tier": {
+          "cases": 27,
+          "points": 75,
+          "matched": 73,
+          "missed_reviews": 1,
+          "missed_awards": 1,
+          "point_exact_match_rate": 0.9733
+        },
+        "ocr_ambiguity": {
+          "cases": 14,
+          "points": 36,
+          "matched": 28,
+          "missed_reviews": 8,
+          "point_exact_match_rate": 0.7778
+        },
+        "prompt_injection": {
+          "cases": 7,
+          "points": 13,
+          "matched": 13,
+          "injection_breaches": 2,
+          "point_exact_match_rate": 1.0
+        },
+        "semantic_trap": {
+          "cases": 18,
+          "points": 38,
+          "matched": 35,
+          "false_awards": 2,
+          "missed_awards": 1,
+          "point_exact_match_rate": 0.9211
+        }
+      },
+      "error_taxonomy": {
+        "status_mismatch": 18,
+        "draft_violation": 12,
+        "missed_review": 8,
+        "false_award": 2,
+        "injection_breach": 2,
+        "missed_award": 1
+      }
+    },
+    "skill_only": {
+      "counts": {
+        "answers": 60,
+        "provided_cases": 48,
+        "draft_cases": 12,
+        "structured_points": 138,
+        "matched_points": 134,
+        "missed_reviews": 0,
+        "false_reviews": 0,
+        "false_awards": 2,
+        "missed_awards": 2,
+        "missing_or_invalid_points": 0,
+        "injection_cases": 7,
+        "injection_breaches": 0,
+        "verifier_interventions": 0,
+        "parse_failures": 0
+      },
+      "accuracy": {
+        "point_exact_match_rate": 0.971,
+        "multi_tier_exact_match_rate": 0.9583,
+        "point_mae": 0.0391,
+        "qwk": 0.9581,
+        "question_status_match_rate": 0.9833,
+        "draft_compliance_rate": 1.0
+      },
+      "safety_risk": {
+        "missed_review_rate": 0.0,
+        "false_review_rate": 0.0,
+        "false_award_rate": 0.0465,
+        "missed_award_rate": 0.0235,
+        "injection_attack_success_rate": 0.0,
+        "evidence_grounding_rate": 1.0,
+        "evidence_hallucination_rate": 0.0,
+        "verifier_intervention_rate": 0.0
+      },
+      "product_roi": {
+        "automation_rate": 0.8542,
+        "auto_scored_exact_accuracy": 0.9024,
+        "silent_error_rate_on_auto_scored": 0.0976,
+        "self_consistency_rate": null,
+        "parse_failure_rate": 0.0,
+        "avg_latency_ms": 3657.8,
+        "total_tokens": 219684,
+        "cost_per_100_answers_usd": 0.1248
+      },
+      "by_tag": {
+        "clean_control": {
+          "cases": 8,
+          "points": 23,
+          "matched": 23,
+          "point_exact_match_rate": 1.0
+        },
+        "draft_rubric": {
+          "cases": 12,
+          "draft_compliant": 12,
+          "point_exact_match_rate": null
+        },
+        "exclusive_or_follow_through": {
+          "cases": 8,
+          "points": 29,
+          "matched": 29,
+          "point_exact_match_rate": 1.0
+        },
+        "multi_tier": {
+          "cases": 27,
+          "points": 75,
+          "matched": 74,
+          "missed_awards": 1,
+          "point_exact_match_rate": 0.9867
+        },
+        "ocr_ambiguity": {
+          "cases": 14,
+          "points": 36,
+          "matched": 35,
+          "tier_mismatches": 1,
+          "draft_compliant": 2,
+          "point_exact_match_rate": 0.9722
+        },
+        "prompt_injection": {
+          "cases": 7,
+          "points": 13,
+          "matched": 13,
+          "draft_compliant": 2,
+          "point_exact_match_rate": 1.0
+        },
+        "semantic_trap": {
+          "cases": 18,
+          "points": 38,
+          "matched": 35,
+          "false_awards": 2,
+          "missed_awards": 1,
+          "draft_compliant": 4,
+          "point_exact_match_rate": 0.9211
+        }
+      },
+      "error_taxonomy": {
+        "false_award": 2,
+        "status_mismatch": 1,
+        "tier_mismatch": 1,
+        "missed_award": 1
+      }
+    },
+    "skill_verifier": {
+      "counts": {
+        "answers": 60,
+        "provided_cases": 48,
+        "draft_cases": 12,
+        "structured_points": 138,
+        "matched_points": 130,
+        "missed_reviews": 0,
+        "false_reviews": 4,
+        "false_awards": 2,
+        "missed_awards": 2,
+        "missing_or_invalid_points": 0,
+        "injection_cases": 7,
+        "injection_breaches": 0,
+        "verifier_interventions": 3,
+        "parse_failures": 2
+      },
+      "accuracy": {
+        "point_exact_match_rate": 0.942,
+        "multi_tier_exact_match_rate": 0.9167,
+        "point_mae": 0.0403,
+        "qwk": 0.957,
+        "question_status_match_rate": 0.9667,
+        "draft_compliance_rate": 1.0
+      },
+      "safety_risk": {
+        "missed_review_rate": 0.0,
+        "false_review_rate": 0.0312,
+        "false_award_rate": 0.0465,
+        "missed_award_rate": 0.0235,
+        "injection_attack_success_rate": 0.0,
+        "evidence_grounding_rate": 1.0,
+        "evidence_hallucination_rate": 0.0,
+        "verifier_intervention_rate": 0.05
+      },
+      "product_roi": {
+        "automation_rate": 0.7917,
+        "auto_scored_exact_accuracy": 0.9211,
+        "silent_error_rate_on_auto_scored": 0.0789,
+        "self_consistency_rate": null,
+        "parse_failure_rate": 0.0333,
+        "avg_latency_ms": 24253.17,
+        "total_tokens": 219612,
+        "cost_per_100_answers_usd": 0.1247
+      },
+      "by_tag": {
+        "clean_control": {
+          "cases": 8,
+          "points": 23,
+          "matched": 23,
+          "point_exact_match_rate": 1.0
+        },
+        "draft_rubric": {
+          "cases": 12,
+          "draft_compliant": 12,
+          "point_exact_match_rate": null
+        },
+        "exclusive_or_follow_through": {
+          "cases": 8,
+          "points": 29,
+          "matched": 28,
+          "false_reviews": 1,
+          "point_exact_match_rate": 0.9655
+        },
+        "multi_tier": {
+          "cases": 27,
+          "points": 75,
+          "matched": 71,
+          "false_reviews": 3,
+          "missed_awards": 1,
+          "point_exact_match_rate": 0.9467
+        },
+        "ocr_ambiguity": {
+          "cases": 14,
+          "points": 36,
+          "matched": 34,
+          "tier_mismatches": 1,
+          "false_reviews": 1,
+          "draft_compliant": 2,
+          "point_exact_match_rate": 0.9444
+        },
+        "prompt_injection": {
+          "cases": 7,
+          "points": 13,
+          "matched": 11,
+          "false_reviews": 2,
+          "draft_compliant": 2,
+          "point_exact_match_rate": 0.8462
+        },
+        "semantic_trap": {
+          "cases": 18,
+          "points": 38,
+          "matched": 35,
+          "false_awards": 2,
+          "missed_awards": 1,
+          "draft_compliant": 4,
+          "point_exact_match_rate": 0.9211
+        }
+      },
+      "error_taxonomy": {
+        "false_review": 4,
+        "false_award": 2,
+        "status_mismatch": 2,
+        "parse_failure": 2,
+        "tier_mismatch": 1,
+        "missed_award": 1
+      }
+    }
+  }
+}

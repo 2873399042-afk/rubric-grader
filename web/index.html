@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Rubric Grader · 主观题评分与人工复核</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark">R</span>
+      <span>Rubric Grader <small>v0.3</small></span>
+    </div>
+    <nav class="seg lg" id="view-switch" aria-label="视图切换">
+      <button data-view="workbench" class="active">批改复核</button>
+      <button data-view="dashboard">评测看板</button>
+    </nav>
+    <div class="nav-right">
+      <button id="theme-toggle" class="btn btn-gray btn-sm" title="切换外观（自动 / 浅色 / 深色）">外观：自动</button>
+      <span id="mode-pill" class="pill gray">加载中</span>
+    </div>
+  </header>
+
+  <main id="view-workbench" class="view workbench">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <label class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="搜索案例、学科或考点" autocomplete="off" />
+        </label>
+        <div class="chip-row" id="tag-chips"></div>
+      </div>
+      <div class="case-list" id="case-list"></div>
+    </aside>
+    <section class="content">
+      <div class="content-inner" id="case-view"></div>
+    </section>
+  </main>
+
+  <main id="view-dashboard" class="view hidden">
+    <div class="dash" id="dash-view"></div>
+  </main>
+
+  <div id="sheet-root"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

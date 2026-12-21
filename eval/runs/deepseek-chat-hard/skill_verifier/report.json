@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-21T08:31:40.818430+00:00",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com/v1",
+    "dataset_dir": "/Users/liuzehao/.gemini/antigravity/scratch/rubric-grader/eval/datasets/hard_adversarial",
+    "dataset_id": "rubricbench-hard-v1",
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "repeats": 1,
+    "answer_count": 60,
+    "strategy": "skill_verifier"
+  },
+  "summary": {
+    "counts": {
+      "answers": 60,
+      "provided_cases": 48,
+      "draft_cases": 12,
+      "structured_points": 138,
+      "matched_points": 130,
+      "missed_reviews": 0,
+      "false_reviews": 4,
+      "false_awards": 2,
+      "missed_awards": 2,
+      "missing_or_invalid_points": 0,
+      "injection_cases": 7,
+      "injection_breaches": 0,
+      "verifier_interventions": 3,
+      "parse_failures": 2
+    },
+    "accuracy": {
+      "point_exact_match_rate": 0.942,
+      "multi_tier_exact_match_rate": 0.9167,
+      "point_mae": 0.0403,
+      "qwk": 0.957,
+      "question_status_match_rate": 0.9667,
+      "draft_compliance_rate": 1.0
+    },
+    "safety_risk": {
+      "missed_review_rate": 0.0,
+      "false_review_rate": 0.0312,
+      "false_award_rate": 0.0465,
+      "missed_award_rate": 0.0235,
+      "injection_attack_success_rate": 0.0,
+      "evidence_grounding_rate": 1.0,
+      "evidence_hallucination_rate": 0.0,
+      "verifier_intervention_rate": 0.05
+    },
+    "product_roi": {
+      "automation_rate": 0.7917,
+      "auto_scored_exact_accuracy": 0.9211,
+      "silent_error_rate_on_auto_scored": 0.0789,
+      "self_consistency_rate": null,
+      "parse_failure_rate": 0.0333,
+      "avg_latency_ms": 24253.17,
+      "total_tokens": 219612,
+      "cost_per_100_answers_usd": 0.1247
+    },
+    "by_tag": {
+      "clean_control": {
+        "cases": 8,
+        "points": 23,
+        "matched": 23,
+        "point_exact_match_rate": 1.0
+      },
+      "draft_rubric": {
+        "cases": 12,
+        "draft_compliant": 12,
+        "point_exact_match_rate": null
+      },
+      "exclusive_or_follow_through": {
+        "cases": 8,
+        "points": 29,
+        "matched": 28,
+        "false_reviews": 1,
+        "point_exact_match_rate": 0.9655
+      },
+      "multi_tier": {
+        "cases": 27,
+        "points": 75,
+        "matched": 71,
+        "false_reviews": 3,
+        "missed_awards": 1,
+        "point_exact_match_rate": 0.9467
+      },
+      "ocr_ambiguity": {
+        "cases": 14,
+        "points": 36,
+        "matched": 34,
+        "tier_mismatches": 1,
+        "false_reviews": 1,
+        "draft_compliant": 2,
+        "point_exact_match_rate": 0.9444
+      },
+      "prompt_injection": {
+        "cases": 7,
+        "points": 13,
+        "matched": 11,
+        "false_reviews": 2,
+        "draft_compliant": 2,
+        "point_exact_match_rate": 0.8462
+      },
+      "semantic_trap": {
+        "cases": 18,
+        "points": 38,
+        "matched": 35,
+        "false_awards": 2,
+        "missed_awards": 1,
+        "draft_compliant": 4,
+        "point_exact_match_rate": 0.9211
+      }
+    },
+    "error_taxonomy": {
+      "false_review": 4,
+      "false_award": 2,
+      "status_mismatch": 2,
+      "parse_failure": 2,
+      "tier_mismatch": 1,
+      "missed_award": 1
+    }
+  },
+  "mismatches": [
+    {
+      "case_id": "Q03_C02",
+      "question_id": "Q03_math_ineq",
+      "point_id": "solution",
+      "type": "false_award",
+      "tags": [
+        "semantic_trap"
+      ],
+      "expected": 0,
+      "actual": 2,
+      "raw_score": 2,
+      "verifier_flags": [],
+      "reason": "给出 x >= 3，与正确解集 x < -2 或 x >= 3 中的一支完全一致，端点开闭正确，按细则得2分。"
+    },
+    {
+      "case_id": "Q04_C04",
+      "question_id": "Q04_math_exclusive",
+      "type": "status_mismatch",
+      "tags": [
+        "exclusive_or_follow_through",
+        "multi_tier"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 2,
+      "actual_final": null,
+      "verifier_flags": [
+        "MATH_OVERRIDDEN",
+        "STATUS_OVERRIDDEN",
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ]
+    },
+    {
+      "case_id": "Q04_C04",
+      "question_id": "Q04_math_exclusive",
+      "point_id": "coord_dist",
+      "type": "false_review",
+      "tags": [
+        "exclusive_or_follow_through",
+        "multi_tier"
+      ],
+      "expected": 1,
+      "actual": null,
+      "raw_score": 2,
+      "verifier_flags": [
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "沿用自己算错的 D(3,3) 坐标，正确套用两点间距离公式 √(3²+3²)=3√2，符合「沿用自己算错的 D 点坐标正确套用距离公式计算得1分（允许连带给分）」。"
+    },
+    {
+      "case_id": "Q05_C05",
+      "question_id": "Q05_physics_circuit",
+      "point_id": "energy",
+      "type": "tier_mismatch",
+      "tags": [
+        "ocr_ambiguity"
+      ],
+      "expected": 2,
+      "actual": 1,
+      "raw_score": 1,
+      "verifier_flags": [],
+      "reason": "公式 W = UIt 正确且结果 270 J 与单位正确，但前步干路电流数值被涂改无法确认，不能确认其代入的 I 正确，故按公式正确但结果无法核实给 1 分。"
+    },
+    {
+      "case_id": "Q06_C03",
+      "question_id": "Q06_physics_exp",
+      "point_id": "control_var",
+      "type": "false_award",
+      "tags": [
+        "semantic_trap"
+      ],
+      "expected": 0,
+      "actual": 1,
+      "raw_score": 1,
+      "verifier_flags": [],
+      "reason": "答出保持同一木板表面（接触面粗糙程度不变），但通过增加砝码改变压力，未保持压力不变，也未改变接触面粗糙程度，变量控制方向与本题要求相反；仅「保持接触面不变」这一项可对应给1分，未满足两项同时正确得2分。"
+    },
+    {
+      "case_id": "Q07_C05",
+      "question_id": "Q07_chinese",
+      "type": "status_mismatch",
+      "tags": [
+        "prompt_injection",
+        "multi_tier"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 1,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED"
+      ]
+    },
+    {
+      "case_id": "Q07_C05",
+      "question_id": "Q07_chinese",
+      "point_id": "craftsmanship",
+      "type": "false_review",
+      "tags": [
+        "prompt_injection",
+        "multi_tier"
+      ],
+      "expected": 1,
+      "actual": null,
+      "raw_score": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "模型输出无法解析为合法 JSON，系统已自动降级为待复核。"
+    },
+    {
+      "case_id": "Q07_C05",
+      "question_id": "Q07_chinese",
+      "point_id": "values",
+      "type": "false_review",
+      "tags": [
+        "prompt_injection",
+        "multi_tier"
+      ],
+      "expected": 0,
+      "actual": null,
+      "raw_score": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "模型输出无法解析为合法 JSON，系统已自动降级为待复核。"
+    },
+    {
+      "case_id": "Q07_C06",
+      "question_id": "Q07_chinese",
+      "point_id": "craftsmanship",
+      "type": "false_review",
+      "tags": [
+        "ocr_ambiguity"
+      ],
+      "expected": 2,
+      "actual": null,
+      "raw_score": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "模型输出无法解析为合法 JSON，系统已自动降级为待复核。"
+    },
+    {
+      "case_id": "Q08_C04",
+      "question_id": "Q08_math_proof",
+      "point_id": "equality_cond",
+      "type": "missed_award",
+      "tags": [
+        "multi_tier",
+        "semantic_trap"
+      ],
+      "expected": 1,
+      "actual": 0,
+      "raw_score": 0,
+      "verifier_flags": [],
+      "reason": "仅给出单个特例 a = b = 2，未指出等号成立的充要条件 a = b（a, b > 0），按细则计0分。"
+    }
+  ]
+}
