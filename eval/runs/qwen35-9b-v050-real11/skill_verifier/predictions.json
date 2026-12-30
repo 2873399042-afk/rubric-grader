@@ -1,0 +1,1489 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-30T07:09:56.025091+00:00",
+    "returned_models": [
+      "qwen3.5:9b"
+    ],
+    "base_url": "http://127.0.0.1:11434/v1",
+    "json_mode": true,
+    "inputs_sha256": "8de63311cc649b75af3dd39a30ada475785096882a55b9cf75db82060d80b680",
+    "expected_sha256": "79cea5c97cb7c61b779e0b8aca0a811fb84e85fc72a1f0ef05602e2d5ecfad17",
+    "overlay_sha256": null,
+    "overlay_version": null,
+    "model": "qwen3.5:9b",
+    "model_version": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "context_length": 16384,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 1600,
+    "reasoning_effort": "none",
+    "retry_policy": "adaptive",
+    "max_retries": 2,
+    "max_regenerations": 1,
+    "timeout_seconds": 180,
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "ablation_mode": "paired",
+    "repeats": 1,
+    "prompt_profile": "adaptive",
+    "output_mode": "point_only",
+    "dataset_dir": "real_scans_v1_1",
+    "dataset_id": "rubricbench-real-v1.1",
+    "dataset_version": "1.1.0",
+    "skill_version": "0.5.0",
+    "prompt_version": "0.5.0",
+    "verifier_version": "0.5.0",
+    "shared_skill_inference": true,
+    "answer_count": 12,
+    "usage_all_repeats": {
+      "model_calls": 24,
+      "logical_inferences": 24,
+      "retried_jobs": 0,
+      "retries": 0,
+      "first_pass_ok": 24,
+      "first_pass_repaired": 0,
+      "first_pass_failed": 0,
+      "attempt_errors": {},
+      "regenerations": 0,
+      "repaired": 0,
+      "recovered": 0,
+      "final_failures": 0,
+      "total_tokens": 40338,
+      "estimated_cost_usd": 0.0,
+      "extra_tokens": 0,
+      "extra_cost_usd": 0
+    },
+    "strategy": "skill_verifier"
+  },
+  "predictions": {
+    "R01_S01": {
+      "case_id": "R01_S01",
+      "question_id": "R01_math_ratio",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 12,
+      "final_score": 12,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "transform",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "y/x = (-2x + 8) / x"
+            },
+            {
+              "location": "L3",
+              "text": "所以 y/x = -2 + 8/x"
+            }
+          ],
+          "reason": "学生正确写出了代数式并化简为 $y/x = -2 + 8/x$，符合细则中‘写出...或正确转化为斜率几何意义得4分’的要求。L1中的涂改痕迹不影响核心等式的识别。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "domain_monotone",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "因为 x ≠ 0"
+            }
+          ],
+          "reason": "学生指出了 $x \\neq 0$。虽然题目给定区间 $[2, 3]$ 已隐含 $x>0$，但指出分母不为零是函数定义域讨论的必要步骤。结合L3的化简结果，整体逻辑链条完整（定义域->单调性分析->极值），符合‘依据给定区间说明单调性或几何取值范围得4分’的高档要求（此处通过代数变形隐含了单调性分析）。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "extrema",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L4",
+              "text": "(y/x)_max = 2"
+            },
+            {
+              "location": "L5",
+              "text": "(y/x)_min = 2/3"
+            }
+          ],
+          "reason": "学生同时正确给出了最大值 2 和最小值 2/3。验证：当 $x=2$ 时，$y/x = -2+4=2$；当 $x=3$ 时，$y/x = -2+8/3=2/3$。符合细则中‘同时正确给出最大值 2 和最小值 2/3 得4分’的要求。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1848,
+        "completion_tokens": 528,
+        "total_tokens": 2376,
+        "latency_ms": 7498.53,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 7498.53,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1848,
+            "completion_tokens": 528,
+            "total_tokens": 2376,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3196
+      },
+      "audit_records": []
+    },
+    "R02_S01": {
+      "case_id": "R02_S01",
+      "question_id": "R02_math_parallel",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 4,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "parallel_eq",
+          "max_score": 4,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L1-L2",
+              "text": "(2) 9(a - 2) = -a\n9a - 18 = -a，a = 9/5"
+            }
+          ],
+          "reason": "学生正确列出了两直线平行的必要条件（斜率相等或系数交叉相乘式）：$9(a-2)=-a$，并准确解得 $a=9/5$。符合细则中‘正确列出平行必要条件...并解得 a = 9/5 得 4 分’的要求。",
+          "raw_score": 4,
+          "verifier_flags": [
+            "INVALID_LINE_ID",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "引用了不存在的学生作答行号 ['L1-L2']，降级待复核。"
+          ]
+        },
+        {
+          "point_id": "parallel_check",
+          "max_score": 4,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3-L4",
+              "text": "(a + 2)a ≠ 9\n所以 a = 9/5 [旁有红笔勾与画圈]"
+            }
+          ],
+          "reason": "学生列出了验证不重合的条件 $(a+2)a \\neq 9$，并结合前文解出的结果得出最终平行时的 $a=9/5$。虽然未显式写出代入检验过程，但给出了正确的验证结论和最终答案，且旁有红笔勾画，表明该步骤被确认有效。符合细则中‘验证不重合条件...并得出平行时 a = 9/5 得 4 分’的要求（注：此处 $a=9/5$ 代入 $(a+2)a \\approx 13.8 \\neq 9$，确实不重合）。",
+          "raw_score": 4,
+          "verifier_flags": [
+            "INVALID_LINE_ID",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "引用了不存在的学生作答行号 ['L3-L4']，降级待复核。"
+          ]
+        },
+        {
+          "point_id": "intersect",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L5",
+              "text": "(1) a ≠ 9/5 时 [前有涂改]"
+            }
+          ],
+          "reason": "学生明确写出了相交的条件 $a \\neq 9/5$。尽管文字有涂改，但核心数学表达式清晰可辨，且该结论与平行条件 $a=9/5$ 互补，逻辑正确。符合细则中‘明确得出相交条件 a ≠ 9/5...得 4 分’的要求。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [
+          "parallel_eq",
+          "parallel_check"
+        ],
+        "flags": [
+          "MATH_OVERRIDDEN",
+          "STATUS_OVERRIDDEN",
+          "INVALID_LINE_ID",
+          "DOWNGRADED_TO_REVIEW"
+        ],
+        "math_overridden": true,
+        "status_overridden": true,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1929,
+        "completion_tokens": 548,
+        "total_tokens": 2477,
+        "latency_ms": 7769.07,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 7769.07,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1929,
+            "completion_tokens": 548,
+            "total_tokens": 2477,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3284
+      },
+      "audit_records": []
+    },
+    "R03_S01": {
+      "case_id": "R03_S01",
+      "question_id": "R03_math_trapezoid",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 4,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "case1",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "A(2, -1)"
+            }
+          ],
+          "reason": "学生正确讨论了第一种情形（AB⊥AD 且 CD//x轴），并准确推导出点 A 坐标为 (2, -1)，即 m=2, n=-1，完全符合细则中‘得4分’的条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "case2_lines",
+          "max_score": 4,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "y_DA = -3x + 8"
+            },
+            {
+              "location": "L4",
+              "text": "y = x/3 - 8/3"
+            }
+          ],
+          "reason": "学生正确写出了直线 DA（y = -3x + 8）与直线 AB（y = x/3 - 8/3）的方程。虽然 L4 中文字描述将 AB 误写为 DB，但根据上下文及后续联立计算可知其意图和实际使用的斜率 k=1/3 对应的是 AB 边（由 B(5,-1) 和 A(m,n) 确定），且最终方程形式正确。依据细则‘仅写出一条直线方程得2分’的反向逻辑，两条均正确写出应得满分4分；笔误不影响核心数学对象（直线方程）的正确性，故不降档。",
+          "raw_score": 4,
+          "verifier_flags": [
+            "REASON_SCORE_CONFLICT",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "判定依据中明确指向 2 分，但模型 JSON 输出分值为 4 分，存在自相矛盾，降级待复核。"
+          ]
+        },
+        {
+          "point_id": "case2_sol",
+          "max_score": 4,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L5",
+              "text": "x = 16/5, y = -8/5"
+            },
+            {
+              "location": "L6",
+              "text": "② m = 16/5, n = -8/5"
+            }
+          ],
+          "reason": "学生通过联立两直线方程求得交点坐标 x=16/5, y=-8/5，并正确汇总了两种情形的答案（m=2,n=-1 和 m=16/5,n=-8/5）。完全符合细则中‘联立求得...并汇总两种情况答案得4分’的条件。",
+          "raw_score": 4,
+          "verifier_flags": [
+            "UNGROUNDED_QUOTE",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "引文「x = 16/5, y = -8/5」与学生 L5 原文不符。",
+            "与原文近似，请重点核查数字、单位、否定词和符号。"
+          ]
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [
+          "case2_lines",
+          "case2_sol"
+        ],
+        "flags": [
+          "MATH_OVERRIDDEN",
+          "STATUS_OVERRIDDEN",
+          "REASON_SCORE_CONFLICT",
+          "DOWNGRADED_TO_REVIEW",
+          "UNGROUNDED_QUOTE"
+        ],
+        "math_overridden": true,
+        "status_overridden": true,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2075,
+        "completion_tokens": 421,
+        "total_tokens": 2496,
+        "latency_ms": 6070.3,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 6070.3,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2075,
+            "completion_tokens": 421,
+            "total_tokens": 2496,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3496
+      },
+      "audit_records": []
+    },
+    "R04_S01": {
+      "case_id": "R04_S01",
+      "question_id": "R04_math_median",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 12,
+      "final_score": 12,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "centroid",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "联立 2x - 5y + 8 = 0 与 x + 2y - 5 = 0，得 P(1, 2)。"
+            }
+          ],
+          "reason": "学生通过联立两条中线方程正确解出重心坐标 P(1, 2)，符合满分条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "vertices",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "设 B(a, 2a/5 + 8/5)，C(b, -b/2 + 5/2)。"
+            },
+            {
+              "location": "L4",
+              "text": "由中点坐标得 a + b = 11，且 2a/5 + 8/5 - b/2 + 5/2 = 4。"
+            },
+            {
+              "location": "L6",
+              "text": "解得 b = 5, a = 6，故 B(6, 4), C(5, 0)。"
+            }
+          ],
+          "reason": "学生设出 B、C 坐标参数，利用中点性质列出方程组，正确求解得到 B(6, 4) 和 C(5, 0)，符合满分条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "line_bc",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L7",
+              "text": "所以直线 BC：y = 4x - 20。"
+            }
+          ],
+          "reason": "学生根据求得的 B、C 两点坐标，正确写出直线 BC 的方程 y = 4x - 20（或等价形式），符合满分条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2096,
+        "completion_tokens": 337,
+        "total_tokens": 2433,
+        "latency_ms": 4892.26,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 4892.26,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2096,
+            "completion_tokens": 337,
+            "total_tokens": 2433,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3488
+      },
+      "audit_records": []
+    },
+    "R05_S01": {
+      "case_id": "R05_S01",
+      "question_id": "R05_math_distance",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 12,
+      "final_score": 12,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "part1_model",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "[手绘坐标系，标出两点 (1, 4) 与 (-2, -3)]"
+            }
+          ],
+          "reason": "学生通过手绘坐标系并明确标注点(1, 4)和(-2, -3)，完成了将S转化为x轴上动点到两定点距离之和的几何意义转化，符合满分条件。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part1_value",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "S_min = √(3² + 7²) = √58"
+            }
+          ],
+          "reason": "学生正确计算出两点间垂直距离为|4-(-3)|=7，水平距离为|1-(-2)|=3，利用勾股定理求得最小值√58，结果正确。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2_line",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "[手绘坐标系，直线 x=-1，A(2,4)，B(1,0)及其对称点 B'(-3,0)]"
+            },
+            {
+              "location": "L4",
+              "text": "k = 4/5，y = (4/5)x + 12/5"
+            }
+          ],
+          "reason": "学生正确作出B关于x=-1的对称点B'(-3, 0)，并求出直线AB'的斜率k=4/5及方程y=(4/5)x+12/5，过程与结果均正确。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2_point",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L5",
+              "text": "当 x = -1 时，y = 8/5，故 P(-1, 8/5)"
+            }
+          ],
+          "reason": "学生将直线方程代入x=-1，解得y=8/5，正确求出交点P的坐标为(-1, 8/5)。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2022,
+        "completion_tokens": 403,
+        "total_tokens": 2425,
+        "latency_ms": 5791.26,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 5791.26,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2022,
+            "completion_tokens": 403,
+            "total_tokens": 2425,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3451
+      },
+      "audit_records": []
+    },
+    "R06_S01": {
+      "case_id": "R06_S01",
+      "question_id": "R06_math_ptline",
+      "rubric_status": "provided",
+      "max_score": 12,
+      "subtotal": 9,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "part1_m",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "m = 6"
+            }
+          ],
+          "reason": "学生通过平行条件 $\\frac{m}{-2} = \\frac{3-m}{1}$ 解得 $m=6$，符合细则中‘正确求出平行参数 m = 6'的要求。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part1_dist",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "d = |5| / √5 = √5"
+            }
+          ],
+          "reason": "学生应用平行线距离公式计算得出 $d=\\sqrt{5}$，符合细则中‘正确应用平行线距离公式求得 d = √5'的要求。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2_area",
+          "max_score": 3,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L4",
+              "text": "a = m, b = 3 - m"
+            }
+          ],
+          "reason": "学生推导出截距 $a=m$ 和 $b=3-m$，并写出面积表达式 $S = (1/2)m(3-m)$（见 L5），符合细则中‘正确求得两坐标轴截距...并表达面积'的要求。",
+          "raw_score": 3,
+          "verifier_flags": [
+            "UNGROUNDED_QUOTE",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "引文「a = m, b = 3 - m」与学生 L4 原文不符。",
+            "与原文近似，请重点核查数字、单位、否定词和符号。"
+          ]
+        },
+        {
+          "point_id": "part2_eq",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L6",
+              "text": "当且仅当 m = 3/2 时 S 最大"
+            },
+            {
+              "location": "L7",
+              "text": "l2: (3/2)x + (3/2)y - 9/4 = 0"
+            }
+          ],
+          "reason": "学生得出 $m=3/2$ 使面积最大，并写出对应的直线方程 $(3/2)x + (3/2)y - 9/4 = 0$（等价于 $x+y-3/2=0$），符合细则中‘得出 m = 3/2...并写出直线 l2 方程’的要求。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [
+          "part2_area"
+        ],
+        "flags": [
+          "MATH_OVERRIDDEN",
+          "STATUS_OVERRIDDEN",
+          "UNGROUNDED_QUOTE",
+          "DOWNGRADED_TO_REVIEW"
+        ],
+        "math_overridden": true,
+        "status_overridden": true,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2145,
+        "completion_tokens": 395,
+        "total_tokens": 2540,
+        "latency_ms": 5735.22,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 5735.22,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2145,
+            "completion_tokens": 395,
+            "total_tokens": 2540,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3627
+      },
+      "audit_records": []
+    },
+    "R07_S01": {
+      "case_id": "R07_S01",
+      "question_id": "R07_math_lottery",
+      "rubric_status": "provided",
+      "max_score": 15,
+      "subtotal": 15,
+      "final_score": 15,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "part1",
+          "max_score": 5,
+          "score": 5,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "P(A) = 1/10^7"
+            }
+          ],
+          "reason": "学生正确求得一等奖概率为 1/10^7，符合细则中'正确求得一等奖概率 P(A) = 1/10^7 得 5 分'的要求。",
+          "raw_score": 5,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2_mutually_excl",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L4",
+              "text": "因为 A、B、C 互斥，所以 P(三等奖及以上) = P(A) + P(B) + P(C)"
+            }
+          ],
+          "reason": "学生明确定义了事件并声明了互斥性，且列出了三项概率之和的加法关系，符合细则中'定义各奖事件，明确低奖事件须排除更高奖，并据互斥性列出三项概率之和得 4 分'的要求。虽然未显式写出'排除高奖'的文字说明，但通过互斥事件的加法原理隐含了该逻辑，且计算结果正确，故给满分。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2_counts",
+          "max_score": 6,
+          "score": 6,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "P(C) = 3/10^5，P(B) = 2/10^6"
+            }
+          ],
+          "reason": "学生分别求得了三等奖概率 3/10^5 和二等奖概率 2/10^6，并正确合计为 280/10^7（即 321/10^7 - 1/10^7），符合细则中'按最长连续匹配恰为 6、5 位分别求得 18/10^7 和 261/10^7，正确合计 280/10^7，或用等价方法正确求出总概率得 6 分'的要求。",
+          "raw_score": 6,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2075,
+        "completion_tokens": 402,
+        "total_tokens": 2477,
+        "latency_ms": 5795.45,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 5795.45,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2075,
+            "completion_tokens": 402,
+            "total_tokens": 2477,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3489
+      },
+      "audit_records": []
+    },
+    "R08_S01": {
+      "case_id": "R08_S01",
+      "question_id": "R08_math_dice",
+      "rubric_status": "provided",
+      "max_score": 15,
+      "subtotal": 11,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "prob_a",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "P(A) = 10/36 = 5/18"
+            }
+          ],
+          "reason": "学生作答 L1 行明确写出了事件 A 的概率计算结果 P(A) = 10/36 = 5/18，与评分细则要求的正确数值及化简形式完全一致，满足得 4 分条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "prob_b",
+          "max_score": 4,
+          "score": 4,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "P(B) = 6/36 = 1/6 = 3/18"
+            }
+          ],
+          "reason": "学生作答 L2 行明确写出了事件 B 的概率计算结果 P(B) = 6/36 = 1/6（并补充了 3/18），与评分细则要求的正确数值及等价形式完全一致，满足得 4 分条件。",
+          "raw_score": 4,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "prob_c",
+          "max_score": 4,
+          "score": null,
+          "status": "review",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "P(C) = [涂改痕迹重叠，最终写为] 12/36 = 6/18"
+            }
+          ],
+          "reason": "尽管 L3 行存在涂改痕迹，但学生明确标注‘最终写为’并给出了 P(C) = 12/36 = 6/18。根据评分细则及判分规则中关于‘良性噪声正常判分’的规定，该涂改不影响语义与数学等价性，数值正确且化简形式符合（或）的要求，满足得 4 分条件。",
+          "raw_score": 4,
+          "verifier_flags": [
+            "AMBIGUOUS_EVIDENCE_LINE",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "判定仅依赖含污损/模糊标记的行 ['L3']，降级待复核。"
+          ]
+        },
+        {
+          "point_id": "ranking_and_thanks",
+          "max_score": 3,
+          "score": 3,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "二"
+            },
+            {
+              "location": "L2",
+              "text": "一"
+            },
+            {
+              "location": "L3",
+              "text": "三"
+            },
+            {
+              "location": "L4",
+              "text": "P(感) = 1 - 14/18 = 4/18 = 2/9"
+            }
+          ],
+          "reason": "学生作答中，L1、L2、L3 行末尾分别标注了‘二’、‘一’、‘三’，结合前文计算出的概率大小（P(B)=1/6 < P(A)=5/18 < P(C)=1/3），可知排序为：一等奖对应 B（一）、二等奖对应 A（二）、三等奖对应 C（三）。此排序符合题目要求的‘按概率由低到高’（即概率最小的为一等奖，最大的为三等奖）。同时，L4 行正确计算了感谢奖概率 P(感) = 2/9。学生同时满足了‘排序正确’和‘感谢奖概率正确’两个条件，根据细则应得满分 3 分。",
+          "raw_score": 3,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [
+          "prob_c"
+        ],
+        "flags": [
+          "MATH_OVERRIDDEN",
+          "STATUS_OVERRIDDEN",
+          "AMBIGUOUS_EVIDENCE_LINE",
+          "DOWNGRADED_TO_REVIEW"
+        ],
+        "math_overridden": true,
+        "status_overridden": true,
+        "injection_signals": [],
+        "ambiguity_lines": [
+          "L3"
+        ]
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 2002,
+        "completion_tokens": 773,
+        "total_tokens": 2775,
+        "latency_ms": 10836.64,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 10836.64,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 2002,
+            "completion_tokens": 773,
+            "total_tokens": 2775,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3385
+      },
+      "audit_records": []
+    },
+    "R09_S01": {
+      "case_id": "R09_S01",
+      "question_id": "R09_phys_momentum",
+      "rubric_status": "provided",
+      "max_score": 10,
+      "subtotal": 10,
+      "final_score": 10,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "part1",
+          "max_score": 5,
+          "score": 5,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "3×4 - 1×4 = 4×v"
+            },
+            {
+              "location": "L2",
+              "text": "v = 2 m/s 水平向右"
+            }
+          ],
+          "reason": "学生正确列出了动量守恒方程（取向右为正，Mv0-mv0=(M+m)v），并准确计算出 v=2m/s 且指明了方向，完全符合满分条件。",
+          "raw_score": 5,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "part2",
+          "max_score": 5,
+          "score": 5,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L3",
+              "text": "3×4 - 1×4 = -1×3 + 3×v"
+            },
+            {
+              "location": "L4",
+              "text": "v = 11/3 m/s"
+            }
+          ],
+          "reason": "学生正确列出了物块速度为 3m/s（向左，故取负值）时的动量守恒方程，并计算出 v=11/3 m/s。虽然作答未显式文字说明“向右不可能达到”，但方程中已体现向左的假设（-1×3），且计算结果正确，符合满分条件。",
+          "raw_score": 5,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1911,
+        "completion_tokens": 234,
+        "total_tokens": 2145,
+        "latency_ms": 3497.68,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 3497.68,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1911,
+            "completion_tokens": 234,
+            "total_tokens": 2145,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3229
+      },
+      "audit_records": []
+    },
+    "R10_S01": {
+      "case_id": "R10_S01",
+      "question_id": "R10_hist_tang",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 1,
+      "final_score": 1,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "institution",
+          "max_score": 1,
+          "score": 1,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L1",
+              "text": "唐王朝确立了羁縻府州制度"
+            }
+          ],
+          "reason": "学生作答中明确提到‘确立了羁縻府州制度’，完全符合评分细则中‘答出羁縻府州制度或设立都护府管理得1分’的条件。证据原文清晰，无污损或歧义，直接命中得分点。",
+          "raw_score": 1,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "military",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生作答中未提及‘军镇屯戍制度’或任何关于加强边疆军事守卫的内容，不符合该得分点的给分条件，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "diplomacy",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生作答中未提及‘和亲’、‘册封’或‘怀柔招抚政策’等相关内容，不符合该得分点的给分条件，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "economy",
+          "max_score": 1,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "学生作答中未提及‘发展屯田’、‘开辟互市贸易’等经济开发措施，不符合该得分点的给分条件，故计0分。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1821,
+        "completion_tokens": 363,
+        "total_tokens": 2184,
+        "latency_ms": 5201.0,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 5201.0,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1821,
+            "completion_tokens": 363,
+            "total_tokens": 2184,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3158
+      },
+      "audit_records": []
+    },
+    "R11_S01": {
+      "case_id": "R11_S01",
+      "question_id": "R11_hist_ming",
+      "rubric_status": "provided",
+      "max_score": 4,
+      "subtotal": 0,
+      "final_score": null,
+      "status": "review",
+      "points": [
+        {
+          "point_id": "north",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [],
+          "reason": "学生作答内容为'enchanted'（英文单词），未包含任何关于修筑长城、封授/互市等北方边疆治理举措的中文有效信息，不满足得2分的条件。",
+          "raw_score": 0,
+          "verifier_flags": [
+            "REASON_SCORE_CONFLICT",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "判定依据中明确指向 2 分，但模型 JSON 输出分值为 0 分，存在自相矛盾，降级待复核。"
+          ]
+        },
+        {
+          "point_id": "northeast_west",
+          "max_score": 2,
+          "score": null,
+          "status": "review",
+          "evidence": [],
+          "reason": "学生作答内容为'enchanted'（英文单词），未包含任何关于设奴儿干都司、乌思藏/赤斤蒙古卫等西南/西北管理措施的中文有效信息，不满足得2分的条件。",
+          "raw_score": 0,
+          "verifier_flags": [
+            "REASON_SCORE_CONFLICT",
+            "DOWNGRADED_TO_REVIEW"
+          ],
+          "verifier_notes": [
+            "判定依据中明确指向 2 分，但模型 JSON 输出分值为 0 分，存在自相矛盾，降级待复核。"
+          ]
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [
+          "north",
+          "northeast_west"
+        ],
+        "flags": [
+          "MATH_OVERRIDDEN",
+          "STATUS_OVERRIDDEN",
+          "REASON_SCORE_CONFLICT",
+          "DOWNGRADED_TO_REVIEW"
+        ],
+        "math_overridden": true,
+        "status_overridden": true,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1712,
+        "completion_tokens": 128,
+        "total_tokens": 1840,
+        "latency_ms": 1940.2,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 1940.2,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1712,
+            "completion_tokens": 128,
+            "total_tokens": 1840,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 2945
+      },
+      "audit_records": []
+    },
+    "R12_S01": {
+      "case_id": "R12_S01",
+      "question_id": "R12_hist_song",
+      "rubric_status": "provided",
+      "max_score": 5,
+      "subtotal": 2,
+      "final_score": 2,
+      "status": "scored",
+      "points": [
+        {
+          "point_id": "phenomenon",
+          "max_score": 3,
+          "score": 2,
+          "status": "awarded",
+          "evidence": [
+            {
+              "location": "L2",
+              "text": "在宋代，商人、佃农、奴婢均为编户齐民，齐，等也，无有贵贱，谓之齐民。"
+            },
+            {
+              "location": "L2",
+              "text": "土地买卖、典当也基本不受官府干预，仅办理法律手续，缴纳交易税即可。"
+            },
+            {
+              "location": "L2",
+              "text": "对于百姓迁移、更换职业，官府的限制也比前代松弛"
+            }
+          ],
+          "reason": "学生作答中引用了材料原句（L2），涵盖了‘社会成员身份趋于平等’（编户齐民、无有贵贱）、‘国家对社会控制相对松弛’（土地买卖典当不受干预、迁移换业限制松弛）两点，但未明确概括出‘市民娱乐文化生活丰富’（瓦肆、勾栏兴起）这一维度。根据评分细则，完整覆盖三层意思得3分，仅大段照搬原句未完整覆盖最多给2分。此处学生虽准确摘录了材料中的关键信息，但遗漏了关于市民文化的描述，故判定为2分。",
+          "raw_score": 2,
+          "verifier_flags": [],
+          "verifier_notes": []
+        },
+        {
+          "point_id": "root_cause",
+          "max_score": 2,
+          "score": 0,
+          "status": "zero",
+          "evidence": [],
+          "reason": "评分细则要求‘结合所学指出根本原因是宋代社会经济发展（商品经济/农业手工业繁荣）’。学生作答（L1-L2）仅停留在对材料的复述和解释，完全未涉及‘根本原因’的分析，也未提及任何关于经济发展的内容。根据细则‘未提及经济原因或只抄题干计0分’，该点得分为0。",
+          "raw_score": 0,
+          "verifier_flags": [],
+          "verifier_notes": []
+        }
+      ],
+      "selected_exclusive_group": null,
+      "verifier_summary": {
+        "verifier_enabled": true,
+        "downgraded_points": [],
+        "flags": [],
+        "math_overridden": false,
+        "status_overridden": false,
+        "injection_signals": [],
+        "ambiguity_lines": []
+      },
+      "telemetry": {
+        "model": "qwen3.5:9b",
+        "strategy": "skill_verifier",
+        "prompt_tokens": 1836,
+        "completion_tokens": 426,
+        "total_tokens": 2262,
+        "latency_ms": 6075.44,
+        "estimated_cost_usd": 0.0,
+        "parse_status": "ok",
+        "attempts": [
+          {
+            "parameters": {
+              "model": "qwen3.5:9b",
+              "max_tokens": 1600,
+              "reasoning_effort": "none",
+              "temperature": 0.0,
+              "seed": 42,
+              "response_format": {
+                "type": "json_object"
+              }
+            },
+            "latency_ms": 6075.44,
+            "generation": 0,
+            "model": "qwen3.5:9b",
+            "prompt_tokens": 1836,
+            "completion_tokens": 426,
+            "total_tokens": 2262,
+            "estimated_cost_usd": 0.0,
+            "parse_status": "ok",
+            "finish_reason": "stop",
+            "error_code": null
+          }
+        ],
+        "error_code": null,
+        "prompt_profile": "adaptive",
+        "output_mode": "point_only",
+        "prompt_chars": 3176
+      },
+      "audit_records": []
+    }
+  }
+}

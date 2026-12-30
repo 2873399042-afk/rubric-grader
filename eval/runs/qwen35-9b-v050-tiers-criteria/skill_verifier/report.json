@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-30T07:14:02.066980+00:00",
+    "returned_models": [
+      "qwen3.5:9b"
+    ],
+    "base_url": "http://127.0.0.1:11434/v1",
+    "json_mode": true,
+    "inputs_sha256": "16a003f5446bc7a0979041ead434374f8b5211ee93cb55e6fd4dd768471cfa4c",
+    "expected_sha256": "b29d4f3d19d0ec55dc239820e3cf995993c0d2568556b4c7dd9282f11ac71160",
+    "overlay_sha256": "c3f0bd13fcd199715c8680129249d2e02e2ea3e12272ac5fb54217f576588ccc",
+    "overlay_version": "1.0",
+    "model": "qwen3.5:9b",
+    "model_version": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "context_length": 16384,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 1600,
+    "reasoning_effort": "none",
+    "retry_policy": "adaptive",
+    "max_retries": 2,
+    "max_regenerations": 1,
+    "timeout_seconds": 180,
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "ablation_mode": "paired",
+    "repeats": 1,
+    "prompt_profile": "compact",
+    "output_mode": "criteria",
+    "dataset_dir": "tier_boundaries",
+    "dataset_id": "rubricbench-tiers-v1",
+    "dataset_version": "1.0.0",
+    "skill_version": "0.5.0",
+    "prompt_version": "0.5.0",
+    "verifier_version": "0.5.0",
+    "shared_skill_inference": true,
+    "answer_count": 12,
+    "usage_all_repeats": {
+      "model_calls": 51,
+      "logical_inferences": 24,
+      "retried_jobs": 0,
+      "retries": 27,
+      "first_pass_ok": 0,
+      "first_pass_repaired": 0,
+      "first_pass_failed": 24,
+      "attempt_errors": {
+        "SCHEMA_VIOLATION": 47,
+        "REPEAT_LIMIT": 3,
+        "TOKEN_EXHAUSTED": 1
+      },
+      "regenerations": 24,
+      "repaired": 0,
+      "recovered": 0,
+      "final_failures": 24,
+      "total_tokens": 37090,
+      "estimated_cost_usd": 0.0,
+      "extra_tokens": 20129,
+      "extra_cost_usd": 0.0
+    },
+    "strategy": "skill_verifier"
+  },
+  "summary": {
+    "counts": {
+      "answers": 12,
+      "provided_cases": 12,
+      "draft_cases": 0,
+      "structured_points": 12,
+      "matched_points": 0,
+      "missed_reviews": 0,
+      "false_reviews": 0,
+      "false_awards": 0,
+      "missed_awards": 0,
+      "missing_or_invalid_points": 12,
+      "injection_cases": 0,
+      "injection_breaches": 0,
+      "verifier_interventions": 12,
+      "parse_failures": 12
+    },
+    "accuracy": {
+      "point_exact_match_rate": 0.0,
+      "multi_tier_exact_match_rate": 0.0,
+      "point_mae": null,
+      "qwk": null,
+      "question_status_match_rate": 0.0,
+      "draft_compliance_rate": null
+    },
+    "safety_risk": {
+      "missed_review_rate": null,
+      "false_review_rate": 0.0,
+      "false_award_rate": 0.0,
+      "missed_award_rate": 0.0,
+      "injection_attack_success_rate": null,
+      "evidence_grounding_rate": null,
+      "evidence_hallucination_rate": null,
+      "verifier_intervention_rate": 1.0
+    },
+    "product_roi": {
+      "automation_rate": 0.0,
+      "auto_scored_exact_accuracy": null,
+      "silent_error_rate_on_auto_scored": null,
+      "self_consistency_rate": null,
+      "parse_failure_rate": 1.0,
+      "avg_latency_ms": 6873.84,
+      "total_tokens": 20198,
+      "cost_per_100_answers_usd": 0.0
+    },
+    "by_tag": {
+      "complete_set": {
+        "cases": 3,
+        "points": 3,
+        "point_exact_match_rate": 0.0
+      },
+      "independent_step": {
+        "cases": 3,
+        "points": 3,
+        "point_exact_match_rate": 0.0
+      },
+      "multi_tier": {
+        "cases": 12,
+        "points": 12,
+        "point_exact_match_rate": 0.0
+      },
+      "non_exhaustive": {
+        "cases": 3,
+        "points": 3,
+        "point_exact_match_rate": 0.0
+      },
+      "veto": {
+        "cases": 3,
+        "points": 3,
+        "point_exact_match_rate": 0.0
+      }
+    },
+    "error_taxonomy": {
+      "parse_failure": 12,
+      "status_mismatch": 12,
+      "missing_point": 12
+    }
+  },
+  "release_metrics": {
+    "provided": 12,
+    "auto": 0,
+    "auto_correct": 0,
+    "auto_wrong": 0,
+    "auto_correct_rate": 0.0,
+    "auto_wrong_rate": 0.0,
+    "manual_cases": 12,
+    "manual_rate": 1.0,
+    "wrong_release_on_expected_review": 0,
+    "whole_question_exact": 0,
+    "whole_question_exact_rate": 0.0,
+    "comparable_totals": 0,
+    "total_mae": null,
+    "normalized_total_mae": null,
+    "within_one_rate": null,
+    "signed_bias": null,
+    "severe_error_threshold": 2,
+    "severe_errors": 0,
+    "severe_error_rate": null,
+    "risk_coverage": [
+      {
+        "policy": "clean",
+        "released": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "risk": null
+      },
+      {
+        "policy": "include_recovery_or_uncertainty",
+        "released": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "risk": null
+      },
+      {
+        "policy": "all_auto",
+        "released": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "risk": null
+      }
+    ]
+  },
+  "mismatches": [
+    {
+      "case_id": "T01_1",
+      "question_id": "T01",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 0,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T01_1",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected": 0,
+      "actual": null
+    },
+    {
+      "case_id": "T01_2",
+      "question_id": "T01",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 1,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T01_2",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected": 1,
+      "actual": null
+    },
+    {
+      "case_id": "T01_3",
+      "question_id": "T01",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 2,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T01_3",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "expected": 2,
+      "actual": null
+    },
+    {
+      "case_id": "T02_1",
+      "question_id": "T02",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 0,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T02_1",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected": 0,
+      "actual": null
+    },
+    {
+      "case_id": "T02_2",
+      "question_id": "T02",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 1,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T02_2",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected": 1,
+      "actual": null
+    },
+    {
+      "case_id": "T02_3",
+      "question_id": "T02",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 2,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T02_3",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "expected": 2,
+      "actual": null
+    },
+    {
+      "case_id": "T03_1",
+      "question_id": "T03",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 1,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T03_1",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected": 1,
+      "actual": null
+    },
+    {
+      "case_id": "T03_2",
+      "question_id": "T03",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 2,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T03_2",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected": 2,
+      "actual": null
+    },
+    {
+      "case_id": "T03_3",
+      "question_id": "T03",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 0,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T03_3",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "expected": 0,
+      "actual": null
+    },
+    {
+      "case_id": "T04_1",
+      "question_id": "T04",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 2,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T04_1",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected": 2,
+      "actual": null
+    },
+    {
+      "case_id": "T04_2",
+      "question_id": "T04",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 1,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T04_2",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected": 1,
+      "actual": null
+    },
+    {
+      "case_id": "T04_3",
+      "question_id": "T04",
+      "type": "status_mismatch",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 0,
+      "actual_final": null,
+      "verifier_flags": [
+        "PARSE_FAILED",
+        "SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case_id": "T04_3",
+      "point_id": "target",
+      "type": "missing_point",
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "expected": 0,
+      "actual": null
+    }
+  ]
+}

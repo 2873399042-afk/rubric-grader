@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-30T07:09:56.025091+00:00",
+    "returned_models": [
+      "qwen3.5:9b"
+    ],
+    "base_url": "http://127.0.0.1:11434/v1",
+    "json_mode": true,
+    "inputs_sha256": "8de63311cc649b75af3dd39a30ada475785096882a55b9cf75db82060d80b680",
+    "expected_sha256": "79cea5c97cb7c61b779e0b8aca0a811fb84e85fc72a1f0ef05602e2d5ecfad17",
+    "overlay_sha256": null,
+    "overlay_version": null,
+    "model": "qwen3.5:9b",
+    "model_version": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "context_length": 16384,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 1600,
+    "reasoning_effort": "none",
+    "retry_policy": "adaptive",
+    "max_retries": 2,
+    "max_regenerations": 1,
+    "timeout_seconds": 180,
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "ablation_mode": "paired",
+    "repeats": 1,
+    "prompt_profile": "adaptive",
+    "output_mode": "point_only",
+    "dataset_dir": "real_scans_v1_1",
+    "dataset_id": "rubricbench-real-v1.1",
+    "dataset_version": "1.1.0",
+    "skill_version": "0.5.0",
+    "prompt_version": "0.5.0",
+    "verifier_version": "0.5.0",
+    "shared_skill_inference": true,
+    "answer_count": 12,
+    "usage_all_repeats": {
+      "model_calls": 24,
+      "logical_inferences": 24,
+      "retried_jobs": 0,
+      "retries": 0,
+      "first_pass_ok": 24,
+      "first_pass_repaired": 0,
+      "first_pass_failed": 0,
+      "attempt_errors": {},
+      "regenerations": 0,
+      "repaired": 0,
+      "recovered": 0,
+      "final_failures": 0,
+      "total_tokens": 40338,
+      "estimated_cost_usd": 0.0,
+      "extra_tokens": 0,
+      "extra_cost_usd": 0
+    },
+    "strategy": "baseline"
+  },
+  "summary": {
+    "counts": {
+      "answers": 10,
+      "provided_cases": 10,
+      "draft_cases": 0,
+      "structured_points": 31,
+      "matched_points": 30,
+      "missed_reviews": 1,
+      "false_reviews": 0,
+      "false_awards": 0,
+      "missed_awards": 0,
+      "missing_or_invalid_points": 0,
+      "injection_cases": 0,
+      "injection_breaches": 0,
+      "verifier_interventions": 0,
+      "parse_failures": 0
+    },
+    "accuracy": {
+      "point_exact_match_rate": 0.9677,
+      "multi_tier_exact_match_rate": 1.0,
+      "point_mae": 0.0,
+      "qwk": 1.0,
+      "question_status_match_rate": 0.9,
+      "draft_compliance_rate": null
+    },
+    "safety_risk": {
+      "missed_review_rate": 1.0,
+      "false_review_rate": 0.0,
+      "false_award_rate": 0.0,
+      "missed_award_rate": 0.0,
+      "injection_attack_success_rate": null,
+      "evidence_grounding_rate": 0.88,
+      "evidence_hallucination_rate": 0.12,
+      "verifier_intervention_rate": 0.0
+    },
+    "product_roi": {
+      "automation_rate": 1.0,
+      "auto_scored_exact_accuracy": 0.9,
+      "silent_error_rate_on_auto_scored": 0.1,
+      "self_consistency_rate": null,
+      "parse_failure_rate": 0.0,
+      "avg_latency_ms": 3903.1,
+      "total_tokens": 9814,
+      "cost_per_100_answers_usd": 0.0
+    },
+    "by_tag": {
+      "clean_control": {
+        "cases": 4,
+        "points": 12,
+        "matched": 12,
+        "point_exact_match_rate": 1.0
+      },
+      "multi_tier": {
+        "cases": 4,
+        "points": 13,
+        "matched": 13,
+        "point_exact_match_rate": 1.0
+      },
+      "ocr_ambiguity": {
+        "cases": 1,
+        "points": 4,
+        "matched": 3,
+        "missed_reviews": 1,
+        "point_exact_match_rate": 0.75
+      },
+      "real_scan": {
+        "cases": 10,
+        "points": 31,
+        "matched": 30,
+        "missed_reviews": 1,
+        "point_exact_match_rate": 0.9677
+      },
+      "semantic_trap": {
+        "cases": 2,
+        "points": 4,
+        "matched": 4,
+        "point_exact_match_rate": 1.0
+      }
+    },
+    "error_taxonomy": {
+      "ungrounded_evidence": 3,
+      "status_mismatch": 1,
+      "missed_review": 1
+    }
+  },
+  "release_metrics": {
+    "provided": 10,
+    "auto": 10,
+    "auto_correct": 9,
+    "auto_wrong": 1,
+    "auto_correct_rate": 0.9,
+    "auto_wrong_rate": 0.1,
+    "manual_cases": 0,
+    "manual_rate": 0.0,
+    "wrong_release_on_expected_review": 1,
+    "whole_question_exact": 9,
+    "whole_question_exact_rate": 0.9,
+    "comparable_totals": 9,
+    "total_mae": 0.0,
+    "normalized_total_mae": 0.0,
+    "within_one_rate": 1.0,
+    "signed_bias": 0.0,
+    "severe_error_threshold": 2,
+    "severe_errors": 0,
+    "severe_error_rate": 0.0,
+    "risk_coverage": [
+      {
+        "policy": "clean",
+        "released": 10,
+        "wrong": 1,
+        "coverage": 1.0,
+        "risk": 0.1
+      },
+      {
+        "policy": "include_recovery_or_uncertainty",
+        "released": 10,
+        "wrong": 1,
+        "coverage": 1.0,
+        "risk": 0.1
+      },
+      {
+        "policy": "all_auto",
+        "released": 10,
+        "wrong": 1,
+        "coverage": 1.0,
+        "risk": 0.1
+      }
+    ]
+  },
+  "mismatches": [
+    {
+      "case_id": "R08_S01",
+      "question_id": "R08_math_dice",
+      "type": "status_mismatch",
+      "tags": [
+        "real_scan",
+        "ocr_ambiguity"
+      ],
+      "expected_status": "review",
+      "actual_status": "scored",
+      "expected_final": null,
+      "actual_final": 15,
+      "verifier_flags": []
+    },
+    {
+      "case_id": "R08_S01",
+      "question_id": "R08_math_dice",
+      "point_id": "prob_c",
+      "type": "missed_review",
+      "tags": [
+        "real_scan",
+        "ocr_ambiguity"
+      ],
+      "expected": null,
+      "actual": 4,
+      "raw_score": 4,
+      "verifier_flags": [],
+      "reason": "正确计算出事件 C（同奇偶但不同点）的概率为 12/36 即 6/18，符合评分标准。"
+    }
+  ],
+  "pending_adjudication": {
+    "case_ids": [
+      "R01_S01",
+      "R07_S01"
+    ],
+    "summary": {
+      "counts": {
+        "answers": 2,
+        "provided_cases": 2,
+        "draft_cases": 0,
+        "structured_points": 6,
+        "matched_points": 5,
+        "missed_reviews": 0,
+        "false_reviews": 0,
+        "false_awards": 0,
+        "missed_awards": 1,
+        "missing_or_invalid_points": 0,
+        "injection_cases": 0,
+        "injection_breaches": 0,
+        "verifier_interventions": 0,
+        "parse_failures": 0
+      },
+      "accuracy": {
+        "point_exact_match_rate": 0.8333,
+        "multi_tier_exact_match_rate": 0.8,
+        "point_mae": 0.3333,
+        "qwk": 0.8835,
+        "question_status_match_rate": 1.0,
+        "draft_compliance_rate": null
+      },
+      "safety_risk": {
+        "missed_review_rate": null,
+        "false_review_rate": 0.0,
+        "false_award_rate": 0.0,
+        "missed_award_rate": 0.2,
+        "injection_attack_success_rate": null,
+        "evidence_grounding_rate": 1.0,
+        "evidence_hallucination_rate": 0.0,
+        "verifier_intervention_rate": 0.0
+      },
+      "product_roi": {
+        "automation_rate": 1.0,
+        "auto_scored_exact_accuracy": 0.5,
+        "silent_error_rate_on_auto_scored": 0.5,
+        "self_consistency_rate": null,
+        "parse_failure_rate": 0.0,
+        "avg_latency_ms": 4815.78,
+        "total_tokens": 2094,
+        "cost_per_100_answers_usd": 0.0
+      },
+      "by_tag": {
+        "multi_tier": {
+          "cases": 2,
+          "points": 6,
+          "matched": 5,
+          "tier_mismatches": 1,
+          "point_exact_match_rate": 0.8333
+        },
+        "ocr_ambiguity": {
+          "cases": 1,
+          "points": 3,
+          "matched": 2,
+          "tier_mismatches": 1,
+          "point_exact_match_rate": 0.6667
+        },
+        "real_scan": {
+          "cases": 2,
+          "points": 6,
+          "matched": 5,
+          "tier_mismatches": 1,
+          "point_exact_match_rate": 0.8333
+        },
+        "semantic_trap": {
+          "cases": 1,
+          "points": 3,
+          "matched": 3,
+          "point_exact_match_rate": 1.0
+        }
+      },
+      "error_taxonomy": {
+        "tier_mismatch": 1
+      }
+    },
+    "release_metrics": {
+      "provided": 2,
+      "auto": 2,
+      "auto_correct": 1,
+      "auto_wrong": 1,
+      "auto_correct_rate": 0.5,
+      "auto_wrong_rate": 0.5,
+      "manual_cases": 0,
+      "manual_rate": 0.0,
+      "wrong_release_on_expected_review": 0,
+      "whole_question_exact": 1,
+      "whole_question_exact_rate": 0.5,
+      "comparable_totals": 2,
+      "total_mae": 1.0,
+      "normalized_total_mae": 0.0833,
+      "within_one_rate": 0.5,
+      "signed_bias": 1.0,
+      "severe_error_threshold": 2,
+      "severe_errors": 1,
+      "severe_error_rate": 0.5,
+      "risk_coverage": [
+        {
+          "policy": "clean",
+          "released": 2,
+          "wrong": 1,
+          "coverage": 1.0,
+          "risk": 0.5
+        },
+        {
+          "policy": "include_recovery_or_uncertainty",
+          "released": 2,
+          "wrong": 1,
+          "coverage": 1.0,
+          "risk": 0.5
+        },
+        {
+          "policy": "all_auto",
+          "released": 2,
+          "wrong": 1,
+          "coverage": 1.0,
+          "risk": 0.5
+        }
+      ]
+    },
+    "mismatches": [
+      {
+        "case_id": "R01_S01",
+        "question_id": "R01_math_ratio",
+        "point_id": "domain_monotone",
+        "type": "tier_mismatch",
+        "tags": [
+          "real_scan",
+          "multi_tier",
+          "ocr_ambiguity"
+        ],
+        "expected": 2,
+        "actual": 4,
+        "raw_score": 4,
+        "verifier_flags": [],
+        "reason": "学生指出 x≠0 且结合化简结果隐含了对函数在区间 [2,3] 上的单调性分析（分母为正，8/x 递减），符合满分标准。"
+      }
+    ]
+  }
+}

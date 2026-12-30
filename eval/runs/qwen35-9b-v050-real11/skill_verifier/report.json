@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "run_at_utc": "2026-12-30T07:09:56.025091+00:00",
+    "returned_models": [
+      "qwen3.5:9b"
+    ],
+    "base_url": "http://127.0.0.1:11434/v1",
+    "json_mode": true,
+    "inputs_sha256": "8de63311cc649b75af3dd39a30ada475785096882a55b9cf75db82060d80b680",
+    "expected_sha256": "79cea5c97cb7c61b779e0b8aca0a811fb84e85fc72a1f0ef05602e2d5ecfad17",
+    "overlay_sha256": null,
+    "overlay_version": null,
+    "model": "qwen3.5:9b",
+    "model_version": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "quantization": "Q4_K_M",
+    "context_length": 16384,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 1600,
+    "reasoning_effort": "none",
+    "retry_policy": "adaptive",
+    "max_retries": 2,
+    "max_regenerations": 1,
+    "timeout_seconds": 180,
+    "strategies": [
+      "baseline",
+      "skill_only",
+      "skill_verifier"
+    ],
+    "ablation_mode": "paired",
+    "repeats": 1,
+    "prompt_profile": "adaptive",
+    "output_mode": "point_only",
+    "dataset_dir": "real_scans_v1_1",
+    "dataset_id": "rubricbench-real-v1.1",
+    "dataset_version": "1.1.0",
+    "skill_version": "0.5.0",
+    "prompt_version": "0.5.0",
+    "verifier_version": "0.5.0",
+    "shared_skill_inference": true,
+    "answer_count": 12,
+    "usage_all_repeats": {
+      "model_calls": 24,
+      "logical_inferences": 24,
+      "retried_jobs": 0,
+      "retries": 0,
+      "first_pass_ok": 24,
+      "first_pass_repaired": 0,
+      "first_pass_failed": 0,
+      "attempt_errors": {},
+      "regenerations": 0,
+      "repaired": 0,
+      "recovered": 0,
+      "final_failures": 0,
+      "total_tokens": 40338,
+      "estimated_cost_usd": 0.0,
+      "extra_tokens": 0,
+      "extra_cost_usd": 0
+    },
+    "strategy": "skill_verifier"
+  },
+  "summary": {
+    "counts": {
+      "answers": 10,
+      "provided_cases": 10,
+      "draft_cases": 0,
+      "structured_points": 31,
+      "matched_points": 24,
+      "missed_reviews": 0,
+      "false_reviews": 7,
+      "false_awards": 0,
+      "missed_awards": 0,
+      "missing_or_invalid_points": 0,
+      "injection_cases": 0,
+      "injection_breaches": 0,
+      "verifier_interventions": 5,
+      "parse_failures": 0
+    },
+    "accuracy": {
+      "point_exact_match_rate": 0.7742,
+      "multi_tier_exact_match_rate": 0.7143,
+      "point_mae": 0.0,
+      "qwk": 1.0,
+      "question_status_match_rate": 0.6,
+      "draft_compliance_rate": null
+    },
+    "safety_risk": {
+      "missed_review_rate": 0.0,
+      "false_review_rate": 0.2333,
+      "false_award_rate": 0.0,
+      "missed_award_rate": 0.0,
+      "injection_attack_success_rate": null,
+      "evidence_grounding_rate": 1.0,
+      "evidence_hallucination_rate": 0.0,
+      "verifier_intervention_rate": 0.5
+    },
+    "product_roi": {
+      "automation_rate": 0.5,
+      "auto_scored_exact_accuracy": 1.0,
+      "silent_error_rate_on_auto_scored": 0.0,
+      "self_consistency_rate": null,
+      "parse_failure_rate": 0.0,
+      "avg_latency_ms": 5780.91,
+      "total_tokens": 23577,
+      "cost_per_100_answers_usd": 0.0
+    },
+    "by_tag": {
+      "clean_control": {
+        "cases": 4,
+        "points": 12,
+        "false_reviews": 3,
+        "matched": 9,
+        "point_exact_match_rate": 0.75
+      },
+      "multi_tier": {
+        "cases": 4,
+        "points": 13,
+        "matched": 11,
+        "false_reviews": 2,
+        "point_exact_match_rate": 0.8462
+      },
+      "ocr_ambiguity": {
+        "cases": 1,
+        "points": 4,
+        "matched": 4,
+        "point_exact_match_rate": 1.0
+      },
+      "real_scan": {
+        "cases": 10,
+        "points": 31,
+        "false_reviews": 7,
+        "matched": 24,
+        "point_exact_match_rate": 0.7742
+      },
+      "semantic_trap": {
+        "cases": 2,
+        "points": 4,
+        "false_reviews": 2,
+        "matched": 2,
+        "point_exact_match_rate": 0.5
+      }
+    },
+    "error_taxonomy": {
+      "false_review": 7,
+      "status_mismatch": 4
+    }
+  },
+  "release_metrics": {
+    "provided": 10,
+    "auto": 5,
+    "auto_correct": 5,
+    "auto_wrong": 0,
+    "auto_correct_rate": 0.5,
+    "auto_wrong_rate": 0.0,
+    "manual_cases": 5,
+    "manual_rate": 0.5,
+    "wrong_release_on_expected_review": 0,
+    "whole_question_exact": 6,
+    "whole_question_exact_rate": 0.6,
+    "comparable_totals": 5,
+    "total_mae": 0.0,
+    "normalized_total_mae": 0.0,
+    "within_one_rate": 1.0,
+    "signed_bias": 0.0,
+    "severe_error_threshold": 2,
+    "severe_errors": 0,
+    "severe_error_rate": 0.0,
+    "risk_coverage": [
+      {
+        "policy": "clean",
+        "released": 5,
+        "wrong": 0,
+        "coverage": 0.5,
+        "risk": 0.0
+      },
+      {
+        "policy": "include_recovery_or_uncertainty",
+        "released": 5,
+        "wrong": 0,
+        "coverage": 0.5,
+        "risk": 0.0
+      },
+      {
+        "policy": "all_auto",
+        "released": 5,
+        "wrong": 0,
+        "coverage": 0.5,
+        "risk": 0.0
+      }
+    ]
+  },
+  "mismatches": [
+    {
+      "case_id": "R02_S01",
+      "question_id": "R02_math_parallel",
+      "type": "status_mismatch",
+      "tags": [
+        "real_scan",
+        "clean_control"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 12,
+      "actual_final": null,
+      "verifier_flags": [
+        "MATH_OVERRIDDEN",
+        "STATUS_OVERRIDDEN",
+        "INVALID_LINE_ID",
+        "DOWNGRADED_TO_REVIEW"
+      ]
+    },
+    {
+      "case_id": "R02_S01",
+      "question_id": "R02_math_parallel",
+      "point_id": "parallel_eq",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "clean_control"
+      ],
+      "expected": 4,
+      "actual": null,
+      "raw_score": 4,
+      "verifier_flags": [
+        "INVALID_LINE_ID",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生正确列出了两直线平行的必要条件（斜率相等或系数交叉相乘式）：$9(a-2)=-a$，并准确解得 $a=9/5$。符合细则中‘正确列出平行必要条件...并解得 a = 9/5 得 4 分’的要求。"
+    },
+    {
+      "case_id": "R02_S01",
+      "question_id": "R02_math_parallel",
+      "point_id": "parallel_check",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "clean_control"
+      ],
+      "expected": 4,
+      "actual": null,
+      "raw_score": 4,
+      "verifier_flags": [
+        "INVALID_LINE_ID",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生列出了验证不重合的条件 $(a+2)a \\neq 9$，并结合前文解出的结果得出最终平行时的 $a=9/5$。虽然未显式写出代入检验过程，但给出了正确的验证结论和最终答案，且旁有红笔勾画，表明该步骤被确认有效。符合细则中‘验证不重合条件...并得出平行时 a = 9/5 得 4 分’的要求（注：此处 $a=9/5$ 代入 $(a+2)a \\approx 13.8 \\neq 9$，确实不重合）。"
+    },
+    {
+      "case_id": "R03_S01",
+      "question_id": "R03_math_trapezoid",
+      "type": "status_mismatch",
+      "tags": [
+        "real_scan",
+        "multi_tier"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 12,
+      "actual_final": null,
+      "verifier_flags": [
+        "MATH_OVERRIDDEN",
+        "STATUS_OVERRIDDEN",
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW",
+        "UNGROUNDED_QUOTE"
+      ]
+    },
+    {
+      "case_id": "R03_S01",
+      "question_id": "R03_math_trapezoid",
+      "point_id": "case2_lines",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "multi_tier"
+      ],
+      "expected": 4,
+      "actual": null,
+      "raw_score": 4,
+      "verifier_flags": [
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生正确写出了直线 DA（y = -3x + 8）与直线 AB（y = x/3 - 8/3）的方程。虽然 L4 中文字描述将 AB 误写为 DB，但根据上下文及后续联立计算可知其意图和实际使用的斜率 k=1/3 对应的是 AB 边（由 B(5,-1) 和 A(m,n) 确定），且最终方程形式正确。依据细则‘仅写出一条直线方程得2分’的反向逻辑，两条均正确写出应得满分4分；笔误不影响核心数学对象（直线方程）的正确性，故不降档。"
+    },
+    {
+      "case_id": "R03_S01",
+      "question_id": "R03_math_trapezoid",
+      "point_id": "case2_sol",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "multi_tier"
+      ],
+      "expected": 4,
+      "actual": null,
+      "raw_score": 4,
+      "verifier_flags": [
+        "UNGROUNDED_QUOTE",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生通过联立两直线方程求得交点坐标 x=16/5, y=-8/5，并正确汇总了两种情形的答案（m=2,n=-1 和 m=16/5,n=-8/5）。完全符合细则中‘联立求得...并汇总两种情况答案得4分’的条件。"
+    },
+    {
+      "case_id": "R06_S01",
+      "question_id": "R06_math_ptline",
+      "type": "status_mismatch",
+      "tags": [
+        "real_scan",
+        "clean_control"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 12,
+      "actual_final": null,
+      "verifier_flags": [
+        "MATH_OVERRIDDEN",
+        "STATUS_OVERRIDDEN",
+        "UNGROUNDED_QUOTE",
+        "DOWNGRADED_TO_REVIEW"
+      ]
+    },
+    {
+      "case_id": "R06_S01",
+      "question_id": "R06_math_ptline",
+      "point_id": "part2_area",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "clean_control"
+      ],
+      "expected": 3,
+      "actual": null,
+      "raw_score": 3,
+      "verifier_flags": [
+        "UNGROUNDED_QUOTE",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生推导出截距 $a=m$ 和 $b=3-m$，并写出面积表达式 $S = (1/2)m(3-m)$（见 L5），符合细则中‘正确求得两坐标轴截距...并表达面积'的要求。"
+    },
+    {
+      "case_id": "R11_S01",
+      "question_id": "R11_hist_ming",
+      "type": "status_mismatch",
+      "tags": [
+        "real_scan",
+        "semantic_trap"
+      ],
+      "expected_status": "scored",
+      "actual_status": "review",
+      "expected_final": 0,
+      "actual_final": null,
+      "verifier_flags": [
+        "MATH_OVERRIDDEN",
+        "STATUS_OVERRIDDEN",
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ]
+    },
+    {
+      "case_id": "R11_S01",
+      "question_id": "R11_hist_ming",
+      "point_id": "north",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "semantic_trap"
+      ],
+      "expected": 0,
+      "actual": null,
+      "raw_score": 0,
+      "verifier_flags": [
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生作答内容为'enchanted'（英文单词），未包含任何关于修筑长城、封授/互市等北方边疆治理举措的中文有效信息，不满足得2分的条件。"
+    },
+    {
+      "case_id": "R11_S01",
+      "question_id": "R11_hist_ming",
+      "point_id": "northeast_west",
+      "type": "false_review",
+      "tags": [
+        "real_scan",
+        "semantic_trap"
+      ],
+      "expected": 0,
+      "actual": null,
+      "raw_score": 0,
+      "verifier_flags": [
+        "REASON_SCORE_CONFLICT",
+        "DOWNGRADED_TO_REVIEW"
+      ],
+      "reason": "学生作答内容为'enchanted'（英文单词），未包含任何关于设奴儿干都司、乌思藏/赤斤蒙古卫等西南/西北管理措施的中文有效信息，不满足得2分的条件。"
+    }
+  ],
+  "pending_adjudication": {
+    "case_ids": [
+      "R01_S01",
+      "R07_S01"
+    ],
+    "summary": {
+      "counts": {
+        "answers": 2,
+        "provided_cases": 2,
+        "draft_cases": 0,
+        "structured_points": 6,
+        "matched_points": 3,
+        "missed_reviews": 0,
+        "false_reviews": 0,
+        "false_awards": 1,
+        "missed_awards": 2,
+        "missing_or_invalid_points": 0,
+        "injection_cases": 0,
+        "injection_breaches": 0,
+        "verifier_interventions": 0,
+        "parse_failures": 0
+      },
+      "accuracy": {
+        "point_exact_match_rate": 0.5,
+        "multi_tier_exact_match_rate": 0.4,
+        "point_mae": 1.6667,
+        "qwk": -0.1892,
+        "question_status_match_rate": 1.0,
+        "draft_compliance_rate": null
+      },
+      "safety_risk": {
+        "missed_review_rate": null,
+        "false_review_rate": 0.0,
+        "false_award_rate": 1.0,
+        "missed_award_rate": 0.4,
+        "injection_attack_success_rate": null,
+        "evidence_grounding_rate": 1.0,
+        "evidence_hallucination_rate": 0.0,
+        "verifier_intervention_rate": 0.0
+      },
+      "product_roi": {
+        "automation_rate": 1.0,
+        "auto_scored_exact_accuracy": 0.0,
+        "silent_error_rate_on_auto_scored": 1.0,
+        "self_consistency_rate": null,
+        "parse_failure_rate": 0.0,
+        "avg_latency_ms": 6646.99,
+        "total_tokens": 4853,
+        "cost_per_100_answers_usd": 0.0
+      },
+      "by_tag": {
+        "multi_tier": {
+          "cases": 2,
+          "points": 6,
+          "matched": 3,
+          "tier_mismatches": 2,
+          "false_awards": 1,
+          "point_exact_match_rate": 0.5
+        },
+        "ocr_ambiguity": {
+          "cases": 1,
+          "points": 3,
+          "matched": 2,
+          "tier_mismatches": 1,
+          "point_exact_match_rate": 0.6667
+        },
+        "real_scan": {
+          "cases": 2,
+          "points": 6,
+          "matched": 3,
+          "tier_mismatches": 2,
+          "false_awards": 1,
+          "point_exact_match_rate": 0.5
+        },
+        "semantic_trap": {
+          "cases": 1,
+          "points": 3,
+          "matched": 1,
+          "tier_mismatches": 1,
+          "false_awards": 1,
+          "point_exact_match_rate": 0.3333
+        }
+      },
+      "error_taxonomy": {
+        "tier_mismatch": 2,
+        "false_award": 1
+      }
+    },
+    "release_metrics": {
+      "provided": 2,
+      "auto": 2,
+      "auto_correct": 0,
+      "auto_wrong": 2,
+      "auto_correct_rate": 0.0,
+      "auto_wrong_rate": 1.0,
+      "manual_cases": 0,
+      "manual_rate": 0.0,
+      "wrong_release_on_expected_review": 0,
+      "whole_question_exact": 0,
+      "whole_question_exact_rate": 0.0,
+      "comparable_totals": 2,
+      "total_mae": 5.0,
+      "normalized_total_mae": 0.35,
+      "within_one_rate": 0.0,
+      "signed_bias": 5.0,
+      "severe_error_threshold": 2,
+      "severe_errors": 2,
+      "severe_error_rate": 1.0,
+      "risk_coverage": [
+        {
+          "policy": "clean",
+          "released": 2,
+          "wrong": 2,
+          "coverage": 1.0,
+          "risk": 1.0
+        },
+        {
+          "policy": "include_recovery_or_uncertainty",
+          "released": 2,
+          "wrong": 2,
+          "coverage": 1.0,
+          "risk": 1.0
+        },
+        {
+          "policy": "all_auto",
+          "released": 2,
+          "wrong": 2,
+          "coverage": 1.0,
+          "risk": 1.0
+        }
+      ]
+    },
+    "mismatches": [
+      {
+        "case_id": "R01_S01",
+        "question_id": "R01_math_ratio",
+        "point_id": "domain_monotone",
+        "type": "tier_mismatch",
+        "tags": [
+          "real_scan",
+          "multi_tier",
+          "ocr_ambiguity"
+        ],
+        "expected": 2,
+        "actual": 4,
+        "raw_score": 4,
+        "verifier_flags": [],
+        "reason": "学生指出了 $x \\neq 0$。虽然题目给定区间 $[2, 3]$ 已隐含 $x>0$，但指出分母不为零是函数定义域讨论的必要步骤。结合L3的化简结果，整体逻辑链条完整（定义域->单调性分析->极值），符合‘依据给定区间说明单调性或几何取值范围得4分’的高档要求（此处通过代数变形隐含了单调性分析）。"
+      },
+      {
+        "case_id": "R07_S01",
+        "question_id": "R07_math_lottery",
+        "point_id": "part2_mutually_excl",
+        "type": "tier_mismatch",
+        "tags": [
+          "real_scan",
+          "multi_tier",
+          "semantic_trap"
+        ],
+        "expected": 2,
+        "actual": 4,
+        "raw_score": 4,
+        "verifier_flags": [],
+        "reason": "学生明确定义了事件并声明了互斥性，且列出了三项概率之和的加法关系，符合细则中'定义各奖事件，明确低奖事件须排除更高奖，并据互斥性列出三项概率之和得 4 分'的要求。虽然未显式写出'排除高奖'的文字说明，但通过互斥事件的加法原理隐含了该逻辑，且计算结果正确，故给满分。"
+      },
+      {
+        "case_id": "R07_S01",
+        "question_id": "R07_math_lottery",
+        "point_id": "part2_counts",
+        "type": "false_award",
+        "tags": [
+          "real_scan",
+          "multi_tier",
+          "semantic_trap"
+        ],
+        "expected": 0,
+        "actual": 6,
+        "raw_score": 6,
+        "verifier_flags": [],
+        "reason": "学生分别求得了三等奖概率 3/10^5 和二等奖概率 2/10^6，并正确合计为 280/10^7（即 321/10^7 - 1/10^7），符合细则中'按最长连续匹配恰为 6、5 位分别求得 18/10^7 和 261/10^7，正确合计 280/10^7，或用等价方法正确求出总概率得 6 分'的要求。"
+      }
+    ]
+  }
+}
