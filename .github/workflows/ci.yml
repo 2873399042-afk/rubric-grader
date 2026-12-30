@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-and-validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Keep the Python 3.9 compatibility job on a supported image.
     strategy:
       matrix:
         python-version: ["3.9", "3.11"]
@@ -40,3 +40,41 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Offline 3-strategy ablation smoke test
         run: python eval/run_eval.py --model mock-noisy --repeats 2 --output-dir "$(mktemp -d)"
+
+  windows-offline:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Windows PowerShell 5.1 syntax in the evaluation guide
+        shell: powershell
+        run: |
+          $guide = Get-Content WINDOWS_V05_PROMPT.md -Raw -Encoding UTF8
+          $blocks = [regex]::Matches($guide, '(?s)```powershell\r?\n(.*?)```')
+          if ($blocks.Count -eq 0) { throw "Missing PowerShell examples" }
+          foreach ($block in $blocks) {
+              $tokens = $null
+              $errorsFound = $null
+              [void][System.Management.Automation.Language.Parser]::ParseInput(
+                  $block.Groups[1].Value, [ref]$tokens, [ref]$errorsFound)
+              if ($errorsFound.Count) { throw ($errorsFound | Out-String) }
+          }
+      - name: Run unit tests with Windows file locking
+        run: python -m unittest discover -s tests -v
+      - name: Run paired point-only evaluation and resume offline
+        shell: powershell
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "rubric-smoke-$env:GITHUB_RUN_ATTEMPT"
+          $params = @("--model","mock-noisy","--output-mode","point_only",
+                      "--prompt-profile","adaptive","--output-dir",$out)
+          python eval/run_eval.py @params
+          if ($LASTEXITCODE -ne 0) { throw "Smoke evaluation failed" }
+          python eval/run_eval.py @params --resume
+          if ($LASTEXITCODE -ne 0) { throw "Resume failed" }
+          $report = Get-Content "$out/comparison.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+          $usage = $report.meta.usage_all_repeats
+          if ($usage.model_calls -ne 120 -or $usage.final_failures -ne 0) { throw "Unexpected run counts" }
