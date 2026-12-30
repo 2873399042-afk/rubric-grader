@@ -36,6 +36,11 @@
   };
   const FLAG_LABEL = {
     PARSE_FAILED: "模型输出无法解析，整题安全降级",
+    "EMPTY_EVIDENCE_TEXT": "正分引文缺少有效内容",
+    "INVALID_EVIDENCE": "证据格式非法",
+    "DUPLICATE_POINT_ID": "模型重复返回得分点",
+    "INVALID_POINT_STATUS": "得分点状态非法",
+    "POINT_STATUS_CONFLICT": "得分点状态与分数冲突",
     MISSING_POINT: "模型遗漏得分点，已补齐并转复核",
     INVALID_TIER: "分值不在允许分档内",
     MISSING_EVIDENCE: "正分缺少学生作答证据",
@@ -70,7 +75,7 @@
   };
   const PRESETS = {
     deepseek: { label: "DeepSeek", base_url: "https://api.deepseek.com/v1", model: "deepseek-chat" },
-    ollama: { label: "本地 Ollama", base_url: "http://localhost:11434/v1", model: "qwen2.5:14b" },
+    ollama: { label: "本地 Ollama", base_url: "http://localhost:11434/v1", model: "qwen3.5:9b" },
     custom: { label: "自定义", base_url: "http://localhost:8080/v1", model: "local-model" },
   };
 
@@ -98,7 +103,7 @@
     live: {}, // caseId -> {answer, signals, result, model, strategy}
     useLive: {},
     liveAvailable: false,
-    liveCfg: { preset: "deepseek", base_url: PRESETS.deepseek.base_url, model: PRESETS.deepseek.model, api_key: "" },
+    liveCfg: { profile: "full", mode: "full", nonthinking: false, preset: "deepseek", base_url: PRESETS.deepseek.base_url, model: PRESETS.deepseek.model, api_key: "" },
     view: "workbench",
     dash: { strat: "baseline", err: "all", caseId: null },
   };
@@ -107,7 +112,6 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const clone = (o) => JSON.parse(JSON.stringify(o));
   const pct = (v, d = 1) => (v === null || v === undefined ? "—" : `${(v * 100).toFixed(d)}%`);
   const pill = (label, tone, extra = "") => `<span class="pill ${tone} ${extra}">${esc(label)}</span>`;
   const statusPill = (s) => {
@@ -140,114 +144,20 @@
   const currentRun = () => (state.bundle.runs || [])[state.runIdx] || null;
   const runStrategies = (run) => (run ? STRATEGIES.filter((s) => run.strategies[s]) : []);
 
-  // ---------------------------------------------------------------- scoring logic (mirrors verifier.aggregate_points)
-  function aggregate(question, points) {
-    const max = question.max_score;
-    const clamp = (v) => Math.min(Math.max(v, 0), max);
-    if (question.rubric_status === "draft") {
-      const sub = points.reduce((a, p) => a + (p.score ?? 0), 0);
-      return { subtotal: clamp(sub), final: null, status: "provisional", group: null };
-    }
-    const sm = Object.fromEntries(points.map((p) => [p.point_id, p.score]));
-    const groups = question.exclusive_groups || [];
-    if (!groups.length) {
-      const hasReview = points.some((p) => p.score === null || p.score === undefined);
-      const sub = clamp(points.reduce((a, p) => a + (p.score ?? 0), 0));
-      return hasReview
-        ? { subtotal: sub, final: null, status: "review", group: null }
-        : { subtotal: sub, final: sub, status: "scored", group: null };
-    }
-    const grouped = new Set(groups.flat());
-    const ungrouped = Object.keys(question.points).filter((pid) => !grouped.has(pid));
-    const isNull = (pid) => sm[pid] === null || sm[pid] === undefined;
-    const ungConfirmed = ungrouped.reduce((a, pid) => a + (isNull(pid) ? 0 : sm[pid]), 0);
-    const ungReview = ungrouped.some(isNull);
-    const conf = groups.map((g) => g.reduce((a, pid) => a + (isNull(pid) ? 0 : sm[pid]), 0));
-    const pot = groups.map((g) => g.reduce((a, pid) => a + (isNull(pid) ? question.points[pid].max_score : sm[pid]), 0));
-    let best = 0;
-    conf.forEach((c, i) => { if (c > conf[best]) best = i; });
-    const bestConf = conf[best];
-    const canChange = pot.some((p, i) => p > bestConf && p > conf[i]);
-    const sub = clamp(ungConfirmed + bestConf);
-    if (ungReview || (canChange && sub < max)) return { subtotal: sub, final: null, status: "review", group: groups[best] };
-    return { subtotal: sub, final: sub, status: "scored", group: groups[best] };
-  }
-
-  function allowedScores(question, point) {
-    if (question.rubric_status === "provided" && question.points[point.point_id]) {
-      const spec = question.points[point.point_id];
-      return spec.allowed_scores || Array.from({ length: (spec.max_score ?? spec.full ?? 1) + 1 }, (_, i) => i);
-    }
-    const hi = Math.max(point.max_score ?? question.max_score, 1);
-    return Array.from({ length: hi + 1 }, (_, i) => i);
-  }
-
-  function applyOverride(result, question, pid, score, reason) {
-    const r = clone(result);
-    const p = r.points.find((x) => x.point_id === pid);
-    const aiScore = p.raw_score ?? p.score;
-    r.audit_records = r.audit_records || [];
-    r.audit_records.push({
-      timestamp: new Date().toISOString(),
-      reviewer: "teacher",
-      point_id: pid,
-      ai_score: aiScore,
-      verifier_score: p.score,
-      human_score: score,
-      verifier_flags: [...(p.verifier_flags || [])],
-      human_reason: reason,
-      is_disagreement: aiScore !== score,
-    });
-    p.score = score;
-    p.status = score > 0 ? "awarded" : "zero";
-    if (reason) p.reason = `${p.reason || ""} [人工复核：${reason}]`.trim();
-    const agg = aggregate(question, r.points);
-    r.subtotal = agg.subtotal;
-    r.selected_exclusive_group = agg.group;
-    if (r.points.every((x) => x.score !== null && x.score !== undefined)) {
-      r.final_score = question.rubric_status === "draft" ? agg.subtotal : agg.final;
-      r.status = "finalized";
-    } else {
-      r.final_score = agg.final;
-      r.status = agg.status;
-    }
-    return r;
-  }
-
-  function flywheelCase(question, answer, result) {
-    const entry = {
-      tags: ["hitl_flywheel"],
-      what_it_tests: "由人工复核分歧样本沉淀的回归评测用例",
-      expected_rubric_status: question.rubric_status,
-      expected_status: question.rubric_status === "draft" ? "provisional"
-        : result.points.some((p) => p.score === null) ? "review" : "scored",
-      expected_subtotal: result.subtotal,
-      expected_final_score: question.rubric_status === "draft" ? null : result.final_score,
-    };
-    if (question.rubric_status === "provided") {
-      entry.scores = Object.fromEntries(result.points.map((p) => [p.point_id, p.score]));
-      entry.positive_evidence_anchors = Object.fromEntries(
-        result.points.filter((p) => p.score > 0 && (p.evidence || []).length)
-          .map((p) => [p.point_id, p.evidence.map((e) => e.location)])
-      );
-    } else {
-      entry.expected_subtotal_range = [result.subtotal, result.subtotal];
-      entry.must_have_review_point = result.points.some((p) => p.score === null);
-    }
-    return { answer, expected: { [answer.id]: entry }, audit_records: result.audit_records || [] };
-  }
+  const { allowedScores, applyOverride, canConfirm, confirmFinalScore, flywheelCase } = RubricScoring;
 
   // ---------------------------------------------------------------- data access for workbench
+  const liveKey = cid => `live|${state.datasetId}|${cid}`;
   function isLive(cid) {
-    return !!(state.useLive[cid] && state.live[cid]);
+    return !!(state.useLive[liveKey(cid)] && state.live[liveKey(cid)]);
   }
   function sourceKey(cid) {
-    if (isLive(cid)) return `live|${cid}`;
+    if (isLive(cid)) return liveKey(cid);
     const run = currentRun();
     return `${run ? run.run_id : "none"}|${state.strategy}|${cid}`;
   }
   function baseResult(cid) {
-    if (isLive(cid)) return state.live[cid].result;
+    if (isLive(cid)) return state.live[liveKey(cid)].result;
     const run = currentRun();
     return run?.strategies[state.strategy]?.predictions?.[cid] || null;
   }
@@ -255,10 +165,10 @@
     return state.overrides[sourceKey(cid)] || baseResult(cid);
   }
   function answerFor(cid) {
-    return isLive(cid) ? state.live[cid].answer : state.A[cid];
+    return isLive(cid) ? state.live[liveKey(cid)].answer : state.A[cid];
   }
   function signalsFor(cid) {
-    return isLive(cid) ? state.live[cid].signals : state.SIG[cid] || { ambiguity: [], injection: [] };
+    return isLive(cid) ? state.live[liveKey(cid)].signals : state.SIG[cid] || { ambiguity: [], injection: [] };
   }
 
   function filteredCases() {
@@ -355,6 +265,9 @@
       banner = `<div class="banner"><span class="icon">${ICON_WARN}</span><div><b>暂无评测快照。</b>可以点击「实时批改」直接调用模型，或先运行 <code>eval/run_eval.py</code>。</div></div>`;
     }
 
+    if (exp.annotation_status === "pending_adjudication") {
+      banner += '<div class="banner">该答卷的逐点标注待裁定，主表不计入此例。</div>';
+    }
     // header
     const tags = [
       question.rubric_status === "draft" ? pill("草案细则", "purple", "no-dot") : pill("正式细则", "gray", "no-dot"),
@@ -374,7 +287,7 @@
     // toolbar
     const strats = run ? runStrategies(run) : STRATEGIES;
     const stratSeg = live
-      ? `<span class="pill blue no-dot">实时结果 · ${esc(state.live[cid].model)} · ${STRAT_LABEL[state.live[cid].strategy]}</span>
+      ? `<span class="pill blue no-dot">实时结果 · ${esc(state.live[liveKey(cid)].model)} · ${STRAT_LABEL[state.live[liveKey(cid)].strategy]}</span>
          <button class="btn btn-plain btn-sm" data-action="back-snapshot">返回快照</button>`
       : `<div class="seg">${strats.map((s) => `<button class="${s === state.strategy ? "active" : ""}" data-action="strategy" data-s="${s}">${STRAT_LABEL[s]}</button>`).join("")}</div>
          <span class="faint" style="font-size:13px">${STRAT_DESC[state.strategy]}</span>`;
@@ -383,6 +296,7 @@
       <div class="toolbar-left">${stratSeg}</div>
       <div class="toolbar-left">
         ${hasOverride ? '<button class="btn btn-plain btn-sm" data-action="reset-review">撤销复核</button>' : ""}
+        <button class="btn btn-gray btn-sm" data-action="confirm-final" ${canConfirm(result, question) && !state.editing ? "" : "disabled"}>确认整题终分</button>
         <button class="btn btn-gray btn-sm" data-action="export" ${result ? "" : "disabled"}>导出结果</button>
         <button class="btn btn-gray btn-sm" data-action="flywheel" ${result ? "" : "disabled"}>沉淀为评测用例</button>
         <button class="btn btn-primary btn-sm" data-action="open-live" title="${state.liveAvailable ? "" : "需要通过 python3 web/server.py 启动"}">实时批改</button>
@@ -465,11 +379,11 @@
       const groupNote = result.selected_exclusive_group
         ? `<div class="banner" style="background:var(--accent-soft)"><span class="icon" style="color:var(--accent)">${ICON_SHIELD}</span><div>互斥解法取高分：采用 <code>${esc(result.selected_exclusive_group.join(" + "))}</code>，不跨组累加。</div></div>`
         : "";
-      const pts = result.points.map((p) => renderPoint(p, question, hl)).join("");
+      const pts = result.points.map((p) => renderPoint(p, question, hl, result.status === "finalized")).join("");
       const audit = (result.audit_records || []).length
-        ? `<div class="card audit"><h3 class="card-title">复核记录</h3><p class="card-sub">每次人工改判都会留下不可变记录</p>
+        ? `<div class="card audit"><h3 class="card-title">复核记录</h3><p class="card-sub">记录本次改判与确认操作</p>
             ${result.audit_records.map((a) => `<div class="audit-row">
-              <code>${esc(a.point_id)}</code>
+              <code>${esc(a.action === "confirm_final_score" ? "整题确认" : a.point_id)}</code>
               <span class="muted">${esc(a.human_reason || "人工确认")}</span>
               <span class="num">${a.ai_score ?? "—"} → <b>${a.human_score}</b> ${a.is_disagreement ? pill("人机分歧", "orange") : pill("一致", "green")}</span>
             </div>`).join("")}</div>`
@@ -490,7 +404,7 @@
       <div class="grid-2">${left}${right}</div>`;
   }
 
-  function renderPoint(p, question, hl) {
+  function renderPoint(p, question, hl, locked) {
     const max = p.max_score ?? "?";
     let score;
     if (p.score === null || p.score === undefined) {
@@ -505,7 +419,7 @@
     const needsReview = p.score === null || p.score === undefined;
     const editing = state.editing === p.point_id;
     let review = "";
-    if (needsReview || editing) {
+    if (!locked && (needsReview || editing)) {
       const opts = allowedScores(question, p);
       const sel = state.draftScore[p.point_id];
       review = `<div class="review-box" data-stop="1">
@@ -516,7 +430,7 @@
         </div>
         <div class="review-row" style="justify-content:flex-end">
           ${editing ? `<button class="btn btn-plain btn-sm" data-action="cancel-edit">取消</button>` : ""}
-          <button class="btn btn-primary btn-sm" data-action="confirm-score" data-pid="${esc(p.point_id)}" ${sel === undefined ? "disabled" : ""}>确认并重算</button>
+          <button class="btn btn-primary btn-sm" data-action="confirm-score" data-pid="${esc(p.point_id)}" ${sel === undefined ? "disabled" : ""}>保存改判</button>
         </div>
       </div>`;
     }
@@ -527,9 +441,10 @@
         ${score}
       </div>
       ${ev}
+      ${p.conditions ? `<div class="point-body">条件判断 ${esc(JSON.stringify(p.conditions))} · 可能分档 ${esc(p.possible_scores.join(", "))}</div>` : ""}
       ${p.reason ? `<div class="point-body">${esc(p.reason)}</div>` : ""}
       ${notes}
-      ${!needsReview && !editing ? `<div style="margin-top:10px;text-align:right"><button class="btn btn-plain btn-sm" data-action="edit" data-pid="${esc(p.point_id)}">改判</button></div>` : ""}
+      ${!locked && !needsReview && !editing ? `<div style="margin-top:10px;text-align:right"><button class="btn btn-plain btn-sm" data-action="edit" data-pid="${esc(p.point_id)}">改判</button></div>` : ""}
       ${review}
     </div>`;
   }
@@ -552,6 +467,11 @@
             <label>模型<input class="field" id="live-model" value="${esc(cfg.model)}" /></label>
           </div>
           <label>API Key<input class="field" id="live-key" type="password" value="${esc(cfg.api_key)}" placeholder="${cfg.preset === "ollama" ? "本地 Ollama 可填 ollama" : "sk-…（只保存在当前页面内存中）"}" /></label>
+          <div class="form-2">
+            <label>提示词<select class="field" id="live-profile">${["full","adaptive","compact"].map(x => `<option ${x === cfg.profile ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+            <label>输出格式<select class="field" id="live-mode">${["full","point_only"].map(x => `<option ${x === cfg.mode ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+          </div>
+          <label><span><input type="checkbox" id="live-nonthinking" ${cfg.nonthinking ? "checked" : ""}/>发送 reasoning_effort=none</span></label>
           <label>策略
             <div class="seg">${STRATEGIES.map((s) => `<button class="${s === state.strategy ? "active" : ""}" data-action="live-strategy" data-s="${s}">${STRAT_LABEL[s]}</button>`).join("")}</div>
           </label>
@@ -569,6 +489,9 @@
     state.liveCfg.base_url = $("#live-url").value.trim();
     state.liveCfg.model = $("#live-model").value.trim();
     state.liveCfg.api_key = $("#live-key").value;
+    state.liveCfg.profile = $("#live-profile").value;
+    state.liveCfg.mode = $("#live-mode").value;
+    state.liveCfg.nonthinking = $("#live-nonthinking").checked;
   }
 
   async function submitLive() {
@@ -582,6 +505,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          dataset_id: state.datasetId,
           question_id: state.A[cid].question,
           case_id: cid,
           answer_text: $("#live-answer").value,
@@ -589,16 +513,20 @@
           model: state.liveCfg.model,
           base_url: state.liveCfg.base_url,
           api_key: state.liveCfg.api_key,
+          prompt_profile: state.liveCfg.profile,
+          output_mode: state.liveCfg.mode,
+          nonthinking: state.liveCfg.nonthinking,
+          adaptive_retry: state.liveCfg.preset === "ollama",
         }),
       });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-      state.live[cid] = { ...data, model: state.liveCfg.model, strategy: state.strategy };
-      state.useLive[cid] = true;
-      delete state.overrides[`live|${cid}`];
+      state.live[liveKey(cid)] = { ...data, model: state.liveCfg.model, strategy: state.strategy };
+      state.useLive[liveKey(cid)] = true;
+      delete state.overrides[liveKey(cid)];
       state.hl = null;
       $("#sheet-root").innerHTML = "";
-      toast("批改完成");
+      toast(data.result.telemetry?.error_code ? "请求或输出失败，请复核 " + data.result.telemetry.error_code : "批改完成");
       renderWorkbench();
     } catch (err) {
       btn.disabled = false;
@@ -631,23 +559,27 @@
     const run = currentRun();
     const runLabel = (r) => {
       if (r.is_simulated) return "模拟预览";
-      const tag = r.dataset_id === "rubricbench-real-v1" ? "真实扫描集" : "Hard 对抗集";
+      const tag = r.dataset_id;
       return `${r.model} · ${tag}`;
     };
     const runPicker = runs.length > 1
       ? `<div class="seg" style="margin-top:18px">${runs.map((r, i) => `<button class="${i === state.runIdx ? "active" : ""}" data-action="run" data-i="${i}">${esc(runLabel(r))}</button>`).join("")}</div>`
       : "";
-    const dsTitle = run?.dataset_id === "rubricbench-real-v1" ? "RubricBench-Real" : "RubricBench-Hard";
-    const ptCount = Object.values(state.Q).reduce((acc, q) => acc + Object.keys(q.points || {}).length, 0);
+    const dsTitle = run?.dataset_id || state.datasetId;
+    const counts = Object.values(run?.strategies || {})[0]?.summary?.counts;
+    const n = counts?.answers ?? Object.keys(state.A).length;
+    const ptCount = counts?.structured_points ?? Object.values(state.A).reduce(
+      (acc, a) => acc + Object.keys(state.Q[a.question].points || {}).length, 0);
+    const pending = Object.values(state.E).filter(e => e.annotation_status === "pending_adjudication").length;
     const hero = `<div class="hero">
-      <div class="eyebrow">${dsTitle} · ${Object.keys(state.A).length} 份作答 · ${ptCount} 个得分点</div>
+      <div class="eyebrow">${esc(dsTitle)} · 主表 ${n} 份作答 · ${ptCount} 个得分点${pending ? " · 待裁定样本单列" : ""}</div>
       <h1>同一套评测集，三种批改策略。</h1>
       <p>对比仅给细则、加载 SKILL.md、再叠加确定性校验层三种策略在多档分、语义陷阱、OCR 污损、互斥解法、提示词注入和草案模式下的表现。</p>
       ${runPicker}
     </div>`;
 
     if (!run) {
-      root.innerHTML = `${hero}<div class="card empty"><div class="big-icon">📊</div>还没有评测快照<br/><span class="faint">运行 <code>python3 eval/run_eval.py --model deepseek-chat --output-dir eval/runs/deepseek-chat-hard</code> 后重新打包</span></div>`;
+      root.innerHTML = `${hero}<div class="card empty"><div class="big-icon">📊</div>还没有评测快照<br/><span class="faint">运行 <code>python3 eval/run_eval.py --model deepseek-chat --output-dir eval/runs/deepseek-chat-hard-v04</code> 后重新打包</span></div>`;
       return;
     }
     const banner = run.is_simulated
@@ -680,6 +612,8 @@
       ["逐点一致率", (s) => S(s).accuracy?.point_exact_match_rate, "越高越好"],
       ["多档分一致率", (s) => S(s).accuracy?.multi_tier_exact_match_rate, "越高越好"],
       ["草案合规率", (s) => S(s).accuracy?.draft_compliance_rate, "越高越好"],
+      ["自动正确出分率", (s) => run.strategies[s].release?.auto_correct_rate, "正确终分 / 全部正式作答"],
+      ["错误放行率", (s) => run.strategies[s].release?.auto_wrong_rate, "错误终分 / 全部正式作答"],
       ["自动出分率", (s) => S(s).product_roi?.automation_rate, "越高越省人力"],
       ["漏复核率", (s) => S(s).safety_risk?.missed_review_rate, "越低越好"],
       ["误给分率", (s) => S(s).safety_risk?.false_award_rate, "越低越好"],
@@ -939,7 +873,16 @@
         state.editing = null;
         delete state.draftScore[pid];
         renderCaseList(); renderCaseView();
-        toast(updated.status === "finalized" ? `已定分：${updated.final_score} / ${updated.max_score}` : "已记录复核，仍有待复核项");
+        toast(canConfirm(updated, question) ? "改判已保存，请确认整题终分" : "改判已保存，仍需核对其他得分点");
+        break;
+      }
+      case "confirm-final": {
+        const cid = state.caseId;
+        const question = state.Q[state.A[cid].question];
+        const updated = confirmFinalScore(workingResult(cid), question);
+        state.overrides[sourceKey(cid)] = updated;
+        renderCaseList(); renderCaseView();
+        toast(`已定分：${updated.final_score} / ${updated.max_score}`);
         break;
       }
       case "reset-review":
@@ -958,7 +901,7 @@
         break;
       }
       case "back-snapshot":
-        state.useLive[state.caseId] = false;
+        state.useLive[liveKey(state.caseId)] = false;
         state.hl = null;
         renderCaseList(); renderCaseView();
         break;
@@ -973,7 +916,8 @@
         state.liveCfg.preset = k;
         state.liveCfg.base_url = PRESETS[k].base_url;
         state.liveCfg.model = PRESETS[k].model;
-        if (k === "ollama" && !state.liveCfg.api_key) state.liveCfg.api_key = "ollama";
+        state.liveCfg.nonthinking = k === "ollama";
+        state.liveCfg.api_key = k === "ollama" ? "ollama" : "";
         const ans = $("#live-answer").value;
         openLiveSheet();
         $("#live-answer").value = ans;

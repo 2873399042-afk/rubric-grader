@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
+import socket
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Callable
 
 # Approximate USD per 1M tokens (input, output) for ROI benchmarking. Local models = 0.
@@ -30,6 +32,13 @@ def estimate_cost_usd(model: str, prompt_tokens: int, completion_tokens: int) ->
     return 0.0
 
 
+def _unique_keys(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return obj
+
+
 def extract_json_object(raw_text: str) -> tuple[dict[str, Any] | None, str]:
     """Extract and lightly repair a JSON object from model output.
 
@@ -45,10 +54,11 @@ def extract_json_object(raw_text: str) -> tuple[dict[str, Any] | None, str]:
 
     # Fast path: clean JSON directly.
     try:
-        obj = json.loads(cleaned)
+        obj = json.loads(cleaned, object_pairs_hook=_unique_keys)
         if isinstance(obj, dict):
             return obj, "ok"
-    except json.JSONDecodeError:
+        return None, "failed"
+    except (ValueError, RecursionError):
         pass
 
     repaired = False
@@ -67,19 +77,20 @@ def extract_json_object(raw_text: str) -> tuple[dict[str, Any] | None, str]:
             repaired = True
 
     try:
-        obj = json.loads(candidate)
+        obj = json.loads(candidate, object_pairs_hook=_unique_keys)
         if isinstance(obj, dict):
             return obj, ("repaired" if repaired else "ok")
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
         pass
 
     # Lightweight structural repair: remove trailing commas before '}' or ']'.
-    fixed = re.sub(r",\s*([}\]])", r"\1", candidate)
+    fixed = re.sub(r'"(?:[^"\\]|\\.)*"|,\s*(?=[}\]])',
+                   lambda m: m.group() if m.group().startswith('"') else "", candidate)
     try:
-        obj = json.loads(fixed)
+        obj = json.loads(fixed, object_pairs_hook=_unique_keys)
         if isinstance(obj, dict):
             return obj, "repaired"
-    except json.JSONDecodeError:
+    except (ValueError, RecursionError):
         return None, "failed"
 
     return None, "failed"
@@ -94,6 +105,14 @@ class LLMCallResponse:
     total_tokens: int = 0
     latency_ms: float = 0.0
     estimated_cost_usd: float = 0.0
+    finish_reason: str | None = None
+    attempts: list[dict[str, Any]] = field(default_factory=list)
+
+
+class RequestFailure(RuntimeError):
+    def __init__(self, attempts):
+        self.attempts = attempts
+        super().__init__(attempts[-1]["error_code"])
 
 
 class OpenAICompatibleClient:
@@ -111,6 +130,8 @@ class OpenAICompatibleClient:
         seed: int | None = 42,
         json_mode: bool = True,
         max_retries: int = 2,
+        reasoning_effort: str | None = None,
+        retry_policy: str = "standard",
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
@@ -120,7 +141,11 @@ class OpenAICompatibleClient:
         self.timeout_seconds = timeout_seconds
         self.seed = seed
         self.json_mode = json_mode
+        if max_retries < 0 or retry_policy not in ("standard", "adaptive"):
+            raise ValueError("Invalid retry configuration")
         self.max_retries = max_retries
+        self.reasoning_effort = reasoning_effort
+        self.retry_policy = retry_policy
 
     def chat(self, messages: list[dict[str, str]]) -> LLMCallResponse:
         endpoint = f"{self.base_url}/chat/completions"
@@ -131,6 +156,8 @@ class OpenAICompatibleClient:
             "messages": messages,
             "max_tokens": self.max_tokens,
         }
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
         if not is_reasoner:
             payload["temperature"] = self.temperature
             if self.seed is not None:
@@ -142,48 +169,58 @@ class OpenAICompatibleClient:
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
-        last_error: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        attempts = []
+        for index in range(self.max_retries + 1):
+            record = {"parameters": {k: v for k, v in payload.items() if k != "messages"}}
+            attempts.append(record)
             t0 = time.perf_counter()
-            req = urllib.request.Request(
-                endpoint,
-                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-                headers=headers,
-                method="POST",
-            )
+            retry = True
             try:
+                req = urllib.request.Request(endpoint, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                                             headers=headers, method="POST")
                 with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
-                latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-                choice = body["choices"][0]["message"]
-                content = choice.get("content") or ""
+                choice = body["choices"][0]
+                content = choice["message"].get("content") or ""
+                if not isinstance(content, str):
+                    raise ValueError("Invalid content")
                 usage = body.get("usage") or {}
-                p_tok = int(usage.get("prompt_tokens", 0))
-                c_tok = int(usage.get("completion_tokens", 0))
-                t_tok = int(usage.get("total_tokens", p_tok + c_tok))
+                p_tok, c_tok = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
                 return LLMCallResponse(
-                    content=content,
-                    model=str(body.get("model", self.model)),
-                    prompt_tokens=p_tok,
-                    completion_tokens=c_tok,
-                    total_tokens=t_tok,
-                    latency_ms=latency_ms,
+                    content=content, model=str(body.get("model") or self.model),
+                    prompt_tokens=p_tok, completion_tokens=c_tok,
+                    total_tokens=int(usage.get("total_tokens") or p_tok + c_tok),
                     estimated_cost_usd=estimate_cost_usd(self.model, p_tok, c_tok),
+                    latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                    finish_reason=choice.get("finish_reason"), attempts=attempts,
                 )
             except urllib.error.HTTPError as exc:
-                err_body = exc.read().decode("utf-8", errors="replace")
-                # Fallback gracefully if a local server rejects response_format=json_object.
-                if exc.code == 400 and "response_format" in payload:
-                    payload.pop("response_format", None)
-                    continue
-                last_error = RuntimeError(f"HTTP {exc.code} from {endpoint}: {err_body[:400]}")
-            except Exception as exc:  # noqa: BLE001
-                last_error = exc
-
-            if attempt < self.max_retries:
-                time.sleep(1.5 * (attempt + 1))
-
-        raise RuntimeError(f"LLM request failed after retries: {last_error}")
+                code = f"HTTP_{exc.code}"
+                retry = exc.code in (408, 429) or exc.code >= 500
+                try:
+                    detail = exc.read(8192).decode("utf-8", errors="replace").lower()
+                except (OSError, http.client.HTTPException):
+                    detail = ""
+                if exc.code == 400 and "response_format" in payload and "response_format" in detail:
+                    payload.pop("response_format")
+                    retry = True
+                if exc.code == 500 and "repeat limit" in detail:
+                    code = "REPEAT_LIMIT"
+                    if self.retry_policy == "adaptive":
+                        for name in ("frequency_penalty", "presence_penalty"):
+                            payload[name] = min(2.0, payload.get(name, 0.0) + 0.25)
+            except (OSError, http.client.HTTPException) as exc:
+                cause = getattr(exc, "reason", exc)
+                code = "HTTP_TIMEOUT" if isinstance(cause, (TimeoutError, socket.timeout)) else "NETWORK_ERROR"
+            except (KeyError, ValueError, IndexError, TypeError, AttributeError, OverflowError, RecursionError):
+                code = "INVALID_API_RESPONSE"
+            finally:
+                record["latency_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+            record["error_code"] = code
+            if not retry or index == self.max_retries:
+                break
+            time.sleep(min(6, 1.5 * (index + 1)))
+        raise RequestFailure(attempts)
 
 
 class CallableLLMClient:

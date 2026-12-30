@@ -104,8 +104,13 @@ def fence_student_answer(lines: list[AnswerLine]) -> str:
     )
 
 
-def normalize_text_for_grounding(text: str) -> str:
-    """Normalize text for deterministic quote grounding comparison (handles math/punctuation variants)."""
+def normalize_quote_text(text: str) -> str:
+    """Allow layout whitespace differences only. Preserve digits, case and operators."""
+    return " ".join(text.split())
+
+
+def normalize_text_for_similarity(text: str) -> str:
+    """Lossy normalization for diagnostics only. Never authorize a quote with this."""
     s = text.lower()
     replacements = {
         "≥": ">=",

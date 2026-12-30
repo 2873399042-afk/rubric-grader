@@ -21,6 +21,8 @@ from rubric_grader.normalizer import detect_ambiguity_lines, detect_injection_li
 from rubric_grader.schemas import StudentAnswer  # noqa: E402
 
 DATASETS: dict[str, Path] = {
+    "rubricbench-real-v1.1": ROOT / "eval" / "datasets" / "real_scans_v1_1",
+    "rubricbench-tiers-v1": ROOT / "eval" / "datasets" / "tier_boundaries",
     "rubricbench-hard-v1": ROOT / "eval" / "datasets" / "hard_adversarial",
     "rubricbench-real-v1": ROOT / "eval" / "datasets" / "real_scans",
 }
@@ -69,6 +71,7 @@ def load_run(run_dir: Path, force_simulated: bool) -> dict[str, Any] | None:
         preds = json.loads(pred_file.read_text(encoding="utf-8")).get("predictions", {})
         strategies[strat] = {
             "summary": rep.get("summary", {}),
+            "release": rep.get("release_metrics", {}),
             "mismatches": rep.get("mismatches", []),
             "predictions": preds,
         }

@@ -1,0 +1,212 @@
+{
+  "dataset_id": "rubricbench-tiers-v1",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "T01",
+      "subject": "数学",
+      "prompt": "写出 24 的所有正素因数。",
+      "rubric_status": "provided",
+      "max_score": 2,
+      "points": {
+        "target": {
+          "max_score": 2,
+          "allowed_scores": [
+            0,
+            1,
+            2
+          ],
+          "rule": "完整且无多余项得2分；两个正确因数均有但多写一个合数得1分；缺少任何正确因数计0分。"
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "subject": "地理",
+      "prompt": "说明北半球冬至时北京与广州的白昼长短并解释。",
+      "rubric_status": "provided",
+      "max_score": 2,
+      "points": {
+        "target": {
+          "max_score": 2,
+          "allowed_scores": [
+            0,
+            1,
+            2
+          ],
+          "rule": "北京昼短于广州且指出北半球此时纬度越高昼越短得2分；仅比较正确得1分；比较颠倒或缺失计0分。"
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "subject": "数学",
+      "prompt": "举出两个不同的勾股数三元组。",
+      "rubric_status": "provided",
+      "max_score": 2,
+      "points": {
+        "target": {
+          "max_score": 2,
+          "allowed_scores": [
+            0,
+            1,
+            2
+          ],
+          "rule": "每个合法的正整数勾股数组得1分（如 3、4、5），至多2分；仅改变次序不重复计分。"
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "subject": "物理",
+      "prompt": "小车在直轨上匀速行驶 12 秒通过 84 米。只评平均速度计算。",
+      "rubric_status": "provided",
+      "max_score": 2,
+      "points": {
+        "target": {
+          "max_score": 2,
+          "allowed_scores": [
+            0,
+            1,
+            2
+          ],
+          "rule": "只评末行。正确公式或代入式与正确结果含单位均有得2分，只有其中一项得1分，两者均无得0分。"
+        }
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "T01_1",
+      "question": "T01",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "只有 3。"
+        }
+      ]
+    },
+    {
+      "id": "T01_2",
+      "question": "T01",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "2、3、6。"
+        }
+      ]
+    },
+    {
+      "id": "T01_3",
+      "question": "T01",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "3 和 2。"
+        }
+      ]
+    },
+    {
+      "id": "T02_1",
+      "question": "T02",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "纬度越高昼越短，北京白昼比广州长。"
+        }
+      ]
+    },
+    {
+      "id": "T02_2",
+      "question": "T02",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "北京白天更短。"
+        }
+      ]
+    },
+    {
+      "id": "T02_3",
+      "question": "T02",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "北京比广州昼短，因为此时北半球越往北白昼越短。"
+        }
+      ]
+    },
+    {
+      "id": "T03_1",
+      "question": "T03",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "我举 5、12、13。"
+        }
+      ]
+    },
+    {
+      "id": "T03_2",
+      "question": "T03",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "8、15、17 和 7、24、25。"
+        }
+      ]
+    },
+    {
+      "id": "T03_3",
+      "question": "T03",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "1、2、3 和 3、5、6。"
+        }
+      ]
+    },
+    {
+      "id": "T04_1",
+      "question": "T04",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "草稿：路程 [水渍晕染]。"
+        },
+        {
+          "id": "L2",
+          "text": "平均速度 v=s/t=7 m/s。"
+        }
+      ]
+    },
+    {
+      "id": "T04_2",
+      "question": "T04",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "先记作 48 米。"
+        },
+        {
+          "id": "L2",
+          "text": "平均速度 v=s/t=4 m/s。"
+        }
+      ]
+    },
+    {
+      "id": "T04_3",
+      "question": "T04",
+      "lines": [
+        {
+          "id": "L1",
+          "text": "路程 84 米。"
+        },
+        {
+          "id": "L2",
+          "text": "平均速度是 12 秒。"
+        }
+      ]
+    }
+  ]
+}

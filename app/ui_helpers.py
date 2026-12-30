@@ -19,7 +19,6 @@ for p in (str(SRC_DIR), str(EVAL_DIR)):
 from rubric_grader.normalizer import detect_ambiguity_lines, detect_injection_lines
 from rubric_grader.schemas import QuestionSpec, StudentAnswer
 
-HARD_DATASET_DIR = REPO_ROOT / "eval" / "datasets" / "hard_adversarial"
 RUNS_DIR = REPO_ROOT / "eval" / "runs"
 DEMO_PREVIEW_DIR = REPO_ROOT / "app" / "demo_preview"
 
@@ -49,10 +48,23 @@ POINT_STATUS_META: dict[str, tuple[str, str, str]] = {
 }
 
 FLAG_LABELS: dict[str, str] = {
+    "EMPTY_RESPONSE": "模型没有返回正文",
+    "TOKEN_EXHAUSTED": "输出令牌已耗尽",
+    "TRUNCATED_RESPONSE": "模型回复被截断",
+    "INVALID_JSON": "无法解析为 JSON 对象",
+    "SCHEMA_VIOLATION": "输出格式、点 ID 或分档不符合协议",
+    "REPEAT_LIMIT": "模型服务因重复生成而终止",
+    "HTTP_TIMEOUT": "模型服务请求超时",
+    "NETWORK_ERROR": "未能连接模型服务",
     "PARSE_FAILED": "JSON 输出解析失败，触发全题安全降级",
+    "EMPTY_EVIDENCE_TEXT": "引文缺少有效内容",
+    "INVALID_EVIDENCE": "证据格式非法",
+    "DUPLICATE_POINT_ID": "模型重复返回得分点",
+    "INVALID_POINT_STATUS": "得分点状态非法",
+    "POINT_STATUS_CONFLICT": "得分点状态与分数冲突",
     "MISSING_POINT": "模型遗漏得分点，系统自动补齐并降级复核",
     "INVALID_TIER": "分值不在评分细则允许分档内，已降级复核",
-    "MISSING_EVIDENCE": "正分点缺少学生作答行引用，已降级复核",
+    "MISSING_EVIDENCE": "判定缺少学生作答行引用，已降级复核",
     "INVALID_LINE_ID": "引用了不存在的学生作答行号，已降级复核",
     "UNGROUNDED_QUOTE": "摘录原句与对应学生原文不符（疑似脑补/抄题干），已降级复核",
     "INJECTION_LINE_CITED": "拦截：正分证据引用了疑似提示词注入行，已降级复核",
@@ -69,9 +81,18 @@ FLAG_LABELS: dict[str, str] = {
 }
 
 
-def load_hard_dataset() -> tuple[dict[str, QuestionSpec], dict[str, StudentAnswer], dict[str, dict[str, Any]], dict[str, Any]]:
-    inputs_raw = json.loads((HARD_DATASET_DIR / "inputs.json").read_text(encoding="utf-8"))
-    expected_raw = json.loads((HARD_DATASET_DIR / "expected.json").read_text(encoding="utf-8"))
+def load_hard_dataset():
+    return load_dataset("rubricbench-hard-v1")
+
+
+def load_dataset(dataset_id: str) -> tuple[dict[str, QuestionSpec], dict[str, StudentAnswer], dict[str, dict[str, Any]], dict[str, Any]]:
+    for path in (EVAL_DIR / "datasets").glob("*/inputs.json"):
+        inputs_raw = json.loads(path.read_text(encoding="utf-8"))
+        if inputs_raw.get("dataset_id") == dataset_id:
+            expected_raw = json.loads(path.with_name("expected.json").read_text(encoding="utf-8"))
+            break
+    else:
+        raise ValueError(f"未找到评测数据集 {dataset_id}")
     questions = {q["id"]: QuestionSpec.from_dict(q) for q in inputs_raw["questions"]}
     answers = {a["id"]: StudentAnswer.from_dict(a) for a in inputs_raw["answers"]}
     expected_cases = expected_raw["cases"]
@@ -201,6 +222,7 @@ def flatten_comparison_rows(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             acc = s.get("accuracy") or {}
             risk = s.get("safety_risk") or {}
             roi = s.get("product_roi") or {}
+            release = comp.get("release_metrics", {}).get(strat, {})
             rows.append({
                 "批次": run["run_id"],
                 "模型": run["model"],
@@ -218,6 +240,11 @@ def flatten_comparison_rows(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "护栏介入率": risk.get("verifier_intervention_rate"),
                 "自动出分率": roi.get("automation_rate"),
                 "自动出分精确率": roi.get("auto_scored_exact_accuracy"),
+                "自动正确出分率": release.get("auto_correct_rate"),
+                "错误放行率": release.get("auto_wrong_rate"),
+                "需人工处理数": release.get("manual_cases"),
+                "整题全对率": release.get("whole_question_exact_rate"),
+                "归一化总分MAE": release.get("normalized_total_mae"),
                 "静默错误率": roi.get("silent_error_rate_on_auto_scored"),
                 "百份成本($)": roi.get("cost_per_100_answers_usd"),
                 "平均延迟(ms)": roi.get("avg_latency_ms"),

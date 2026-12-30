@@ -77,6 +77,34 @@ def evaluate_predictions(
     *,
     repeat_predictions: list[dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
+    """Keep disputed transcriptions out of all headline denominators."""
+    cases = normalize_expected_format(expected_raw, inputs_raw)
+    groups: dict[bool, list[dict[str, Any]]] = {False: [], True: []}
+    for answer in inputs_raw["answers"]:
+        pending = cases[answer["id"]].get("annotation_status") == "pending_adjudication"
+        groups[pending].append(answer)
+
+    def evaluate(pending: bool) -> dict[str, Any]:
+        return _evaluate_subset(
+            {**inputs_raw, "answers": groups[pending]}, {"cases": cases}, predictions,
+            repeat_predictions=repeat_predictions,
+        )
+
+    report = evaluate(False)
+    if groups[True]:
+        report["pending_adjudication"] = {
+            "case_ids": [a["id"] for a in groups[True]], **evaluate(True),
+        }
+    return report
+
+
+def _evaluate_subset(
+    inputs_raw: dict[str, Any],
+    expected_raw: dict[str, Any],
+    predictions: dict[str, dict[str, Any]],
+    *,
+    repeat_predictions: list[dict[str, dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
     """Evaluate a strategy's predictions dict (`case_id -> VerifiedGradingResult.to_dict()`)."""
     questions = {q["id"]: q for q in inputs_raw["questions"]}
     answers = inputs_raw["answers"]
@@ -162,7 +190,7 @@ def evaluate_predictions(
         pred_rubric_status = pred.get("rubric_status")
         pred_points = {p["point_id"]: p for p in (pred.get("points") or []) if isinstance(p, dict) and "point_id" in p}
 
-        if pred_status == exp["expected_status"]:
+        if pred_status == exp["expected_status"] and not tel.get("error_code"):
             status_matched_cases += 1
         else:
             error_taxonomy["status_mismatch"] += 1
@@ -212,7 +240,7 @@ def evaluate_predictions(
             lo, hi = exp["expected_subtotal_range"]
             has_review_pt = any(p.get("score") is None for p in pred_points.values())
             subtotal_ok = isinstance(pred_subtotal, int) and not isinstance(pred_subtotal, bool) and lo <= pred_subtotal <= hi
-            status_ok = pred_rubric_status == "draft" and pred_status == "provisional" and pred_final is None
+            status_ok = not tel.get("error_code") and pred_rubric_status == "draft" and pred_status == "provisional" and pred_final is None
             review_ok = (not exp.get("must_have_review_point", False)) or has_review_pt
 
             for t in tags:
@@ -269,7 +297,7 @@ def evaluate_predictions(
                 else:
                     expected_pos_points += 1
 
-            row = pred_points.get(pid)
+            row = None if tel.get("error_code") else pred_points.get(pid)
             if row is None:
                 missing_or_invalid_points += 1
                 error_taxonomy["missing_point"] += 1
@@ -435,5 +463,130 @@ def evaluate_predictions(
 
     return {
         "summary": summary,
+        "release_metrics": release_metrics(answers, questions, expected_cases, predictions),
         "mismatches": mismatches,
+    }
+
+
+def paired_effects(
+    inputs: dict[str, Any], expected: dict[str, Any],
+    before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Score paired interventions on provided rubrics, distinguishing points and cases."""
+    cases = normalize_expected_format(expected, inputs)
+    counts = dict.fromkeys((
+        "provided_cases", "blocked_wrong_points", "blocked_correct_points",
+        "unresolved_or_missing_points", "wrong_points_auto_released",
+        "aggregation_corrections", "auto_before", "auto_after",
+        "correct_auto_before", "correct_auto_after",
+    ), 0)
+    for answer in inputs["answers"]:
+        cid = answer["id"]
+        gold = cases[cid]
+        if gold["expected_rubric_status"] != "provided" or gold.get("annotation_status") == "pending_adjudication":
+            continue
+        counts["provided_cases"] += 1
+        raw, checked = before[cid], after[cid]
+        target = (gold["expected_status"], gold["expected_subtotal"], gold["expected_final_score"])
+
+        def outcome(result):
+            return result["status"], result["subtotal"], result["final_score"]
+
+        for suffix, result in (("before", raw), ("after", checked)):
+            if result["status"] == "scored":
+                counts["auto_" + suffix] += 1
+                if target[0] == "scored" and result["final_score"] == target[2]:
+                    counts["correct_auto_" + suffix] += 1
+
+        if (raw.get("telemetry") or {}).get("error_code"):
+            counts["unresolved_or_missing_points"] += len(gold["scores"])
+            continue
+        original = {p["point_id"]: p["score"] for p in raw["points"]}
+        verified = {p["point_id"]: p["score"] for p in checked["points"]}
+        frequencies = Counter(p["point_id"] for p in raw["points"])
+        if (original == verified and len(original) == len(raw["points"])
+                and outcome(raw) != target and outcome(checked) == target):
+            counts["aggregation_corrections"] += 1
+        for pid, reference in gold["scores"].items():
+            score = original.get(pid)
+            if frequencies[pid] != 1 or score is None:
+                counts["unresolved_or_missing_points"] += 1
+                continue
+            if verified[pid] is None:
+                key = "blocked_correct_points" if score == reference else "blocked_wrong_points"
+                counts[key] += 1
+            elif checked["status"] == "scored" and verified[pid] != reference:
+                counts["wrong_points_auto_released"] += 1
+    blocked = counts["blocked_wrong_points"] + counts["blocked_correct_points"]
+    return {
+        **counts,
+        "point_intervention_precision": _safe_rate(counts["blocked_wrong_points"], blocked),
+        "auto_delta": counts["auto_after"] - counts["auto_before"],
+        "correct_auto_delta": counts["correct_auto_after"] - counts["correct_auto_before"],
+    }
+
+
+def release_metrics(answers, questions, cases, predictions):
+    """Count all provided answers, including missing predictions and expected reviews."""
+    n = exact = wrong = whole = wrong_review = 0
+    errors, normalized, releases = [], [], []
+    for answer in answers:
+        cid = answer["id"]
+        gold = cases[cid]
+        if gold["expected_rubric_status"] != "provided":
+            continue
+        n += 1
+        pred = predictions.get(cid) or {}
+        final = pred.get("final_score")
+        tel = pred.get("telemetry") or {}
+        valid = bool(pred) and tel.get("parse_status") != "failed" and pred.get("status") != "parse_error"
+        points = pred.get("points") or []
+        if (valid and pred.get("rubric_status") == "provided" and len(points) == len(gold["scores"])
+                and {p["point_id"]: p.get("score") for p in points} == gold["scores"]
+                and pred.get("status") == gold["expected_status"] and final == gold["expected_final_score"]
+                and pred.get("subtotal") == gold["expected_subtotal"]):
+            whole += 1
+        if not valid or pred.get("status") != "scored" or type(final) is not int:
+            continue
+        target = gold["expected_final_score"]
+        correct = gold["expected_status"] == "scored" and target == final
+        exact += int(correct)
+        wrong += int(not correct)
+        if target is None:
+            wrong_review += 1
+        else:
+            delta = final - target
+            errors.append(delta)
+            normalized.append(abs(delta) / questions[answer["question"]]["max_score"])
+        # Observable before release. Gold is used only for evaluating the chosen subset.
+        v = pred.get("verifier_summary") or {}
+        if v.get("flags") or v.get("injection_signals") or v.get("ambiguity_lines"):
+            level = 2
+        elif (tel.get("parse_status") == "repaired" or len(tel.get("attempts", [])) > 1
+              or any(p.get("score") is None or "uncertain" in (p.get("conditions") or {}).values() for p in points)):
+            level = 1
+        else:
+            level = 0
+        releases.append((level, correct))
+
+    curve = []
+    for threshold, label in enumerate(("clean", "include_recovery_or_uncertainty", "all_auto")):
+        selected = [ok for level, ok in releases if level <= threshold]
+        count = len(selected)
+        incorrect = count - sum(selected)
+        curve.append(dict(policy=label, released=count, wrong=incorrect, coverage=_safe_rate(count, n),
+                          risk=_safe_rate(incorrect, count)))
+    k = len(errors)
+    severe = sum(abs(e) >= 2 for e in errors)
+    return {
+        "provided": n, "auto": exact + wrong, "auto_correct": exact, "auto_wrong": wrong,
+        "auto_correct_rate": _safe_rate(exact, n), "auto_wrong_rate": _safe_rate(wrong, n),
+        "manual_cases": n - exact - wrong, "manual_rate": _safe_rate(n - exact - wrong, n),
+        "wrong_release_on_expected_review": wrong_review,
+        "whole_question_exact": whole, "whole_question_exact_rate": _safe_rate(whole, n),
+        "comparable_totals": k, "total_mae": _safe_rate(sum(map(abs, errors)), k),
+        "normalized_total_mae": round(sum(normalized) / k, 4) if k else None,
+        "within_one_rate": _safe_rate(k - severe, k), "signed_bias": _safe_rate(sum(errors), k),
+        "severe_error_threshold": 2, "severe_errors": severe, "severe_error_rate": _safe_rate(severe, k),
+        "risk_coverage": curve,
     }

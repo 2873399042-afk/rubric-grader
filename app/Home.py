@@ -34,7 +34,7 @@ with left:
         """
         - **证据行双向高亮**：点击右侧任意得分点，左侧自动高亮对应学生作答原文行。
         - **严格降级护栏可视化**：直观展示引文脑补拦截、指令注入拦截、互斥解法重算与四态流转。
-        - **人工复核与飞轮闭环**：聚焦 `review` 待定点人工改判 → 自动锁分 `finalized` → 一键导出审计记录与标准评测 Case。
+        - **人工复核与飞轮闭环**：聚焦 `review` 待定点人工改判 → 显式确认整题后锁分 `finalized` → 一键导出审计记录与标准评测 Case。
         - **支持现场改题测试**：可接入 DeepSeek API / 本地 4070 Ollama，在学生作答中手写注入语句现场验证防线。
         """
     )
@@ -65,14 +65,14 @@ with st.expander("🚀 如何接入 DeepSeek API 或本地 RTX 4070（Ollama）�
           --model deepseek-chat \\
           --base-url https://api.deepseek.com/v1 \\
           --workers 4 --verbose \\
-          --output-dir eval/runs/deepseek-chat-hard
+          --output-dir eval/runs/deepseek-chat-hard-v05
 
         # 2. 本地 RTX 4070（Ollama）
         python3 eval/run_eval.py \\
-          --model qwen2.5:14b \\
+          --model qwen3.5:9b \\
           --base-url http://localhost:11434/v1 \\
-          --api-key ollama --workers 1 --verbose \\
-          --output-dir eval/runs/qwen25-14b-hard
+          --api-key ollama --reasoning-effort none --retry-policy adaptive --workers 1 --verbose \\
+          --output-dir eval/runs/qwen35-9b-hard-v05
         ```
         """
     )

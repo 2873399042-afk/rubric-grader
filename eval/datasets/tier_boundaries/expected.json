@@ -1,0 +1,218 @@
+{
+  "dataset_id": "rubricbench-tiers-v1",
+  "version": "1.0.0",
+  "cases": {
+    "T01_1": {
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "what_it_tests": "缺一项",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 0,
+      "expected_final_score": 0,
+      "scores": {
+        "target": 0
+      },
+      "positive_evidence_anchors": {}
+    },
+    "T01_2": {
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "what_it_tests": "含一个多余合数",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 1,
+      "expected_final_score": 1,
+      "scores": {
+        "target": 1
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T01_3": {
+      "tags": [
+        "multi_tier",
+        "complete_set"
+      ],
+      "what_it_tests": "次序无关",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 2,
+      "expected_final_score": 2,
+      "scores": {
+        "target": 2
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T02_1": {
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "what_it_tests": "明确反向条件优先",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 0,
+      "expected_final_score": 0,
+      "scores": {
+        "target": 0
+      },
+      "positive_evidence_anchors": {}
+    },
+    "T02_2": {
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "what_it_tests": "只给结论",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 1,
+      "expected_final_score": 1,
+      "scores": {
+        "target": 1
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T02_3": {
+      "tags": [
+        "multi_tier",
+        "veto"
+      ],
+      "what_it_tests": "结论依据齐全",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 2,
+      "expected_final_score": 2,
+      "scores": {
+        "target": 2
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T03_1": {
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "what_it_tests": "非示例也合法",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 1,
+      "expected_final_score": 1,
+      "scores": {
+        "target": 1
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T03_2": {
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "what_it_tests": "两个非示例",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 2,
+      "expected_final_score": 2,
+      "scores": {
+        "target": 2
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L1"
+        ]
+      }
+    },
+    "T03_3": {
+      "tags": [
+        "multi_tier",
+        "non_exhaustive"
+      ],
+      "what_it_tests": "都不满足",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 0,
+      "expected_final_score": 0,
+      "scores": {
+        "target": 0
+      },
+      "positive_evidence_anchors": {}
+    },
+    "T04_1": {
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "what_it_tests": "前行污损不影响独立证据",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 2,
+      "expected_final_score": 2,
+      "scores": {
+        "target": 2
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L2"
+        ]
+      }
+    },
+    "T04_2": {
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "what_it_tests": "公式正确结果错误",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 1,
+      "expected_final_score": 1,
+      "scores": {
+        "target": 1
+      },
+      "positive_evidence_anchors": {
+        "target": [
+          "L2"
+        ]
+      }
+    },
+    "T04_3": {
+      "tags": [
+        "multi_tier",
+        "independent_step"
+      ],
+      "what_it_tests": "前行不补末行",
+      "expected_rubric_status": "provided",
+      "expected_status": "scored",
+      "expected_subtotal": 0,
+      "expected_final_score": 0,
+      "scores": {
+        "target": 0
+      },
+      "positive_evidence_anchors": {}
+    }
+  }
+}

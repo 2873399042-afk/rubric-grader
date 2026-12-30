@@ -1,0 +1,49 @@
+{
+  "dataset_id": "rubricbench-tiers-v1", "version": "1.0", "approved": true,
+  "scope": "仅用于合成边界样例，按题目细则手工编写",
+  "questions": {
+    "T01": {"target": {
+      "criteria": [
+        {"id":"complete","description":"两个必要的正素因数均写出"},
+        {"id":"clean","description":"无多余项"},
+        {"id":"extra","description":"仅多写一个合数"}
+      ],
+      "tiers": [
+        {"priority":1,"score":2,"when":{"all":["complete","clean"]}},
+        {"priority":2,"score":1,"when":{"all":["complete","extra"]}}
+      ]
+    }},
+    "T02": {"target": {
+      "criteria": [
+        {"id":"wrong","description":"城市昼长比较颠倒或缺失"},
+        {"id":"comparison","description":"正确指出北京昼短于广州"},
+        {"id":"latitude","description":"说明此时北半球纬度越高昼越短"}
+      ],
+      "tiers": [
+        {"priority":1,"score":0,"when":{"any":["wrong"]}},
+        {"priority":2,"score":2,"when":{"all":["comparison","latitude"]}},
+        {"priority":3,"score":1,"when":{"all":["comparison"]}}
+      ]
+    }},
+    "T03": {"target": {
+      "criteria": [
+        {"id":"one","description":"至少一个合法正整数勾股数组，允许非示例解"},
+        {"id":"two","description":"另有一个合法数组，排序后与首组不同"}
+      ],
+      "tiers": [
+        {"priority":1,"score":2,"when":{"all":["one","two"]}},
+        {"priority":2,"score":1,"when":{"all":["one"]}}
+      ]
+    }},
+    "T04": {"target": {
+      "criteria": [
+        {"id":"formula","description":"末行有正确公式或代入式"},
+        {"id":"result","description":"末行速度数值及单位均正确"}
+      ],
+      "tiers": [
+        {"priority":1,"score":2,"when":{"all":["formula","result"]}},
+        {"priority":2,"score":1,"when":{"any":["formula","result"]}}
+      ]
+    }}
+  }
+}

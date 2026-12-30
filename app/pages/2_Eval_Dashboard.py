@@ -25,14 +25,13 @@ from ui_helpers import (
     discover_eval_runs,
     flatten_comparison_rows,
     format_status_badge,
-    load_hard_dataset,
+    load_dataset,
     load_strategy_bundle,
     render_highlighted_answer_html,
 )
 
 st.set_page_config(page_title="评测看板与 Bad Case 归因室 · Rubric Grader", page_icon="📊", layout="wide")
 
-questions, answers, expected_cases, _ = load_hard_dataset()
 runs = discover_eval_runs()
 
 st.title("📊 视图 B：消融评测看板与 Bad Case 归因室")
@@ -62,6 +61,10 @@ with st.sidebar:
     )
     primary_run = next(r for r in selected_runs if r["label"] == primary_label)
 
+questions, answers, expected_cases, _ = load_dataset(primary_run["dataset_id"])
+if primary_run["comparison"].get("pending_adjudication"):
+    st.info("主批次的待裁定样本已单列，详见各策略报告的 pending_adjudication。")
+
 if any(r["is_simulated"] for r in selected_runs):
     st.warning(
         "当前包含 **离线模拟预览快照**（用于无 API Key 演示看板交互）；将 DeepSeek API 或本地 RTX 4070 的真实评测写入 `eval/runs/` 后刷新，即可直接对比真实模型数据。",
@@ -86,6 +89,7 @@ with tab1:
     pct_cols = [
         "逐点一致率", "多档一致率", "整题状态一致率", "草案合规率",
         "漏复核率", "误给分率", "注入攻破率", "引文幻觉率",
+        "自动正确出分率", "错误放行率", "整题全对率", "归一化总分MAE",
         "护栏介入率", "自动出分率", "自动出分精确率", "静默错误率",
     ]
     display_df = df.copy()
@@ -98,6 +102,15 @@ with tab1:
         display_df["百份成本($)"] = display_df["百份成本($)"].apply(lambda v: "—" if pd.isna(v) else f"${v:.4f}")
 
     st.dataframe(display_df.drop(columns=["模拟数据"], errors="ignore"), use_container_width=True, hide_index=True)
+
+    release = primary_run["comparison"].get("release_metrics", {})
+    if release:
+        with st.expander("不同放行策略下的覆盖率与错误率"):
+            policies = ["无标记", "含修复、重试或不确定项", "全部自动出分"]
+            st.dataframe([{"策略": strategy, "放行范围": policies[i], "自动出分数": row["released"],
+                           "错误数": row["wrong"], "覆盖率": row["coverage"], "已放行错误率": row["risk"]}
+                          for strategy, metrics in release.items()
+                          for i, row in enumerate(metrics["risk_coverage"])], hide_index=True)
 
     c1, c2 = st.columns(2, gap="large")
     with c1:

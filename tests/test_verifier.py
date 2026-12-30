@@ -390,14 +390,17 @@ class TestDeterministicVerifier(unittest.TestCase):
         self.assertEqual(res.status, "review")
         self.assertIsNone(res.final_score)
 
-        finalized = pipe.apply_human_override(
+        revised = pipe.apply_human_override(
             res,
             q,
             [HumanOverride(point_id="sustainability", new_score=1, human_reason="核对原卷确认写了业委会共管维护")],
         )
+        self.assertEqual(revised.status, "scored")
+        finalized = pipe.confirm_final_score(revised, q, reviewer="teacher")
         self.assertEqual(finalized.status, "finalized")
         self.assertEqual(finalized.final_score, 5)
-        self.assertEqual(len(finalized.audit_records), 1)
+        self.assertEqual(len(finalized.audit_records), 2)
+        self.assertEqual(finalized.audit_records[-1].action, "confirm_final_score")
         self.assertTrue(finalized.audit_records[0].is_disagreement)
 
         exported = pipe.export_as_eval_case(q, ans, finalized)

@@ -1,5 +1,7 @@
 """Core rubric grading engine shared by the Web Demo and RubricBench eval harness."""
 
+__version__ = "0.5.0"
+
 from .llm_client import CallableLLMClient, OpenAICompatibleClient, extract_json_object
 from .pipeline import GradingPipeline
 from .schemas import (

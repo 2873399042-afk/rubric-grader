@@ -23,7 +23,7 @@ ROOT = WEB_DIR.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(WEB_DIR))
 
-from build_data import DATASET_DIR, OUTPUT, build_bundle, line_signals  # noqa: E402
+from build_data import build_bundle, line_signals  # noqa: E402
 from rubric_grader.llm_client import OpenAICompatibleClient  # noqa: E402
 from rubric_grader.normalizer import normalize_lines  # noqa: E402
 from rubric_grader.pipeline import GradingPipeline  # noqa: E402
@@ -33,12 +33,11 @@ from rubric_grader.schemas import QuestionSpec, StudentAnswer  # noqa: E402
 MAX_BODY_BYTES = 256 * 1024
 
 
-def _load_questions() -> dict[str, QuestionSpec]:
-    inputs = json.loads((DATASET_DIR / "inputs.json").read_text(encoding="utf-8"))
-    return {q["id"]: QuestionSpec.from_dict(q) for q in inputs["questions"]}
-
-
-QUESTIONS = _load_questions()
+BUNDLE = build_bundle()
+QUESTIONS = {
+    ds_id: {q["id"]: QuestionSpec.from_dict(q) for q in dataset["questions"]}
+    for ds_id, dataset in BUNDLE["datasets"].items()
+}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -62,6 +61,9 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:  # noqa: N802
+        if self.path.split("?", 1)[0] == "/data/bundle.json":
+            self._json(HTTPStatus.OK, BUNDLE)
+            return
         if self.path == "/api/health":
             self._json(HTTPStatus.OK, {"live": True})
             return
@@ -77,7 +79,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             req = json.loads(self.rfile.read(length).decode("utf-8"))
-            question = QUESTIONS[req["question_id"]]
+            question = QUESTIONS[req.get("dataset_id", "rubricbench-hard-v1")][req["question_id"]]
             strategy = req.get("strategy", "skill_verifier")
             if strategy not in VALID_STRATEGIES:
                 raise ValueError(f"Unknown strategy {strategy}")
@@ -90,8 +92,12 @@ class Handler(SimpleHTTPRequestHandler):
                 base_url=str(req["base_url"]),
                 api_key=str(req.get("api_key", "")),
                 timeout_seconds=180,
+                reasoning_effort="none" if req.get("nonthinking") is True else None,
+                retry_policy="adaptive" if req.get("adaptive_retry") is True else "standard",
             )
-            result = GradingPipeline(client).grade(question, answer, strategy=strategy)
+            pipeline = GradingPipeline(client, prompt_profile=req.get("prompt_profile", "full"),
+                                       output_mode=req.get("output_mode", "full"))
+            result = pipeline.grade(question, answer, strategy=strategy)
         except KeyError as exc:
             self._json(HTTPStatus.BAD_REQUEST, {"error": f"缺少字段或题目不存在：{exc}"})
             return
@@ -113,9 +119,6 @@ def main() -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8600)
     args = parser.parse_args()
-
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(build_bundle(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"Rubric Grader UI → http://{args.host}:{args.port}", flush=True)

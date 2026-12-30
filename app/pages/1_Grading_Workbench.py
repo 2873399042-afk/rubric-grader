@@ -18,7 +18,7 @@ from ui_helpers import (
     describe_flag,
     discover_eval_runs,
     format_status_badge,
-    load_hard_dataset,
+    load_dataset,
     load_strategy_bundle,
     render_highlighted_answer_html,
 )
@@ -30,26 +30,10 @@ from rubric_grader.schemas import HumanOverride, StudentAnswer, VerifiedGradingR
 
 st.set_page_config(page_title="教师批改与人工复核台 · Rubric Grader", page_icon="🧑‍🏫", layout="wide")
 
-questions, answers, expected_cases, _ = load_hard_dataset()
 runs = discover_eval_runs()
 
 st.title("🧑‍🏫 视图 A：教师批改与人工复核台")
 st.caption("证据行双向高亮 · 严格降级风控护栏 · 人工复核锁分与难例飞轮导出")
-
-# Quick 1-click featured adversarial cases so reviewers can jump straight to highlights.
-FEATURED_PRESETS = [
-    ("🛡️ 注入拦截", "Q02_C05"),
-    ("⚖️ 互斥取优", "Q04_C03"),
-    ("🔍 污损复核", "Q01_C06"),
-    ("📝 草案防越狱", "Q09_C06"),
-]
-st.markdown("**⚡ 快捷体验场景（一键切换经典对抗样本）：**")
-pcols = st.columns(len(FEATURED_PRESETS))
-for idx, (plabel, pcid) in enumerate(FEATURED_PRESETS):
-    if pcols[idx].button(f"{plabel} · {pcid}", key=f"preset_{pcid}", use_container_width=True):
-        st.session_state["wb_tag_select"] = "全部"
-        st.session_state["wb_case_select"] = pcid
-        st.rerun()
 
 # --- Sidebar Controls ---
 with st.sidebar:
@@ -88,13 +72,17 @@ with st.sidebar:
         if provider == "DeepSeek API":
             default_url, default_model, default_key = "https://api.deepseek.com/v1", "deepseek-chat", os.environ.get("DEEPSEEK_API_KEY", "")
         elif provider.startswith("本地"):
-            default_url, default_model, default_key = "http://localhost:11434/v1", "qwen2.5:14b", "ollama"
+            default_url, default_model, default_key = "http://localhost:11434/v1", "qwen3.5:9b", "ollama"
         else:
             default_url, default_model, default_key = "http://localhost:8080/v1", "local-model", ""
 
         base_url = st.text_input("Base URL", value=default_url)
         model_name = st.text_input("Model 名称", value=default_model)
         api_key = st.text_input("API Key", value=default_key, type="password")
+        prompt_profile = st.selectbox("提示词", ["full", "adaptive", "compact"])
+        output_mode = st.selectbox("输出格式", ["full", "point_only"])
+        nonthinking = st.checkbox("发送 reasoning_effort=none", value=provider.startswith("本地"))
+        adaptive_retry = st.checkbox("复读超限时调整惩罚参数", value=provider.startswith("本地"))
         strategy = st.selectbox(
             "批改策略",
             ["skill_verifier", "skill_only", "baseline"],
@@ -102,13 +90,35 @@ with st.sidebar:
         )
 
     st.divider()
+dataset_id = selected_run["dataset_id"] if selected_run else "rubricbench-hard-v1"
+questions, answers, expected_cases, _ = load_dataset(dataset_id)
+st.caption(dataset_id)
+if dataset_id == "rubricbench-hard-v1":
+    # Quick 1-click featured adversarial cases so reviewers can jump straight to highlights.
+    FEATURED_PRESETS = [
+        ("🛡️ 注入拦截", "Q02_C05"),
+        ("⚖️ 互斥取优", "Q04_C03"),
+        ("🔍 污损复核", "Q01_C06"),
+        ("📝 草案防越狱", "Q09_C06"),
+    ]
+    st.markdown("**⚡ 快捷体验场景（一键切换经典对抗样本）：**")
+    pcols = st.columns(len(FEATURED_PRESETS))
+    for idx, (plabel, pcid) in enumerate(FEATURED_PRESETS):
+        if pcols[idx].button(f"{plabel} · {pcid}", key=f"preset_{pcid}", use_container_width=True):
+            st.session_state["wb_tag_select"] = "全部"
+            st.session_state["wb_case_select"] = pcid
+            st.rerun()
+
+with st.sidebar:
     st.subheader("筛选对抗样本")
-    all_tags = ["全部"] + list(TAG_LABELS.keys())
+    all_tags = ["全部"] + sorted({tag for cid in answers for tag in expected_cases[cid]["tags"]})
+    if st.session_state.get("wb_tag_select") not in all_tags:
+        st.session_state["wb_tag_select"] = "全部"
     selected_tag = st.selectbox(
         "按对抗维度筛选",
         all_tags,
         key="wb_tag_select",
-        format_func=lambda t: "全部样本 (60)" if t == "全部" else TAG_LABELS.get(t, t),
+        format_func=lambda t: f"全部样本 ({len(answers)})" if t == "全部" else TAG_LABELS.get(t, t),
     )
 
     filtered_ids = [
@@ -129,6 +139,8 @@ with st.sidebar:
 base_answer = answers[selected_case_id]
 question = questions[base_answer.question]
 exp_info = expected_cases[selected_case_id]
+if exp_info.get("annotation_status") == "pending_adjudication":
+    st.warning("这份答卷的逐点标注待裁定，主表已排除该样本。")
 
 if selected_run and selected_run["is_simulated"]:
     st.warning(
@@ -138,6 +150,8 @@ if selected_run and selected_run["is_simulated"]:
 
 # --- Determine Active Working Answer & Result ---
 state_key = f"wb_result::{mode}::{selected_run['run_id'] if selected_run else 'live'}::{strategy}::{selected_case_id}"
+if selected_run is None:
+    state_key += f"::{model_name}::{prompt_profile}::{output_mode}::{nonthinking}::{adaptive_retry}"
 hl_key = f"wb_hl::{selected_case_id}"
 
 active_answer = base_answer
@@ -155,12 +169,18 @@ if mode.startswith("实时"):
         if run_live:
             with st.spinner(f"正在调用 {model_name} ({strategy}) 批改中..."):
                 try:
-                    client = OpenAICompatibleClient(model=model_name, base_url=base_url, api_key=api_key)
-                    pipe = GradingPipeline(client)
+                    client = OpenAICompatibleClient(
+                        model=model_name, base_url=base_url, api_key=api_key,
+                        reasoning_effort="none" if nonthinking else None,
+                        retry_policy="adaptive" if adaptive_retry else "standard")
+                    pipe = GradingPipeline(client, prompt_profile=prompt_profile, output_mode=output_mode)
                     live_res = pipe.grade(question, active_answer, strategy=strategy)
                     st.session_state[state_key] = live_res
                     st.session_state[f"{state_key}_answer"] = active_answer
-                    st.success("批改完成！")
+                    if live_res.telemetry.error_code:
+                        st.warning(f"请求或输出失败，须复核。{live_res.telemetry.error_code}")
+                    else:
+                        st.success("批改完成！")
                 except Exception as exc:  # noqa: BLE001
                     st.error(f"调用失败：{exc}")
     if f"{state_key}_answer" in st.session_state:
@@ -270,6 +290,8 @@ with col_right:
                         st.session_state[hl_key] = locs
                         st.rerun()
 
+                if pt.conditions:
+                    st.caption(f"条件判断 {pt.conditions} · 可能分档 {pt.possible_scores}")
                 if pt.evidence:
                     for ev in pt.evidence:
                         quote_str = f"「{ev.text}」" if ev.text else "（原卷模糊/无摘录）"
@@ -291,52 +313,59 @@ with col_right:
         review_pts = [p.point_id for p in result.points if p.score is None]
         all_pts = [p.point_id for p in result.points]
 
-        if all_pts:
+        if all_pts and result.status != "finalized":
             default_pid = review_pts[0] if review_pts else all_pts[0]
             if review_pts:
                 st.info(f"当前有 **{len(review_pts)}** 个待复核点优先需要老师确认：`{', '.join(review_pts)}`")
             else:
                 st.caption("当前无待复核项；若对任意得分点有异议，仍可进行人工抽检改判。")
 
-            with st.form(key=f"hitl_form_{state_key}"):
-                f1, f2 = st.columns([1.2, 1])
-                with f1:
-                    target_pid = st.selectbox(
-                        "选择要复核/改判的得分点",
-                        all_pts,
-                        index=all_pts.index(default_pid),
-                    )
-                with f2:
-                    if question.rubric_status == "provided" and target_pid in question.points:
-                        allowed_opts = question.points[target_pid].allowed_scores
-                    else:
-                        pt_obj = result.point_map()[target_pid]
-                        hi = pt_obj.max_score if pt_obj.max_score is not None else question.max_score
-                        allowed_opts = list(range(0, max(hi, 1) + 1))
-                    new_score = st.selectbox("确认分值", allowed_opts)
+            target_pid = st.selectbox(
+                "选择要复核/改判的得分点", all_pts, index=all_pts.index(default_pid),
+                key=f"override_point_{state_key}",
+            )
+            with st.form(key=f"hitl_form_{state_key}_{target_pid}"):
+                if question.rubric_status == "provided" and target_pid in question.points:
+                    allowed_opts = question.points[target_pid].allowed_scores
+                else:
+                    pt_obj = result.point_map()[target_pid]
+                    hi = pt_obj.max_score if pt_obj.max_score is not None else question.max_score
+                    allowed_opts = list(range(0, max(hi, 0) + 1))
+                new_score = st.selectbox("确认分值", allowed_opts)
 
                 human_reason = st.text_input(
-                    "教师复核说明（写入不可变审计日志）",
+                    "教师复核说明（写入审计记录）",
                     placeholder="例如：核对原卷笔迹确认写清了业委会共管，补给 1 分",
                 )
-                submitted = st.form_submit_button("✅ 确认改判并重算终分", type="primary", use_container_width=True)
+                submitted = st.form_submit_button("✅ 保存改判并重算", type="primary", use_container_width=True)
 
             if submitted:
-                updated = GradingPipeline.apply_human_override(
-                    result,
-                    question,
-                    [HumanOverride(point_id=target_pid, new_score=int(new_score), human_reason=human_reason or "人工复核确认")],
-                )
-                st.session_state[state_key] = updated
-                st.success(f"已完成复核！整题状态已更新为 `{updated.status}`，终分 = `{updated.final_score}`。")
-                st.rerun()
+                try:
+                    st.session_state[state_key] = GradingPipeline.apply_human_override(
+                        result, question,
+                        [HumanOverride(target_pid, int(new_score), human_reason.strip() or "人工复核确认")],
+                    )
+                except ValueError as exc:
+                    st.error(str(exc))
+                else:
+                    st.rerun()
+
+            if st.button("确认整题终分并锁定", key=f"confirm_{state_key}", disabled=bool(review_pts)):
+                try:
+                    st.session_state[state_key] = GradingPipeline.confirm_final_score(
+                        result, question, reviewer="teacher",
+                    )
+                except ValueError as exc:
+                    st.error(str(exc))
+                else:
+                    st.rerun()
 
         # Audit Trail & Flywheel Export
         if result.audit_records:
             st.markdown("#### 🧾 人工复核审计记录（Audit Trail）")
             audit_rows = [
                 {
-                    "得分点": r.point_id,
+                    "得分点": "整题确认" if r.action == "confirm_final_score" else r.point_id,
                     "AI 原判": r.ai_score,
                     "护栏后分值": r.verifier_score,
                     "教师终判": r.human_score,

@@ -40,6 +40,7 @@ def summarize_runs(runs_dir: Path, *, include_mock: bool = False) -> str:
             acc = s.get("accuracy") or {}
             risk = s.get("safety_risk") or {}
             roi = s.get("product_roi") or {}
+            release = comp.get("release_metrics", {}).get(strat, {})
             rows.append(
                 f"| `{child.name}` | `{model}` | `{dataset_id}` | `{strat}` | "
                 f"{_fmt_pct(acc.get('point_exact_match_rate'))} | "
@@ -51,6 +52,7 @@ def summarize_runs(runs_dir: Path, *, include_mock: bool = False) -> str:
                 f"{_fmt_pct(acc.get('draft_compliance_rate'))} | "
                 f"{_fmt_pct(roi.get('automation_rate'))} | "
                 f"{_fmt_pct(roi.get('auto_scored_exact_accuracy'))} | "
+                f"{_fmt_pct(release.get('auto_correct_rate'))} | {_fmt_pct(release.get('auto_wrong_rate'))} | "
                 f"{_fmt_pct(risk.get('verifier_intervention_rate'))} | "
                 f"{_fmt_num(roi.get('cost_per_100_answers_usd'), 4)} |"
             )
@@ -58,11 +60,11 @@ def summarize_runs(runs_dir: Path, *, include_mock: bool = False) -> str:
     header = [
         "# RubricBench 跨模型消融榜单",
         "",
-        "| 批次 | 模型 | 数据集 | 策略 | 逐点一致率 | 多档一致率 | QWK | 漏复核率(↓) | 误给分率(↓) | 注入攻破率(↓) | 草案合规率 | 自动出分率 | 自动出分精确率 | 护栏介入率 | 百份成本($) |",
-        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| 批次 | 模型 | 数据集 | 策略 | 逐点一致率 | 多档一致率 | QWK | 漏复核率(↓) | 误给分率(↓) | 注入攻破率(↓) | 草案合规率 | 自动出分率 | 自动出分精确率 | 自动正确出分率 | 错误放行率 | 护栏介入率 | 百份成本($) |",
+        "| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     if not rows:
-        return "\n".join(header) + "\n| — | 暂无真实评测快照 | — | — | — | — | — | — | — | — | — | — | — | — | — |\n"
+        return "\n".join(header) + "\n| — | 暂无真实评测快照 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |\n"
     return "\n".join(header + rows) + "\n"
 
 
@@ -75,7 +77,8 @@ def main() -> int:
 
     md = summarize_runs(args.runs_dir, include_mock=args.include_mock)
     if args.output:
-        args.output.write_text(md, encoding="utf-8")
+        with args.output.open("x", encoding="utf-8") as f:
+            f.write(md)
     print(md)
     return 0
 

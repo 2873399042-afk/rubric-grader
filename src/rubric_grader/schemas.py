@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+from .criteria import validate_rules
+
 
 @dataclass
 class AnswerLine:
@@ -26,6 +28,12 @@ class PointSpec:
     allowed_scores: list[int]
     rule: str
     group: str | None = None
+    criteria: list[dict[str, str]] | None = None
+    tiers: list[dict[str, Any]] | None = None
+
+    def __post_init__(self):
+        if self.criteria is not None or self.tiers is not None:
+            validate_rules(self.criteria, self.tiers, self.allowed_scores, self.max_score)
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -35,6 +43,8 @@ class PointSpec:
         }
         if self.group is not None:
             out["group"] = self.group
+        if self.criteria:
+            out.update(criteria=self.criteria, tiers=self.tiers)
         return out
 
     @classmethod
@@ -52,6 +62,7 @@ class PointSpec:
             allowed_scores=allowed_scores,
             rule=str(data["rule"]),
             group=data.get("group"),
+            criteria=data.get("criteria"), tiers=data.get("tiers"),
         )
 
 
@@ -150,8 +161,8 @@ class EvidenceItem:
         if isinstance(raw, dict):
             loc = str(raw.get("location", "")).strip()
             text = raw.get("text")
-            if text is not None:
-                text = str(text)
+            if text is not None and not isinstance(text, str):
+                return None
             if not loc and text is None:
                 return None
             return cls(location=loc, text=text)
@@ -169,6 +180,8 @@ class PointVerdict:
     raw_score: int | None = None
     verifier_flags: list[str] = field(default_factory=list)
     verifier_notes: list[str] = field(default_factory=list)
+    conditions: dict[str, str] = field(default_factory=dict)
+    possible_scores: list[int] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -181,6 +194,7 @@ class PointVerdict:
             "raw_score": self.raw_score,
             "verifier_flags": list(self.verifier_flags),
             "verifier_notes": list(self.verifier_notes),
+            **({"conditions": self.conditions, "possible_scores": self.possible_scores} if self.conditions else {}),
         }
 
 
@@ -194,6 +208,12 @@ class UsageTelemetry:
     latency_ms: float = 0.0
     estimated_cost_usd: float = 0.0
     parse_status: str = "ok"  # "ok" | "repaired" | "failed"
+
+    attempts: list[dict[str, Any]] = field(default_factory=list)
+    error_code: str | None = None
+    prompt_profile: str = "full"
+    output_mode: str = "full"
+    prompt_chars: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -218,6 +238,7 @@ class AuditRecord:
     verifier_flags: list[str]
     human_reason: str
     is_disagreement: bool
+    action: str = "override"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -279,6 +300,8 @@ class VerifiedGradingResult:
                     raw_score=p.get("raw_score"),
                     verifier_flags=list(p.get("verifier_flags") or []),
                     verifier_notes=list(p.get("verifier_notes") or []),
+                    conditions=dict(p.get("conditions") or {}),
+                    possible_scores=list(p.get("possible_scores") or []),
                 )
             )
         tel_raw = data.get("telemetry")

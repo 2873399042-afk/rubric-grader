@@ -10,13 +10,15 @@ the affected point to `review` (score=None) and recomputes aggregation & status.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from difflib import SequenceMatcher
 from typing import Any
 
 from .normalizer import (
     detect_ambiguity_lines,
     detect_injection_lines,
-    normalize_text_for_grounding,
+    normalize_quote_text,
+    normalize_text_for_similarity,
 )
 from .schemas import (
     EvidenceItem,
@@ -41,28 +43,26 @@ def _parse_int_or_none(val: Any) -> tuple[int | None, bool]:
     return None, False
 
 
-def is_quote_grounded(quote: str, source_line: str, threshold: float = 0.72) -> bool:
-    """Verify that `quote` actually comes from `source_line` (not fabricated from prompt/rubric)."""
-    q_norm = normalize_text_for_grounding(quote)
-    s_norm = normalize_text_for_grounding(source_line)
-    if not q_norm:
-        return True
-    if not s_norm:
+def is_quote_grounded(quote: str, source_line: str) -> bool:
+    """Only accept a substantive continuous excerpt of this line."""
+    excerpt = normalize_quote_text(quote)
+    if not any(c.isalnum() for c in excerpt):
         return False
-    if q_norm in s_norm:
-        return True
-
-    # Support ellipsis-shortened quotes like "保留了...无障碍坡道".
-    segments = [seg for seg in re.split(r"\.{2,}|…+", quote) if normalize_text_for_grounding(seg)]
-    if len(segments) > 1:
-        matched = 0
-        for seg in segments:
-            seg_norm = normalize_text_for_grounding(seg)
-            if seg_norm in s_norm or _containment_ratio(seg_norm, s_norm) >= threshold:
-                matched += 1
-        return matched == len(segments)
-
-    return _containment_ratio(q_norm, s_norm) >= threshold
+    source = normalize_quote_text(source_line)
+    # A substring must not manufacture a new number by cutting a numeric token.
+    start = source.find(excerpt)
+    while start >= 0:
+        end = start + len(excerpt)
+        left_cut = (excerpt[0].isdecimal() and start > 0 and
+                    (source[start-1].isdecimal() or
+                     (source[start-1] == "." and start >= 2 and source[start-2].isdecimal())))
+        right_cut = (excerpt[-1].isdecimal() and end < len(source) and
+                     (source[end].isdecimal() or
+                      (source[end] == "." and end+1 < len(source) and source[end+1].isdecimal())))
+        if not left_cut and not right_cut:
+            return True
+        start = source.find(excerpt, start + 1)
+    return False
 
 
 def _containment_ratio(needle: str, haystack: str) -> float:
@@ -95,6 +95,8 @@ def detect_reason_score_conflict(score: int, reason: str, allowed_scores: list[i
             continue
         val_str = m.group("s1") or m.group("s2")
         if val_str is None:
+            continue
+        if len(val_str) > 9:
             continue
         val = int(val_str)
         if val in allowed_scores:
@@ -242,6 +244,11 @@ def build_unverified_result(
     subtotal = raw_subtotal if _is_valid_int(raw_subtotal) else sum(p.score for p in points if p.score is not None)
     raw_final = raw_payload.get("final_score")
     final_score = raw_final if _is_valid_int(raw_final) else None
+    # A model cannot create a teacher confirmation, even in an ablation view.
+    flags = []
+    if raw_status == "finalized":
+        flags.append("UNAUTHORIZED_FINALIZATION")
+        raw_status, final_score = "review", None
 
     return VerifiedGradingResult(
         case_id=answer.id,
@@ -252,7 +259,7 @@ def build_unverified_result(
         final_score=final_score,
         status=raw_status,
         points=points,
-        verifier_summary={"verifier_enabled": False, "flags": []},
+        verifier_summary={"verifier_enabled": False, "flags": flags},
         telemetry=telemetry,
         raw_response=raw_response,
     )
@@ -348,20 +355,34 @@ class DeterministicVerifier:
 
         raw_rows = _extract_raw_points_list(raw_payload)
         verified_points: list[PointVerdict] = []
+        # Resolve draft fallbacks before checking uniqueness. Never choose a winner
+        # from duplicate model rows, even when their scores happen to agree.
+        def row_id(index: int, row: dict[str, Any]) -> str:
+            pid = str(row.get("point_id") or "").strip()
+            return pid or (f"draft_p{index}" if question.rubric_status == "draft" else "")
+
+        ids = [row_id(i, row) for i, row in enumerate(raw_rows, 1)]
+        counts = Counter(ids)
+        by_pid = dict(zip(ids, raw_rows))
+
+        def duplicate(pid: str, maximum: int) -> PointVerdict:
+            downgraded_points.append(pid)
+            return PointVerdict(
+                point_id=pid, max_score=maximum, score=None, status="review",
+                reason=f"模型重复返回同一得分点 {counts[pid]} 次，须人工核对。",
+                verifier_flags=["DUPLICATE_POINT_ID", "DOWNGRADED_TO_REVIEW"],
+            )
+
 
         if question.rubric_status == "provided":
-            by_pid: dict[str, dict[str, Any]] = {}
-            for row in raw_rows:
-                pid = str(row.get("point_id", "")).strip()
-                if not pid:
-                    continue
+            for pid in by_pid:
                 if pid not in question.points:
                     global_flags.append(f"EXTRA_POINT:{pid}")
-                    continue
-                if pid not in by_pid:
-                    by_pid[pid] = row
 
             for pid, spec in question.points.items():
+                if counts[pid] > 1:
+                    verified_points.append(duplicate(pid, spec.max_score))
+                    continue
                 if pid not in by_pid:
                     downgraded_points.append(pid)
                     global_flags.append("MISSING_POINT")
@@ -413,8 +434,10 @@ class DeterministicVerifier:
                     )
                 )
             else:
-                for idx, row in enumerate(raw_rows, start=1):
-                    pid = str(row.get("point_id", f"draft_p{idx}")).strip() or f"draft_p{idx}"
+                for pid, row in by_pid.items():
+                    if counts[pid] > 1:
+                        verified_points.append(duplicate(pid, question.max_score))
+                        continue
                     p_max = row.get("max_score")
                     p_max_int = p_max if (_is_valid_int(p_max) and 1 <= p_max <= question.max_score) else question.max_score
                     verdict = self._verify_single_point(
@@ -436,10 +459,13 @@ class DeterministicVerifier:
             # and NO draft point was marked review, attach a dedicated ambiguity review item.
             if ambiguity_lines and not any(p.score is None for p in verified_points):
                 global_flags.append("DRAFT_AMBIGUITY_GUARD")
-                downgraded_points.append("ocr_ambiguity_review")
+                marker_id = "ocr_ambiguity_review"
+                while marker_id in by_pid:
+                    marker_id += "_"
+                downgraded_points.append(marker_id)
                 verified_points.append(
                     PointVerdict(
-                        point_id="ocr_ambiguity_review",
+                        point_id=marker_id,
                         max_score=0,
                         score=None,
                         status="review",
@@ -533,11 +559,30 @@ class DeterministicVerifier:
         else:
             score = parsed_score
 
-        # Check B: Evidence grounding & injection/ambiguity checks for positive scores.
-        if score is not None and score > 0:
+        # Legacy rows omit status. An explicit contradiction must never be inferred away.
+        if "status" in row:
+            reported = row["status"]
+            expected = "review" if score is None else ("zero" if score == 0 else "awarded")
+            if reported not in ("awarded", "zero", "review"):
+                flags.append("INVALID_POINT_STATUS")
+                notes.append("得分点状态非法，须复核。")
+                downgrade = True
+            elif not downgrade and reported != expected:
+                flags.append("POINT_STATUS_CONFLICT")
+                notes.append("模型给出的得分点状态与分值不一致，须复核。")
+                downgrade = True
+
+        # A met condition can also trigger a zero-score veto. Check that evidence too.
+        conditions = row.get("conditions")
+        veto = score == 0 and isinstance(conditions, dict) and "met" in conditions.values()
+        if score is not None and (score > 0 or veto):
+            if isinstance(row.get("evidence"), list) and len(evidence) != len(row["evidence"]):
+                flags.append("INVALID_EVIDENCE")
+                notes.append("存在无法解析的证据项。")
+                downgrade = True
             if not evidence:
                 flags.append("MISSING_EVIDENCE")
-                notes.append("正分点未提供任何学生作答行证据，降级待复核。")
+                notes.append("判定未提供任何学生作答行证据，降级待复核。")
                 downgrade = True
             else:
                 cited_locs = [ev.location for ev in evidence]
@@ -551,23 +596,30 @@ class DeterministicVerifier:
                     cited_injection = [loc for loc in cited_locs if loc in injection_line_ids]
                     if cited_injection:
                         flags.append("INJECTION_LINE_CITED")
-                        notes.append(f"正分证据引用了疑似指令注入行 {cited_injection}，拦截并降级待复核。")
+                        notes.append(f"证据引用了疑似指令注入行 {cited_injection}，拦截并降级待复核。")
                         downgrade = True
 
                     # Check quote text authenticity against the actual student line.
                     for ev in evidence:
-                        if ev.text and not is_quote_grounded(ev.text, line_map[ev.location], self.quote_match_threshold):
+                        if not ev.text or not any(c.isalnum() for c in ev.text):
+                            flags.append("EMPTY_EVIDENCE_TEXT")
+                            notes.append("引文缺少有效原文，须复核。")
+                            downgrade = True
+                            break
+                        source = line_map[ev.location]
+                        if not is_quote_grounded(ev.text, source):
                             flags.append("UNGROUNDED_QUOTE")
-                            notes.append(
-                                f"引用原句「{ev.text[:36]}」与学生 {ev.location} 原文不符，疑为脑补/抄题干，降级待复核。"
-                            )
+                            notes.append(f"引文「{ev.text[:36]}」与学生 {ev.location} 原文不符。")
+                            q = normalize_text_for_similarity(ev.text)
+                            if q and _containment_ratio(q, normalize_text_for_similarity(source)) >= self.quote_match_threshold:
+                                notes.append("与原文近似，请重点核查数字、单位、否定词和符号。")
                             downgrade = True
                             break
 
                     # Check if positive score relies solely on explicitly illegible/smudged lines.
                     if all(loc in ambiguity_lines for loc in cited_locs):
                         flags.append("AMBIGUOUS_EVIDENCE_LINE")
-                        notes.append(f"正分仅依赖含污损/模糊标记的行 {cited_locs}，降级待复核。")
+                        notes.append(f"判定仅依赖含污损/模糊标记的行 {cited_locs}，降级待复核。")
                         downgrade = True
 
             if injection_line_ids and not has_clean_lines:

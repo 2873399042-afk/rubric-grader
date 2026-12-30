@@ -23,12 +23,20 @@ jobs:
           python -m py_compile \
             src/rubric_grader/*.py \
             eval/*.py \
+            web/*.py \
             app/*.py \
             app/pages/*.py \
             tests/*.py
-      - name: Validate RubricBench-Hard dataset integrity
-        run: python eval/validate_dataset.py eval/datasets/hard_adversarial
+      - name: Validate datasets and reference isolation
+        run: |
+          for dataset in eval/datasets/*/; do python eval/validate_dataset.py "$dataset"; done
+          python eval/check_isolation.py
+      - name: Check Web scoring and server imports
+        run: |
+          python web/server.py --help
+          node --check web/app.js
+          node tests/test_web_scoring.js
       - name: Run deterministic verifier & UI helper unit tests
         run: python -m unittest discover -s tests -v
       - name: Offline 3-strategy ablation smoke test
-        run: python eval/run_eval.py --model mock-noisy --repeats 2 --output-dir /tmp/rubric-smoke
+        run: python eval/run_eval.py --model mock-noisy --repeats 2 --output-dir "$(mktemp -d)"

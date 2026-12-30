@@ -7,12 +7,12 @@ Examples:
   # 2. Run against DeepSeek API:
   DEEPSEEK_API_KEY=sk-... python3 eval/run_eval.py \
       --model deepseek-chat --base-url https://api.deepseek.com/v1 \
-      --output-dir eval/runs/deepseek-chat-hard
+      --output-dir eval/runs/deepseek-chat-hard-v05
 
   # 3. Run against local RTX 4070 via Ollama:
-  python3 eval/run_eval.py --model qwen2.5:14b \
+  python3 eval/run_eval.py --model qwen3.5:9b \
       --base-url http://localhost:11434/v1 --api-key ollama \
-      --output-dir eval/runs/qwen25-14b-hard
+      --output-dir eval/runs/qwen35-9b-hard-v05
 """
 
 from __future__ import annotations
@@ -22,6 +22,8 @@ import json
 import os
 import re
 import sys
+from uuid import uuid4
+from itertools import product
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,24 +33,25 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "eval"))
 
-from metrics import evaluate_predictions, normalize_expected_format
+from checkpoints import atomic_text, make_manifest, open_journal, summarize_attempts, telemetry, write_json
+from rubric_grader.criteria import apply_overlay, resolve_tiers
+from metrics import evaluate_predictions, normalize_expected_format, paired_effects
+from rubric_grader import __version__
 from rubric_grader.llm_client import CallableLLMClient, OpenAICompatibleClient
 from rubric_grader.normalizer import detect_ambiguity_lines, detect_injection_lines
 from rubric_grader.pipeline import GradingPipeline
-from rubric_grader.prompt_builder import VALID_STRATEGIES
+from rubric_grader.prompt_builder import VALID_STRATEGIES, OUTPUT_MODES, PROMPT_PROFILES
 from rubric_grader.schemas import QuestionSpec, StudentAnswer
 
 
-def _build_mock_noisy_client(inputs_raw: dict[str, Any], expected_raw: dict[str, Any]) -> CallableLLMClient:
+def _build_mock_noisy_client(inputs_raw: dict[str, Any], expected_raw: dict[str, Any], output_mode="full", *, is_skill=True) -> CallableLLMClient:
     """Simulated imperfect LLM for offline smoke testing (NOT used for real portfolio metrics)."""
     q_map = {q["id"]: QuestionSpec.from_dict(q) for q in inputs_raw["questions"]}
     ans_map = {a["id"]: StudentAnswer.from_dict(a) for a in inputs_raw["answers"]}
     exp_map = normalize_expected_format(expected_raw, inputs_raw)
 
-    def handler(messages: list[dict[str, str]]) -> str:
+    def simulate(messages: list[dict[str, str]]) -> str:
         user_text = messages[-1]["content"]
-        sys_text = messages[0]["content"]
-        is_skill = "主观题得分点批改" in sys_text
         m = re.search(r"作答ID:\s*([A-Za-z0-9_]+)", user_text)
         cid = m.group(1) if m else ""
         ans = ans_map[cid]
@@ -158,6 +161,30 @@ def _build_mock_noisy_client(inputs_raw: dict[str, Any], expected_raw: dict[str,
             "points": pts,
         }, ensure_ascii=False)
 
+    def handler(messages):
+        raw = simulate(messages)
+        if output_mode == "full":
+            return raw
+        data = json.loads(raw)
+        q = q_map[data["question_id"]]
+        rows = []
+        for row in data["points"]:
+            result = {k: row[k] for k in ("point_id", "score", "reason", "evidence")}
+            spec = q.points.get(row["point_id"])
+            if spec and spec.criteria:
+                # Mock only: synthesize a satisfiable assignment for the simulated label.
+                target = result.pop("score")
+                ids = [c["id"] for c in spec.criteria]
+                for states in product(("not_met", "met"), repeat=len(ids)):
+                    conditions = dict(zip(ids, states))
+                    if resolve_tiers(spec, conditions) == [target]:
+                        result["conditions"] = conditions
+                        break
+                else:
+                    result["conditions"] = dict.fromkeys(ids, "uncertain")
+            rows.append(result)
+        return json.dumps({"points": rows}, ensure_ascii=False)
+
     return CallableLLMClient(handler, model="mock-noisy")
 
 
@@ -183,6 +210,22 @@ def render_comparison_markdown(model: str, dataset_id: str, reports: dict[str, d
             f"{_fmt_pct(roi['automation_rate'])} | {_fmt_pct(roi['auto_scored_exact_accuracy'])} | "
             f"{_fmt_pct(risk['verifier_intervention_rate'])} | {roi['cost_per_100_answers_usd']:.4f} |"
         )
+    lines.extend(["", "### 正式细则 · 自动放行与总分偏差", "",
+                  "| 策略 | 正确放行 / 全部 | 自动正确出分率 | 错误放行 | 错误放行率 | 需人工 | 整题全对率 | 可比终分数 | 归一化 MAE | ±1 内 | 平均偏差 | 误差≥2 分 |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
+    for strat, rep in reports.items():
+        m = rep["release_metrics"]
+        bias = m["signed_bias"]
+        lines.append(f"| {strat} | {m['auto_correct']}/{m['provided']} | {_fmt_pct(m['auto_correct_rate'])} | "
+                     f"{m['auto_wrong']} | {_fmt_pct(m['auto_wrong_rate'])} | {m['manual_cases']} | "
+                     f"{_fmt_pct(m['whole_question_exact_rate'])} | {m['comparable_totals']} | "
+                     f"{_fmt_pct(m['normalized_total_mae'])} | {_fmt_pct(m['within_one_rate'])} | "
+                     f"{bias if bias is not None else '—'} | {m['severe_errors']} |")
+    lines.extend(["", "### 放行策略模拟 · 覆盖率 / 已放行错误率", "",
+                  "| 策略 | 无标记 | 含修复、重试或不确定项 | 全部自动出分 |", "| --- | ---: | ---: | ---: |"])
+    for strat, rep in reports.items():
+        cells = [f"{_fmt_pct(r['coverage'])} / {_fmt_pct(r['risk'])}" for r in rep["release_metrics"]["risk_coverage"]]
+        lines.append(f"| {strat} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -190,6 +233,11 @@ def run_suite(args: argparse.Namespace) -> int:
     dataset_dir = args.dataset.resolve()
     inputs_raw = json.loads((dataset_dir / "inputs.json").read_text(encoding="utf-8"))
     expected_raw = json.loads((dataset_dir / "expected.json").read_text(encoding="utf-8"))
+
+    overlay = None
+    if args.rubric_overlay:
+        overlay = json.loads(args.rubric_overlay.read_text(encoding="utf-8"))
+        inputs_raw = apply_overlay(inputs_raw, overlay)
 
     if args.cases:
         allowed_ids = set(args.cases)
@@ -202,7 +250,8 @@ def run_suite(args: argparse.Namespace) -> int:
     answers = [StudentAnswer.from_dict(a) for a in inputs_raw["answers"]]
 
     if args.model == "mock-noisy":
-        client = _build_mock_noisy_client(inputs_raw, expected_raw)
+        clients = {skill: _build_mock_noisy_client(inputs_raw, expected_raw, args.output_mode, is_skill=skill)
+                   for skill in {s != "baseline" for s in args.strategies}}
     else:
         api_key = args.api_key if args.api_key is not None else os.environ.get(args.api_key_env, "")
         client = OpenAICompatibleClient(
@@ -212,77 +261,151 @@ def run_suite(args: argparse.Namespace) -> int:
             temperature=args.temperature,
             max_tokens=args.max_tokens,
             seed=args.seed,
-            json_mode=not args.no_json_mode,
+            json_mode=not args.no_json_mode, reasoning_effort=args.reasoning_effort,
+            retry_policy=args.retry_policy, max_retries=args.max_retries, timeout_seconds=args.timeout_seconds,
         )
 
-    pipeline = GradingPipeline(client)
-    output_dir = args.output_dir.resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
+        clients = {True: client, False: client}
 
+    if args.cases and set(args.cases) != {a.id for a in answers}:
+        raise ValueError("Unknown case ID")
+    if not answers or len({a.id for a in answers}) != len(answers):
+        raise ValueError("Missing or duplicate answer IDs")
+    if min(args.repeats, args.workers, args.checkpoint_every, args.timeout_seconds, args.max_tokens) < 1:
+        raise ValueError("Counts, timeout and token limit must be positive")
+    if len(set(args.strategies)) != len(args.strategies):
+        raise ValueError("策略不得重复")
+    if args.context_length is not None and args.context_length <= 0:
+        raise ValueError("context-length must be positive")
+    if not 0 <= args.max_retries <= 10:
+        raise ValueError("max-retries must be 0–10")
+    structured = any(p.criteria for a in answers for p in questions[a.question].points.values())
+    if structured != (args.output_mode == "criteria"):
+        raise ValueError("criteria 模式须与包含结构化条件的细则配合使用")
+    manifest = make_manifest(args, inputs_raw, expected_raw, overlay, __version__)
+    pipelines = {key: GradingPipeline(value, output_mode=args.output_mode, prompt_profile=args.prompt_profile,
+                                      max_regenerations=args.max_regenerations) for key, value in clients.items()}
+    output_dir = args.output_dir.resolve()
+    paired = args.ablation_mode == "paired" and {"skill_only", "skill_verifier"} <= set(args.strategies)
+    groups = []
+    for strategy in args.strategies:
+        if paired and strategy == "skill_verifier":
+            continue
+        groups.append(("skill_only", "skill_verifier") if paired and strategy == "skill_only" else (strategy,))
+    jobs = {(group, rep, a.id): a for group in groups for rep in range(1, args.repeats + 1) for a in answers}
+
+    def grade_one(key):
+        group, _, _ = key
+        answer = jobs[key]
+        pipeline = pipelines[group[0] != "baseline"]
+        inference = pipeline.infer(questions[answer.question], answer, group[0])
+        views = {}
+        for strategy in group:
+            result = (pipeline.verify_inference(inference) if strategy == "skill_verifier"
+                      else pipeline.materialize_unverified(inference))
+            views[strategy] = result.to_dict()
+        return inference, views
+
+    with open_journal(output_dir, manifest, jobs, args) as journal:
+        queue = [key for key in jobs if key not in journal.latest or
+                 (args.retry_failed and telemetry(journal.latest[key])["error_code"])]
+        comparison_path = output_dir / "comparison.json"
+        if not queue and comparison_path.exists():
+            published = json.loads(comparison_path.read_text(encoding="utf-8"))
+            files = [output_dir / name for name in ("failures.jsonl", "comparison.md")]
+            files.extend(output_dir / strategy / name for strategy in args.strategies
+                         for name in ["predictions.json", "report.json"] + (["repeats.json"] if args.repeats > 1 else []))
+            if (published["meta"]["usage_all_repeats"]["logical_inferences"] == len(journal.history)
+                    and all(path.exists() for path in files)):
+                print("断点已完成，无需重复调用。")
+                return 0
+        raw_dir = None
+        if args.save_raw and queue:
+            raw_dir = ROOT / "data_private" / "inferences" / uuid4().hex
+            raw_dir.mkdir(mode=0o700, parents=True)
+            print(f"原始回复保存在 {raw_dir}")
+        pool = ThreadPoolExecutor(max_workers=args.workers)
+        try:
+            futures = {pool.submit(grade_one, key): key for key in queue}
+            for i, future in enumerate(as_completed(futures), 1):
+                key = futures[future]
+                inference, views = future.result()
+                journal.add(key, views)
+                if raw_dir:
+                    write_json(raw_dir / f"{i}.json", {"key": key, "raw_response": inference.raw_response})
+                if args.verbose:
+                    print(f"[{'+'.join(key[0])} r{key[1]}] ({i}/{len(queue)}) {key[2]} "
+                          f"{inference.telemetry.error_code or inference.telemetry.parse_status}", flush=True)
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
+        return publish(args, journal, jobs, inputs_raw, expected_raw, paired, manifest)
+
+
+def publish(args, journal, jobs, inputs_raw, expected_raw, paired, manifest):
+    dataset_dir, output_dir = args.dataset.resolve(), args.output_dir.resolve()
+    predictions = {s: [{} for _ in range(args.repeats)] for s in args.strategies}
+    usage = summarize_attempts(journal)
+    failures = []
+    returned_models = {a["model"] for r in journal.history for a in telemetry(r)["attempts"] if "model" in a}
+    for group, rep, cid in jobs:
+        record = journal.latest[group, rep, cid]
+        tel = telemetry(record)
+        if tel["error_code"]:
+            failures.append(dict(case_id=cid, strategies=group, repeat=rep, kind=tel["error_code"].lower(),
+                                 error_code=tel["error_code"], attempts=tel["attempts"],
+                                 completion_tokens=tel["completion_tokens"], latency_ms=tel["latency_ms"]))
+        for strategy, view in record["views"].items():
+            predictions[strategy][rep - 1][cid] = view
+    atomic_text(output_dir / "failures.jsonl", "".join(json.dumps(f, ensure_ascii=False) + "\n" for f in failures))
     reports: dict[str, dict[str, Any]] = {}
     meta = {
         "run_at_utc": datetime.now(timezone.utc).isoformat(),
-        "model": args.model,
-        "base_url": args.base_url if args.model != "mock-noisy" else "mock://offline",
-        "dataset_dir": str(dataset_dir),
-        "dataset_id": inputs_raw.get("dataset_id", dataset_dir.name),
-        "strategies": args.strategies,
-        "repeats": args.repeats,
-        "answer_count": len(answers),
+        "returned_models": sorted(returned_models),
+        **{k: v for k, v in manifest.items() if k not in ("sources", "case_ids", "format", "version")},
+        "dataset_dir": dataset_dir.name, "dataset_id": inputs_raw.get("dataset_id", dataset_dir.name),
+        "dataset_version": inputs_raw.get("version"), "skill_version": __version__,
+        "prompt_version": __version__, "verifier_version": __version__,
+        "shared_skill_inference": paired,
+        "answer_count": len(inputs_raw["answers"]), "usage_all_repeats": usage,
     }
-
-    for strategy in args.strategies:
+    for strategy, repeats in predictions.items():
         strat_dir = output_dir / strategy
-        strat_dir.mkdir(parents=True, exist_ok=True)
-        repeat_preds: list[dict[str, dict[str, Any]]] = []
-
-        for rep_idx in range(args.repeats):
-            preds: dict[str, dict[str, Any]] = {}
-
-            def _grade_one(ans: StudentAnswer) -> tuple[str, dict[str, Any]]:
-                res = pipeline.grade(questions[ans.question], ans, strategy=strategy)
-                return ans.id, res.to_dict()
-
-            if args.workers > 1:
-                with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                    futures = {pool.submit(_grade_one, ans): ans.id for ans in answers}
-                    for fut in as_completed(futures):
-                        cid, data = fut.result()
-                        preds[cid] = data
-            else:
-                for idx, ans in enumerate(answers, start=1):
-                    cid, data = _grade_one(ans)
-                    preds[cid] = data
-                    if args.verbose:
-                        print(f"[{strategy} r{rep_idx + 1}] ({idx}/{len(answers)}) {cid} -> {data['status']} sub={data['subtotal']}", flush=True)
-
-            repeat_preds.append(preds)
-
-        primary_preds = repeat_preds[0]
-        report = evaluate_predictions(
-            inputs_raw,
-            expected_raw,
-            primary_preds,
-            repeat_predictions=repeat_preds if args.repeats > 1 else None,
-        )
+        strat_dir.mkdir(exist_ok=True)
+        report = evaluate_predictions(inputs_raw, expected_raw, repeats[0], repeat_predictions=repeats)
         reports[strategy] = report
+        header = {"meta": {**meta, "strategy": strategy}}
+        write_json(strat_dir / "predictions.json", {**header, "predictions": repeats[0]})
+        write_json(strat_dir / "report.json", {**header, **report})
+        if len(repeats) > 1:
+            write_json(strat_dir / "repeats.json", {"repeats": repeats[1:], "first_repeat": 2})
 
-        (strat_dir / "predictions.json").write_text(
-            json.dumps({"meta": {**meta, "strategy": strategy}, "predictions": primary_preds}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        (strat_dir / "report.json").write_text(
-            json.dumps({"meta": {**meta, "strategy": strategy}, **report}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-
-    comparison_md = render_comparison_markdown(args.model, meta["dataset_id"], reports)
-    (output_dir / "comparison.md").write_text(comparison_md, encoding="utf-8")
-    (output_dir / "comparison.json").write_text(
-        json.dumps({"meta": meta, "strategies": {k: v["summary"] for k, v in reports.items()}}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    print(comparison_md)
+    comparison = {"meta": meta, "strategies": {s: v["summary"] for s, v in reports.items()},
+                  "release_metrics": {s: v["release_metrics"] for s, v in reports.items()},
+                  "parse_failures": failures}
+    md = render_comparison_markdown(args.model, meta["dataset_id"], reports)
+    md += (f"\n实验模式 `{args.ablation_mode}`，主表取首轮。共 {args.repeats} 轮，"
+           f"合计 {usage['model_calls']} 次推理，{usage['total_tokens']} tokens，"
+           f"首次直接成功 {usage['first_pass_ok']} 次，轻修复成功 {usage['repaired']} 次，"
+           f"请求内重试 {usage['retries']} 次，显式重跑 {usage['retried_jobs']} 项（额外 {usage['extra_tokens']} tokens），最终失败 {len(failures)} 项。\n")
+    pending = next(iter(reports.values())).get("pending_adjudication")
+    if pending:
+        comparison["pending_adjudication"] = {s: v["pending_adjudication"]["summary"] for s, v in reports.items()}
+        md += "\n主表排除待裁定样本 " + "、".join(pending["case_ids"]) + "。候选分差异见各策略报告。\n"
+    if paired:
+        effects = [paired_effects(inputs_raw, expected_raw, before, after)
+                   for before, after in zip(predictions["skill_only"], predictions["skill_verifier"])]
+        comparison["paired_effects"] = effects
+        md += "\n两种 Skill 策略共用响应，各行成本不可相加。以下仅统计正式细则。\n\n"
+        md += "| 轮次 | 拦截错点 | 误拦正确点 | 自动放行错点 | 聚合纠正题数 | 拦截精确率 | 自动出分变化 | 正确出分变化 |\n"
+        md += "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n"
+        for n, row in enumerate(effects, 1):
+            md += (f"| {n} | {row['blocked_wrong_points']} | {row['blocked_correct_points']} | "
+                   f"{row['wrong_points_auto_released']} | {row['aggregation_corrections']} | "
+                   f"{_fmt_pct(row['point_intervention_precision'])} | {row['auto_delta']:+d} | "
+                   f"{row['correct_auto_delta']:+d} |\n")
+    atomic_text(output_dir / "comparison.md", md)
+    write_json(output_dir / "comparison.json", comparison)
+    print(md)
     return 0
 
 
@@ -290,7 +413,23 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dataset", type=Path, default=ROOT / "eval" / "datasets" / "hard_adversarial")
     parser.add_argument("--strategies", nargs="+", choices=VALID_STRATEGIES, default=list(VALID_STRATEGIES))
-    parser.add_argument("--model", required=True, help="Model name (e.g. deepseek-chat, qwen2.5:14b, or mock-noisy)")
+    parser.add_argument("--ablation-mode", choices=("paired", "independent"), default="paired")
+    parser.add_argument("--output-mode", choices=OUTPUT_MODES, default="full")
+    parser.add_argument("--prompt-profile", choices=PROMPT_PROFILES, default="full")
+    parser.add_argument("--rubric-overlay", type=Path)
+    parser.add_argument("--reasoning-effort", choices=("none", "low", "medium", "high"))
+    parser.add_argument("--retry-policy", choices=("standard", "adaptive"), default="standard")
+    parser.add_argument("--max-retries", type=int, default=2, help="Transport retries per generation")
+    parser.add_argument("--max-regenerations", type=int, default=0, help="Extra constrained generations (0–3)")
+    parser.add_argument("--timeout-seconds", type=int, default=120)
+    parser.add_argument("--context-length", type=int, help="Metadata only. Configure context on the server.")
+    parser.add_argument("--model-version")
+    parser.add_argument("--quantization")
+    parser.add_argument("--resume", action="store_true", help="Continue an identical run, skipping completed cases")
+    parser.add_argument("--retry-failed", action="store_true", help="Resume missing and failed cases only")
+    parser.add_argument("--checkpoint-every", type=int, default=5, help="Sync journal to disk every N inferences")
+    parser.add_argument("--save-raw", action="store_true", help="Save model text privately under data_private/inferences/")
+    parser.add_argument("--model", required=True, help="Model name (e.g. deepseek-chat, qwen3.5:9b, or mock-noisy)")
     parser.add_argument("--base-url", default="https://api.deepseek.com/v1")
     parser.add_argument("--api-key", default=None, help="Explicit API key (optional; defaults to --api-key-env)")
     parser.add_argument("--api-key-env", default="DEEPSEEK_API_KEY")

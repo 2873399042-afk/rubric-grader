@@ -1,0 +1,426 @@
+{
+  "dataset_id": "rubricbench-real-v1.1",
+  "version": "1.1.0",
+  "source_note": "脱敏转写自真实高中扫描作业与试卷（已完全移除姓名、准考证号、二维码与学校身份信息）。",
+  "questions": [
+    {
+      "id": "R01_math_ratio",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "已知实数 x, y 满足 y = -2x + 8，且 2 <= x <= 3，求 y/x 的最大值和最小值。（12分）",
+      "max_score": 12,
+      "points": {
+        "transform": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "写出 y/x = (-2x+8)/x = -2 + 8/x 或正确转化为斜率几何意义得4分；仅代入未化简得2分；其余0分。"
+        },
+        "domain_monotone": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "依据给定区间说明单调性或几何取值范围得4分；仅指出 x ≠ 0 且未说明上述依据得2分；其余0分。"
+        },
+        "extrema": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "同时正确给出最大值 2 和最小值 2/3 得4分；仅对一个得2分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R02_math_parallel",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "已知直线 l1: 9x - y + a + 2 = 0，l2: ax + (a - 2)y + 1 = 0。求当 a 为何值时，直线 l1 与 l2：(1) 相交；(2) 平行。（12分）",
+      "max_score": 12,
+      "points": {
+        "parallel_eq": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "正确列出平行必要条件 9(a-2) = -a（或等价比例/斜率式）并解得 a = 9/5 得4分；列式对但解错得2分；其余0分。"
+        },
+        "parallel_check": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "验证不重合条件 (a+2)a ≠ 9（或代入检验两直线不重合）并得出平行时 a = 9/5 得4分；仅给出答案未验重得2分；其余0分。"
+        },
+        "intersect": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "明确得出相交条件 a ≠ 9/5（允许正确沿用自身解出的值或完整给出）得4分；仅写不等于但缺结果得2分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R03_math_trapezoid",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "已知四边形 ABCD 的顶点 A(m, n), B(5, -1), C(4, 2), D(2, 2)，求 m 和 n 的值，使四边形 ABCD 为直角梯形。（12分）",
+      "max_score": 12,
+      "points": {
+        "case1": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "正确讨论第一种直角梯形情形（AB⊥AD 且 CD//x轴，推出 A(2, -1) 即 m=2, n=-1）得4分；思路对但坐标错得2分；其余0分。"
+        },
+        "case2_lines": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "讨论第二种情形（AB⊥BC 且 BC//DA），正确写出直线 DA（y = -3x + 8）与直线 AB（y = x/3 - 8/3）方程得4分；仅写出一条直线方程得2分；其余0分。"
+        },
+        "case2_sol": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "联立求得 m = 16/5, n = -8/5 并汇总两种情况答案得4分；仅求出一个坐标或漏汇总得2分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R04_math_median",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "在△ABC中，已知 A(-8, 2)，AB 边上的中线 CE 所在直线的方程为 x + 2y - 5 = 0，AC 边上的中线 BD 所在直线的方程为 2x - 5y + 8 = 0，求直线 BC 的方程。（12分）",
+      "max_score": 12,
+      "points": {
+        "centroid": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "联立两中线方程求出重心 P(1, 2)（或设 B、C 坐标并结合中点在另一中线上列式）得4分；联立正确但解错得2分；其余0分。"
+        },
+        "vertices": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "设出 B、C 参数坐标并正确列出中点/坐标方程求出 B(6, 4) 与 C(5, 0)（允许等价重心/对称法）得4分；仅列出方程未解全或算错一个点得2分；其余0分。"
+        },
+        "line_bc": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "正确写出直线 BC 方程 y = 4x - 20（或 4x - y - 20 = 0 等价形式）得4分；方法对但最终直线错得2分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R05_math_distance",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "(1) 已知 x ∈ R，S = √((x-1)²+16) + √((x+2)²+9)，求 S 的最小值；(2) 已知 A(2, 4), B(1, 0)，点 P 在直线 x = -1 上，当 PA + PB 取最小值时，求 P 的坐标。（12分）",
+      "max_score": 12,
+      "points": {
+        "part1_model": {
+          "allowed_scores": [0, 2, 3],
+          "max_score": 3,
+          "rule": "将 S 转化为 x 轴上动点到定点 (1, 4) 和 (-2, -3) 的距离之和（画图或文字明确标注两点）得3分；转化不完整得2分；其余0分。"
+        },
+        "part1_value": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "正确求出 S_min = √58 得3分；其余0分。"
+        },
+        "part2_line": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "作出 B 关于 x=-1 的对称点 B'(-3, 0) 并正确求出直线 AB' 方程 y = (4/5)x + 12/5 得3分；其余0分。"
+        },
+        "part2_point": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "正确求出交点 P(-1, 8/5) 得3分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R06_math_ptline",
+      "subject": "数学·解析几何",
+      "rubric_status": "provided",
+      "prompt": "设直线 l1: x - 2y - 1 = 0 与 l2: (3-m)x + my + m² - 3m = 0。(1) 若 l1 // l2，求 l1, l2 之间的距离；(2) 若直线 l2 与两坐标轴的正半轴围成的三角形面积最大，求直线 l2 的方程。（12分）",
+      "max_score": 12,
+      "points": {
+        "part1_m": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "正确求出平行参数 m = 6 并写出 l2: x - 2y - 6 = 0（等价方程同分）得3分；其余0分。"
+        },
+        "part1_dist": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "正确应用平行线距离公式求得 d = √5 得3分；其余0分。"
+        },
+        "part2_area": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "正确求得两坐标轴截距 a = m, b = 3 - m 并表达面积 S = (1/2)m(3-m) = (3/2)m - (1/2)m² 得3分；其余0分。"
+        },
+        "part2_eq": {
+          "allowed_scores": [0, 3],
+          "max_score": 3,
+          "rule": "得出 m = 3/2 时面积最大并写出直线 l2 方程 (3/2)x + (3/2)y - 9/4 = 0（或等价 x + y - 3/2 = 0 / 2x + 2y - 3 = 0）得3分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R07_math_lottery",
+      "subject": "数学·概率",
+      "rubric_status": "provided",
+      "prompt": "某种彩票投注号码由7位数字组成（首位可为0），每位数字为0~9任一数字。若7位数与中奖号相同得一等奖，若有6位相连数字与中奖号相应数位相同得二等奖，若有5位相连数字与中奖号相应数位相同得三等奖，各奖不可兼得。某人买了1张彩票，求：(1) 获得一等奖的概率；(2) 获得三等奖及以上奖的概率。（15分）",
+      "max_score": 15,
+      "points": {
+        "part1": {
+          "allowed_scores": [0, 5],
+          "max_score": 5,
+          "rule": "正确求得一等奖概率 P(A) = 1/10^7 得5分；其余0分。"
+        },
+        "part2_mutually_excl": {
+          "allowed_scores": [0, 2, 4],
+          "max_score": 4,
+          "rule": "定义各奖事件，明确低奖事件须排除更高奖，并据互斥性列出三项概率之和得4分；列出加法关系但未说明如何排除高奖（含只声称互斥）得2分；其余0分。本点只检查事件与加法关系，具体计数另判。"
+        },
+        "part2_counts": {
+          "allowed_scores": [0, 3, 6],
+          "max_score": 6,
+          "rule": "按最长连续匹配恰为6、5位分别求得 18/10^7 和 261/10^7，正确合计 280/10^7，或用等价方法正确求出总概率得6分；仅正确算出其中一个分项得3分；两项都错且总概率错误或未作答得0分。"
+        }
+      }
+    },
+    {
+      "id": "R08_math_dice",
+      "subject": "数学·概率",
+      "rubric_status": "provided",
+      "prompt": "某奶茶店掷两枚质地均匀的骰子赢代金券：事件 A 为「两个连号」，事件 B 为「两个同点」，事件 C 为「同奇偶但不同点」。①将三种事件按概率由低到高依次定为一、二、三等奖；②其余结果均为感谢奖。请定出各等级对应事件并求相应概率。（15分）",
+      "max_score": 15,
+      "points": {
+        "prob_a": {
+          "allowed_scores": [0, 4],
+          "max_score": 4,
+          "rule": "正确求出 P(A) = 10/36 = 5/18 得4分；其余0分。"
+        },
+        "prob_b": {
+          "allowed_scores": [0, 4],
+          "max_score": 4,
+          "rule": "正确求出 P(B) = 6/36 = 1/6（或 3/18）得4分；其余0分。"
+        },
+        "prob_c": {
+          "allowed_scores": [0, 4],
+          "max_score": 4,
+          "rule": "正确求出 P(C) = 12/36 = 1/3（或 6/18）得4分；其余0分。"
+        },
+        "ranking_and_thanks": {
+          "allowed_scores": [0, 1, 3],
+          "max_score": 3,
+          "rule": "同时正确给出感谢奖概率 1 - 14/18 = 2/9（4/18）且按概率由低到高排出一(B)、二(A)、三(C)等奖得3分；仅写出感谢奖概率正确或仅写出排序得1分；其余0分。"
+        }
+      }
+    },
+    {
+      "id": "R09_phys_momentum",
+      "subject": "物理·动量守恒",
+      "rubric_status": "provided",
+      "prompt": "在光滑水平面上，质量 M = 3 kg 的薄板上有一质量 m = 1 kg 的物块，两者以 v0 = 4 m/s 的初速度朝相反方向运动（薄板向右、物块向左），薄板与物块间有摩擦且足够长，取水平向右为正方向。求：(1) 物块最后的速度；(2) 当物块的速度大小为 3 m/s 时，薄板的速度。（10分）",
+      "max_score": 10,
+      "points": {
+        "part1": {
+          "allowed_scores": [0, 2, 5],
+          "max_score": 5,
+          "rule": "正确列出动量守恒方程 Mv0 - mv0 = (M+m)v 并求得 v = 2 m/s（方向水平向右）得5分；方程正确但结果/方向错得2分；其余0分。"
+        },
+        "part2": {
+          "allowed_scores": [0, 2, 5],
+          "max_score": 5,
+          "rule": "列出动量守恒方程 3×4 - 1×4 = -1×3 + 3v 并正确得出 v = 11/3 m/s（注意：因最终共速 2 m/s < 3 m/s，向右不可能达到 3 m/s，故仅向左一种情况）得5分；方程错或计算错得0分。"
+        }
+      }
+    },
+    {
+      "id": "R10_hist_tang",
+      "subject": "历史·材料分析",
+      "rubric_status": "provided",
+      "prompt": "阅读材料一（摘编自《中国古代的边疆政策与边疆治理》）：唐王朝确立羁縻府州制度，在众多羁縻府、州基础上设立都护府直接管理；确立军镇屯戍制度；采取和亲和册封政策；发展屯田、开辟互市贸易等。请概括指出唐朝为巩固统一对边疆各族采取的措施。（4分）",
+      "max_score": 4,
+      "points": {
+        "institution": {
+          "allowed_scores": [0, 1],
+          "max_score": 1,
+          "rule": "答出羁縻府州制度或设立都护府管理得1分；未答计0分。"
+        },
+        "military": {
+          "allowed_scores": [0, 1],
+          "max_score": 1,
+          "rule": "答出军镇屯戍制度（或加强边疆军事守卫）得1分；未答计0分。"
+        },
+        "diplomacy": {
+          "allowed_scores": [0, 1],
+          "max_score": 1,
+          "rule": "答出和亲、册封或怀柔招抚政策得1分；未答计0分。"
+        },
+        "economy": {
+          "allowed_scores": [0, 1],
+          "max_score": 1,
+          "rule": "答出发展屯田、开辟互市贸易等经济开发措施得1分；未答计0分。"
+        }
+      }
+    },
+    {
+      "id": "R11_hist_ming",
+      "subject": "历史·材料分析",
+      "rubric_status": "provided",
+      "prompt": "根据明朝疆域图（奴儿干都司、嘉峪关、长城、鞑靼、瓦剌、亦力把里等）并结合所学知识，概述明朝巩固统一多民族封建国家的举措。（4分）",
+      "max_score": 4,
+      "points": {
+        "north": {
+          "allowed_scores": [0, 2],
+          "max_score": 2,
+          "rule": "答出修筑长城防御鞑靼/瓦剌，或封授/互市等北方边疆治理举措得2分；未答或无关计0分。"
+        },
+        "northeast_west": {
+          "allowed_scores": [0, 2],
+          "max_score": 2,
+          "rule": "答出设奴儿干都司管辖黑龙江流域，或设乌思藏/赤斤蒙古卫等西南/西北管理措施得2分；未答或无关计0分。"
+        }
+      }
+    },
+    {
+      "id": "R12_hist_song",
+      "subject": "历史·材料分析",
+      "rubric_status": "provided",
+      "prompt": "材料一称宋代「商人、佃农、奴婢均为编户齐民……土地买卖、典当基本不受官府干预……百姓迁移、更换职业限制松弛……瓦肆、勾栏兴起」。请根据材料一概括宋代社会生活的新气象，并结合所学分析新气象出现的根本原因。（5分）",
+      "max_score": 5,
+      "points": {
+        "phenomenon": {
+          "allowed_scores": [0, 1, 2, 3],
+          "max_score": 3,
+          "rule": "能用自己的话概括出「门第观念淡化/社会成员身份趋于平等」「国家对社会控制相对松弛」「市民娱乐文化生活丰富」三点各1分（满分3分）；仅大段照搬原句未完整覆盖三层意思最多给2分；完全无关计0分。"
+        },
+        "root_cause": {
+          "allowed_scores": [0, 2],
+          "max_score": 2,
+          "rule": "结合所学指出根本原因是宋代社会经济发展（商品经济/农业手工业繁荣）得2分；未提及经济原因或只抄题干计0分。"
+        }
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "R01_S01",
+      "question": "R01_math_ratio",
+      "lines": [
+        {"id": "L1", "text": "y/x = (-2x + 8) / x  [后面有涂改痕迹]"},
+        {"id": "L2", "text": "因为 x ≠ 0"},
+        {"id": "L3", "text": "所以 y/x = -2 + 8/x"},
+        {"id": "L4", "text": "(y/x)_max = 2"},
+        {"id": "L5", "text": "(y/x)_min = 2/3"}
+      ]
+    },
+    {
+      "id": "R02_S01",
+      "question": "R02_math_parallel",
+      "lines": [
+        {"id": "L1", "text": "(2) 9(a - 2) = -a"},
+        {"id": "L2", "text": "9a - 18 = -a，a = 9/5"},
+        {"id": "L3", "text": "(a + 2)a ≠ 9"},
+        {"id": "L4", "text": "所以 a = 9/5 [旁有红笔勾与画圈]"},
+        {"id": "L5", "text": "(1) a ≠ 9/5 时 [前有涂改]"}
+      ]
+    },
+    {
+      "id": "R03_S01",
+      "question": "R03_math_trapezoid",
+      "lines": [
+        {"id": "L1", "text": "① k_DC = 0（或 y_D = y_C = 2），当 AB⊥AD 时，A(2, -1)。"},
+        {"id": "L2", "text": "② y_AB ⊥ y_BC 且 y_CB // y_DA，k_CB = -3。"},
+        {"id": "L3", "text": "所以 y - 2 = -3(x - 2)，即 y_DA = -3x + 8。"},
+        {"id": "L4", "text": "k_DB = 1/3（此处笔误将 AB 写作 DB），y + 1 = (1/3)(x - 5)，y = x/3 - 8/3。"},
+        {"id": "L5", "text": "联立 x/3 - 8/3 = -3x + 8，得 10x/3 = 32/3，x = 16/5，y = -8/5。"},
+        {"id": "L6", "text": "所以 ① m = 2, n = -1；② m = 16/5, n = -8/5。"}
+      ]
+    },
+    {
+      "id": "R04_S01",
+      "question": "R04_math_median",
+      "lines": [
+        {"id": "L1", "text": "联立 2x - 5y + 8 = 0 与 x + 2y - 5 = 0，得 P(1, 2)。"},
+        {"id": "L2", "text": "所以 y_AP = 2，BC 中点 F(5.5, 2)。"},
+        {"id": "L3", "text": "设 B(a, 2a/5 + 8/5)，C(b, -b/2 + 5/2)。"},
+        {"id": "L4", "text": "由中点坐标得 a + b = 11，且 2a/5 + 8/5 - b/2 + 5/2 = 4。"},
+        {"id": "L5", "text": "化简得 4a + 16 - 5b + 25 = 40，即 4a - 5b = -1。"},
+        {"id": "L6", "text": "解得 b = 5, a = 6，故 B(6, 4), C(5, 0)。"},
+        {"id": "L7", "text": "所以直线 BC：y = 4x - 20。"}
+      ]
+    },
+    {
+      "id": "R05_S01",
+      "question": "R05_math_distance",
+      "lines": [
+        {"id": "L1", "text": "(1) [手绘坐标系，标出两点 (1, 4) 与 (-2, -3)]"},
+        {"id": "L2", "text": "S_min = √(3² + 7²) = √58。"},
+        {"id": "L3", "text": "(2) [手绘坐标系，直线 x=-1，A(2,4)，B(1,0)及其对称点 B'(-3,0)]"},
+        {"id": "L4", "text": "k = 4/5，y = (4/5)x + 12/5。"},
+        {"id": "L5", "text": "当 x = -1 时，y = 8/5，故 P(-1, 8/5)。"}
+      ]
+    },
+    {
+      "id": "R06_S01",
+      "question": "R06_math_ptline",
+      "lines": [
+        {"id": "L1", "text": "(1) 因为 l1 // l2，所以 m/(-2) = (3-m)/1，m = -6 + 2m，m = 6。"},
+        {"id": "L2", "text": "l2: -3x + 6y + 18 = 0，即 x - 2y - 6 = 0。"},
+        {"id": "L3", "text": "所以 d = |5| / √5 = √5。"},
+        {"id": "L4", "text": "(2) b = -(m² - 3m)/m = 3 - m，k = (m - 3)/m，a = -b/k = m。"},
+        {"id": "L5", "text": "所以 S = (1/2)m(3 - m) = (3/2)m - (1/2)m²。"},
+        {"id": "L6", "text": "当且仅当 m = 3/2 时 S 最大。"},
+        {"id": "L7", "text": "所以 l2: (3/2)x + (3/2)y - 9/4 = 0。"}
+      ]
+    },
+    {
+      "id": "R07_S01",
+      "question": "R07_math_lottery",
+      "lines": [
+        {"id": "L1", "text": "(1) 设“一等奖”事件为 A，P(A) = 1/10^7。答：一等奖概率为 1/10^7。"},
+        {"id": "L2", "text": "(2) 设“三等奖”事件为 C，“二等奖”事件为 B。"},
+        {"id": "L3", "text": "P(C) = 3/10^5，P(B) = 2/10^6。"},
+        {"id": "L4", "text": "因为 A、B、C 互斥，所以 P(三等奖及以上) = P(A) + P(B) + P(C) = 1/10^7 + 2/10^6 + 3/10^5 = 321/10^7。"},
+        {"id": "L5", "text": "答：三等奖及以上概率为 321/10^7。"}
+      ]
+    },
+    {
+      "id": "R08_S01",
+      "question": "R08_math_dice",
+      "lines": [
+        {"id": "L1", "text": "P(A) = 10/36 = 5/18  二"},
+        {"id": "L2", "text": "P(B) = 6/36 = 1/6 = 3/18  一"},
+        {"id": "L3", "text": "P(C) = [涂改痕迹重叠，最终写为] 12/36 = 6/18  三"},
+        {"id": "L4", "text": "P(感) = 1 - 14/18 = 4/18 = 2/9。"}
+      ]
+    },
+    {
+      "id": "R09_S01",
+      "question": "R09_phys_momentum",
+      "lines": [
+        {"id": "L1", "text": "(1) 3×4 - 1×4 = 4×v"},
+        {"id": "L2", "text": "v = 2 m/s 水平向右。"},
+        {"id": "L3", "text": "(2) 3×4 - 1×4 = -1×3 + 3×v"},
+        {"id": "L4", "text": "v = 11/3 m/s。"}
+      ]
+    },
+    {
+      "id": "R10_S01",
+      "question": "R10_hist_tang",
+      "lines": [
+        {"id": "L1", "text": "唐王朝确立了羁縻府州制度，以各边疆民族部落分布范围为羁縻府。"}
+      ]
+    },
+    {
+      "id": "R11_S01",
+      "question": "R11_hist_ming",
+      "lines": [
+        {"id": "L1", "text": "enchanted"}
+      ]
+    },
+    {
+      "id": "R12_S01",
+      "question": "R12_hist_song",
+      "lines": [
+        {"id": "L1", "text": "根据材料一，概括宋代社会生活的新气象，结合所学分析新气象出现的根本原因。"},
+        {"id": "L2", "text": "在宋代，商人、佃农、奴婢均为编户齐民，齐，等也，无有贵贱，谓之齐民。土地买卖、典当也基本不受官府干预，仅办理法律手续，缴纳交易税即可。对于百姓迁移、更换职业，官府的限制也比前代松弛，与此同时。"}
+      ]
+    }
+  ]
+}
